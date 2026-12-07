@@ -1,173 +1,96 @@
 ---
 name: siege-base-counter-summary
-description: "Analisa uma ou várias bases capturadas pelo SWEX/SWEX-NG em Summoners War Siege, ignora aliadas e repetidas, combina counters da base interna com pesquisa externa e produz resumos curtos para WhatsApp. Use para leitura rápida ou batch de torres; não use para builds, Guia Visual ou cadastro de counters."
+description: "Analisa rapidamente bases capturadas pelo SWEX/SWEX-NG, cruza counters e builds do snapshot local, oferece adaptações conservadoras quando falta counter exato e produz resumos para WhatsApp. Não use para pesquisa externa, Guia Visual ou cadastro."
 ---
 
 # Siege Base Counter Summary
 
-Transforme a captura de uma torre de Siege em uma mensagem curta, confiável e pronta para compartilhar com a guilda. Este fluxo é somente leitura: ele termina no resumo e não salva counters, não altera o Supabase e não gera Guia Visual.
+Transforme capturas de torre de Siege em mensagens curtas para a guilda. Este fluxo é local, rápido e somente leitura: não pesquisa counters, não consulta o Supabase, não abre navegador ou vídeos, não salva registros e não gera Guia Visual.
 
-## Localizar o contexto do evento
+## Caminho rápido obrigatório
 
-No macOS com SWEX-NG, procure as capturas em `~/Library/Application Support/com.diegomn.swexng/profiles/captures/`.
-
-Use, quando disponíveis:
-
-- `GetGuildSiegeBaseDefenseUnitList`: clique em uma base durante a Siege.
-- `GetGuildSiegeBaseDefenseUnitListPreset`: bases aliadas em modo de preset; aceite apenas para testes ou quando o usuário pedir.
-- `GetGuildSiegeParticipationInfo`: identifica o `guild_id` da própria guilda.
-- `GetGuildSiegeMatchupInfo`: identifica participantes, posse das bases, lado/cor e restrição da torre durante uma Siege ativa.
-
-Cada captura possui timestamp no nome. Preserve os eventos anteriores, escolha o clique solicitado ou o arquivo mais recente e trate capturas logicamente idênticas como duplicatas.
-
-Isole obrigatoriamente uma única partida pelo `match_id` do `GetGuildSiegeMatchupInfo` ativo. Um mesmo arquivo, especialmente `GetGuildSiegeBattleLog`, pode conter grupos de partidas anteriores; nunca agregue grupos internos cujo `guild_info_list[].match_id` seja diferente. Se não houver `match_id` ativo confiável, não processe as bases.
-
-### Modo batch com estado persistente
-
-Quando o usuário disser que abriu várias bases ou pedir para analisar as novas capturas, execute primeiro:
+No diretório do projeto, execute uma única vez:
 
 ```bash
-npm run siege:batch -- --json
+npm run siege:summary -- --json
 ```
 
-Leia somente `actionableBases` do relatório. O comando mantém `.siege-batch/state.json`, ignora bases aliadas, cliques já processados, estados idênticos e trocas limitadas a monstros com o mesmo `skillGroupId`. Bases novas ou materialmente alteradas permanecem em `pending` e reaparecem nas execuções seguintes até serem confirmadas.
+O comando faz todo o trabalho determinístico:
 
-Para cada base pendente, conclua o fluxo inteiro desta skill — base interna, pesquisa externa e mensagem final — antes de confirmar a fila. Não divida a resposta em uma parte imediata e outra pesquisada, salvo pedido explícito do usuário.
+- lê as capturas do SWEX-NG;
+- isola a partida ativa pelo `match_id`;
+- ignora bases aliadas, cliques repetidos e trocas equivalentes por `skillGroupId`;
+- reconstrói e agrupa as defesas;
+- cruza cada trio, na ordem dos slots, com `data/local-cache/siege-snapshot.json`;
+- considera as alternativas registradas em cada slot da defesa;
+- usa somente counters ativos, ordena os comprovados antes dos que precisam de teste e limita a três;
+- quando não há counter exato, procura uma defesa local com o mesmo líder e 2/3 monstros em comum;
+- inclui abaixo de cada counter somente os dados estruturados de build já registrados;
+- inclui um link direto para o counter publicado na Vercel;
+- devolve em `whatsapp` o texto já pronto para copiar.
 
-Depois que todos os resumos pendentes tiverem sido entregues com sucesso, execute:
+Não releia manualmente todas as capturas, o catálogo ou o snapshot quando o comando concluir com sucesso. Use `bases` somente se precisar explicar um detalhe do texto pronto.
+
+### Snapshot indisponível ou vencido
+
+O snapshot precisa existir, passar na validação de integridade e ter no máximo 26 horas. Se o comando informar que ele está ausente, inválido ou vencido:
+
+- não consulte o Supabase;
+- não execute `npm run sync:supabase-snapshot` sem pedido explícito;
+- não pesquise em nenhuma fonte;
+- informe brevemente que o cache local não está disponível ou atualizado e encerre.
+
+## Regra absoluta sobre counters
+
+Jamais use `siege-counter-research`, busca web, SWGT, YouTube, Discord, transcrição, conhecimento próprio ou qualquer fonte externa nesta skill.
+
+Para cada defesa:
+
+- priorize sempre counters ativos da defesa exata;
+- somente quando não houver counter exato ativo, aceite um counter adaptado de outra defesa registrada que tenha o mesmo líder e exatamente mais um monstro em comum (`2/3`);
+- considere os dois não-líderes sem exigir a mesma ordem e respeite as equivalências/alternativas já registradas no snapshot;
+- nunca adapte quando o líder for diferente, quando houver apenas `1/3` em comum ou por semelhança de função, elemento, nome ou estratégia;
+- marque todo fallback como `⚠️ Adaptado`, mostre a defesa de origem e a indicação `2/3 monstros em comum`;
+- explique na legenda: `⚠️ Adaptado = counter de defesa parecida; use por sua conta e risco`;
+- se não houver counter exato nem adaptação válida, mantenha exatamente `Nenhum counter registrado localmente.`;
+- gere o link de cada registro como `https://arkhaeon-siege-teams.vercel.app/counter/{shortId}`;
+- se o counter não possuir `shortId`, use como fallback `https://arkhaeon-siege-teams.vercel.app/defense/{defenseShortId}`;
+- para counters adaptados, o link deve abrir o counter original usado como referência, nunca fingir que existe uma página para a defesa capturada;
+- o link é sempre complementar: mostre primeiro todo o core registrado de runas, stats, tune e artefatos e deixe `🔗 Mais detalhes` como a última linha do counter;
+- nunca reduza ou omita o core porque existe um link;
+- para cada monstro, mostre quando existirem: sets, slots principais 2/4/6, metas de stats, ajuste de SPD e artefatos;
+- trate HP, ATK, DEF e SPD como bônus mínimos (`+`) e CR, CD, RES e ACC como metas percentuais totais;
+- omita campos ausentes, especialmente slots 2/4/6; nunca os deduza a partir dos stats.
+
+O campo `snapshot.generatedAt` registra a sincronização usada. Informe esse horário apenas quando a atualidade dos dados for relevante ou quando o usuário perguntar.
+
+## Entrega e confirmação da fila
+
+Entregue primeiro o valor de `whatsapp` em um bloco copiável, sem tabelas, links ou explicações extensas. Se não houver bases pendentes, diga apenas que não há base inimiga nova ou alterada para analisar.
+
+Depois de preparar com sucesso todos os resumos retornados, confirme a fila antes da resposta final:
 
 ```bash
 npm run siege:batch -- --ack-all
 ```
 
-Não confirme a fila quando a pesquisa falhar, for interrompida ou alguma base ficar sem análise. O relatório normalizado da última varredura fica em `.siege-batch/latest.json`.
+Não confirme a fila se o comando falhar, se o snapshot estiver indisponível/vencido ou se algum resumo não puder ser entregue.
 
-## Classificar a base
+## Contexto preservado pelo comando
 
-Extraia o número interno da base de `defense_deck_assign_list[].base_number` ou do contexto do matchup, mas não o apresente automaticamente como o número visível no mapa. Quando `visible_base_number_list` estiver disponível, a base principal (`base_type == 1`) é a base visível 1 e cada item dessa lista corresponde, em ordem, às bases visíveis 2 em diante. Preserve o número interno apenas para identidade/deduplicação e use o número visível no resumo. Se o mapeamento não puder ser provado, exponha que o número é interno em vez de inventar a conversão.
+O comando mantém `.siege-batch/state.json` e `.siege-batch/latest.json`. A identificação da base segue estas regras:
 
-Determine a posse comparando o `guild_id` da defesa com `participation_info.guild_id`:
-
-- igualdade: base aliada;
-- diferença: base inimiga;
-- dados ausentes ou conflitantes: posse desconhecida.
-
-Em uso real, ignore bases aliadas. Continue com uma base aliada somente quando o usuário estiver testando o fluxo. Não exponha `guild_id`, `wizard_id` ou nomes de jogadores no resumo, salvo pedido explícito.
-
-Para inimigos, resolva amarelo/vermelho cruzando o `guild_id` com `GetGuildSiegeMatchupInfo`. Se o matchup não estiver disponível, informe apenas `inimiga`; não deduza a cor pelo número da base.
-
-Determine a restrição da torre nesta ordem:
-
-1. campo explícito do matchup ou metadado da base;
-2. presença de qualquer Nat5 confirma `aberta`;
-3. somente Nat4 ou menores não confirma `Nat4`, pois uma base aberta também pode usar esses monstros.
-
-Quando não houver prova suficiente, use `restrição desconhecida`. Nunca transforme essa ausência em `Nat4`.
-
-## Reconstruir as defesas
-
-Para cada `deck_id` atribuído à base:
-
-1. reúna os registros de `defense_unit_list` do deck;
-2. ordene os monstros por `pos_id`;
-3. resolva `unit_master_id` no catálogo `dist/data/monsters.json`;
-4. preserve o primeiro slot como líder;
-5. agrupe composições idênticas e preserve os números dos slots e a quantidade de ocorrências.
-
-Use nome canônico e elemento quando houver ambiguidade. Para pesquisa, expanda equivalências confirmadas pelo mesmo `skillGroupId`, como versões de colaboração e seus substitutos permanentes. Não trate apenas semelhança de nome ou função como equivalência.
-
-Mantenha uma representação de trabalho equivalente a:
-
-```text
-base_number
-ownership: ally | enemy | unknown
-enemy_side: yellow | red | unknown
-restriction: nat4 | open | unknown
-defenses[]:
-  slots[]
-  monsters[]: canonical name, element, com2us id, skill group
-  occurrences
-```
-
-## Buscar counters nas duas fontes
-
-Consulte a base interna e a pesquisa externa de forma independente. A ausência ou presença em uma fonte não impede a consulta da outra.
-
-### Base interna
-
-Consulte os dados atuais do projeto/Supabase em modo somente leitura. Separe:
-
-- defesa exata;
-- variação próxima;
-- counter comprovado pela guilda;
-- counter ainda em teste;
-- data da última validação, quando existir.
-
-### Pesquisa externa
-
-Use a skill `siege-counter-research` somente pelo motor descrito em [`research-workflow.md`](../siege-counter-research/references/research-workflow.md): defesa exata primeiro, nomes equivalentes confirmados, depois variações claramente rotuladas. Não entre nas fases de preview, builds, Guia Visual, aprovação ou persistência.
-
-Quando surgir uma fonte em vídeo, tente a transcrição uma única vez. Se ela não resolver, permita apenas uma verificação visual curta do trecho já indicado. Não faça busca quadro a quadro, não tente vários timestamps e não assista à luta inteira; marque a evidência como parcial ou não verificada e continue.
-
-Para este resumo, não pesquise nem retorne stats, sets de runas, artefatos ou builds completas. Capture apenas o trio de ataque e, quando mudar a decisão, uma instrução mínima como alvo inicial ou necessidade de abrir a luta.
-
-## Unificar e ordenar
-
-Una o mesmo trio encontrado em fontes diferentes em uma única sugestão e preserve todas as origens. Ordene os candidatos por:
-
-1. counter interno comprovado contra a defesa exata;
-2. counter interno em teste contra a defesa exata;
-3. counter externo contra a defesa exata, considerando avaliação, amostra, resultado e frescor;
-4. counter contra variação próxima, sempre marcado como `variação` e abaixo dos exatos.
-
-Um counter interno também sustentado externamente mantém a prioridade e recebe as duas origens. Considere balance patches e a data da última validação; sinalize material possivelmente desatualizado.
-
-Retorne no máximo três counters por defesa. Não force um top 2 ou top 3: se houver somente um counter exato com evidência, mostre somente um. Não preencha lacunas com sugestões de IA ou variações apresentadas como exatas.
-
-Use marcadores compactos:
-
-- `🟢 Guilda`: base interna;
-- `🌐 Pesquisa`: fonte externa;
-- `🟢🌐`: encontrado nas duas;
-- `🧪`: pouca evidência ou precisa de teste; combine com `Guilda` quando for um registro interno ainda não comprovado;
-- `⚠️ Variação`: não corresponde ao trio exato.
-
-## Produzir a mensagem para WhatsApp
-
-Entregue primeiro um bloco copiável, sem tabelas, URLs longas ou explicações extensas:
-
-```text
-🏰 BASE 11 — ABERTA — INIMIGA AMARELA
-5 defesas | 4 composições únicas
-
-1️⃣ Defesa A / Defesa B / Defesa C
-• Ataque A / Ataque B / Ataque C 🟢🌐
-• Ataque D / Ataque E / Ataque F 🌐
-
-2️⃣ + 5️⃣ Defesa D / Defesa E / Defesa F — 2x
-• Ataque G / Ataque H / Ataque I 🧪
-
-⚠️ Confirmar disponibilidade e qualidade das runas antes do ataque.
-
-Legenda: 🟢 Guilda = base interna | 🌐 Pesquisa = fonte externa | 🟢🌐 = ambas | 🧪 = pouca evidência/precisa de teste | ⚠️ Variação = não é o trio exato
-```
-
-Encerre sempre o bloco copiável com essa legenda, mantendo apenas os marcadores que aparecem no resumo quando isso deixar a mensagem mais curta. A legenda deve explicar os emojis por extenso; não presuma que o leitor conhece o significado deles.
-
-Inclua uma nota curta quando:
-
-- houver menos de dois counters exatos;
-- o melhor resultado for apenas uma variação;
-- a origem estiver desatualizada ou tiver amostra muito pequena;
-- a posse, a cor ou a restrição da base não puder ser confirmada.
-
-Depois do bloco, resuma em poucas linhas as limitações relevantes e forneça links das fontes externas usadas. Não apresente preview de cadastro e não peça aprovação para salvar.
+- usa o número visível quando o matchup prova o mapeamento; caso contrário preserva o interno;
+- determina posse pela guilda participante e ignora aliadas;
+- só informa amarelo/vermelho quando isso aparece no matchup;
+- só marca `Nat4` com evidência explícita; somente monstros Nat4 não bastam;
+- não expõe `guild_id`, `wizard_id` ou nomes de jogadores.
 
 ## Limites
 
-- Não grave no banco nem altere registros.
+- Não pesquise counters, nem como fallback.
+- Não consulte nem altere o Supabase.
+- Não atualize o snapshot automaticamente.
+- Não invente counters ou campos ausentes.
 - Não gere HTML, PNG ou Guia Visual.
-- Não recomende stats, runas ou artefatos neste fluxo.
-- Não invente counters para atingir uma quantidade fixa.
-- Não esconda que a evidência é de uma variação.
-- Não trate avaliação comunitária como garantia de vitória.
+- Não faça commit ou deploy.

@@ -36,6 +36,18 @@ Abra `http://localhost:4173`.
 
 Enquanto a configuração do Supabase não estiver preenchida, os dados continuam somente no `localStorage` do navegador.
 
+## Snapshot local para consultas rápidas
+
+Para consultas durante conversas e análises locais, o projeto mantém uma cópia sanitizada e somente leitura dos dados colaborativos do Supabase:
+
+```bash
+npm run sync:supabase-snapshot
+```
+
+O comando reutiliza uma sessão anônima local, baixa defesas, counters, builds, comentários e histórico de edições, valida todas as referências e só então substitui o arquivo `data/local-cache/siege-snapshot.json`. A escrita é atômica: se a rede, autenticação ou validação falhar, o último snapshot válido é preservado.
+
+Tanto o snapshot quanto `data/local-cache/.supabase-session.json` são privados e ignorados pelo Git. A rotina usa apenas a chave pública `publishable`; nunca use `secret` ou `service_role`.
+
 ## Análise batch das bases da Siege
 
 Com o SWEX-NG configurado para exportar os eventos, o comando abaixo procura cliques de bases ainda não processados:
@@ -76,13 +88,13 @@ Eventos `GetGuildSiegeBaseDefenseUnitListPreset` são ignorados por padrão porq
 
 ## Histórico local pós-Siege
 
-O histórico detalhado das Sieges encerradas fica em `data/siege-history/`, sem usar o Supabase. Para normalizar e arquivar a última Siege capturada:
+O histórico detalhado das Sieges encerradas fica em `data/private/siege-history/`, sem usar o Supabase. A pasta é local, ignorada pelo Git e separa automaticamente as partidas por guilda. Para normalizar e arquivar a última Siege capturada:
 
 ```bash
 python .agents/skills/siege-postmortem-summary/scripts/analyze_siege.py --archive --format json
 ```
 
-Cada `match_id` recebe `summary.json`, `manifest.json` e uma pasta `raw/` com os eventos utilizados. `data/siege-history/index.json` cataloga todas as partidas. O resumo preserva cada ataque e defesa disponível, além dos agregados por jogador, composição e confronto.
+Cada `guilds/<guild_slug>/<match_id>` recebe `summary.json`, `manifest.json` e uma pasta `raw/` com os eventos utilizados. `data/private/siege-history/index.json` cataloga todas as partidas. O resumo preserva cada ataque e defesa disponível, além dos agregados por jogador, composição e confronto.
 
 Antes de apagar os captures, valide a integridade:
 
@@ -206,12 +218,12 @@ O valor `"*"` representa a ausência do terceiro atacante ou qualquer terceiro m
 
 ## Sincronização do catálogo
 
-O catálogo é gerado a partir da API pública do SWARFARM e mantém somente monstros obtíveis e despertados, incluindo segundas evoluções. As imagens são baixadas para o próprio site, portanto a aplicação não consulta serviços externos durante o uso.
+O catálogo é gerado a partir da API pública do SWARFARM. `monsters` mantém somente unidades obtíveis e despertadas, incluindo segundas evoluções, para não poluir os seletores da aplicação. `lookupForms` preserva as demais formas nomeadas e elementais — como unidades não despertadas e monstros simples — para resolver integralmente IDs encontrados nos logs. As imagens usadas pela aplicação são baixadas para o próprio site, portanto ela não consulta serviços externos durante o uso.
 
 ```bash
 npm run sync:monsters
 ```
 
-O sincronizador preserva IDs internos existentes, adiciona novas unidades por `externalIds.com2us`, atualiza metadados e Leader Skills, evita duplicações e grava a data da sincronização em `metadata.synchronizedAt`.
+O sincronizador preserva IDs internos existentes, adiciona novas unidades por `externalIds.com2us`, atualiza `lookupForms`, metadados e Leader Skills, evita duplicações e grava a data da sincronização em `metadata.synchronizedAt`.
 
 Ele também detecta automaticamente equivalências entre collab e versão permanente. A ligação só é criada quando as duas unidades possuem o mesmo `skillGroupId`, elemento, estrelas, despertar, atributos base, skill-ups e Leader Skill; compartilhar apenas o grupo de skills não é suficiente. A versão permanente de Summoners War vira o ID canônico e os dois nomes, IDs e retratos continuam disponíveis para busca e exibição.

@@ -123,6 +123,7 @@ test("isola a partida ativa e converte o número interno para o número visível
 
 function monster(com2us, name, skillGroupId) {
   return {
+    id: name.toLowerCase().replaceAll(" ", "-"),
     name,
     canonicalName: name,
     element: "wind",

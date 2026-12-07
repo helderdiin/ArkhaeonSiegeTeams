@@ -34,6 +34,8 @@ Esse evento não contém necessariamente os monstros de cada defesa.
 
 Uma batalha pode aparecer como ataque perdido de A e defesa vencida de B. Conte somente a perspectiva necessária.
 
+Para utilização individual, `used_unit_count_list[].wizard_id` relaciona cada integrante à quantidade de monstros consumidos, enquanto `max_attack_unit_count` informa o limite da partida. Compare esses campos diretamente; a quantidade de batalhas não equivale ao número de ataques disponíveis quando foram usados times com um ou dois monstros.
+
 ## Log detalhado de ataques próprios
 
 Em `GetGuildSiegeBattleLog` com `log_type: 1`:
@@ -45,13 +47,13 @@ Em `GetGuildSiegeBattleLog` com `log_type: 1`:
 - `view_battle_deck_info[0]`: trio atacante;
 - `view_battle_deck_info[1]`: trio defensor.
 
-Os membros dos trios são IDs Com2uS. Resolva-os por `dist/data/monsters.json` em `externalIds.com2us`.
+Os membros dos trios são IDs Com2uS. Resolva-os por `dist/data/monsters.json`, consultando `monsters` e depois `lookupForms` por `externalIds.com2us`. O valor `0` representa slot vazio e deve ser omitido, nunca exibido como monstro desconhecido.
 
 ## Log detalhado de defesas próprias
 
 Em `GetGuildSiegeBattleLog` com `log_type: 2`, cada item contém dono da defesa, atacante, base e resultado. Na estrutura observada, `view_battle_deck_info` possui somente a chave `"1"`, correspondente ao trio defensor.
 
-Não presuma que o trio atacante está disponível. Sem ele, não é possível identificar automaticamente qual counter inimigo foi usado.
+Não presuma que o trio atacante está disponível. Sem ele, não é possível identificar automaticamente qual counter inimigo foi usado. Essa ausência é comportamento normal do evento e não deve gerar aviso no resumo.
 
 ## Histórico agregado
 
@@ -59,6 +61,6 @@ Não presuma que o trio atacante está disponível. Sem ele, não é possível i
 
 ## Validações úteis
 
-- Linhas ofensivas próprias devem normalmente coincidir com `attack_count` da própria guilda.
+- Linhas ofensivas próprias devem normalmente coincidir com `attack_count` da própria guilda. Quando não coincidirem, compare também a soma dos slots não vazios dos times detalhados com `attack_unit_count`: se os monstros usados coincidirem, nenhuma equipe está faltando e a diferença representa contagens sem batalha associada no payload.
 - Não use `attack_unit_count` sozinho como quantidade de ataques.
 - Em `1×1×1`, os adversários também atacam um ao outro; seus ataques totais não equivalem aos ataques sofridos pela própria guilda.

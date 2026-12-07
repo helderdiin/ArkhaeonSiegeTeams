@@ -42,7 +42,7 @@ O analisador resolve IDs Com2uS em `dist/data/monsters.json`, preserva IDs desco
 
 ## Arquivar antes de limpar
 
-O histórico fica em `data/siege-history/`, indexado por `match_id`. Leia [references/archive-schema.md](references/archive-schema.md) quando precisar consultar, migrar ou validar arquivos antigos.
+O histórico fica em `data/private/siege-history/`, separado por guilda e indexado por `match_id`. Essa árvore é local, privada e ignorada pelo Git. Leia [references/archive-schema.md](references/archive-schema.md) quando precisar consultar, migrar ou validar arquivos antigos.
 
 Cada partida deve preservar:
 
@@ -84,7 +84,11 @@ Não some as duas perspectivas. Compare a contagem detalhada de ataques próprio
 
 O `log_type: 1` revela trio atacante e defensor. Use-o para medir aproveitamento ofensivo, defesas inimigas problemáticas e evidência de counters reais. Preserve vitórias e derrotas.
 
+Para medir utilização, use `used_unit_count_list[].used_unit_count` por integrante e compare com `max_attack_unit_count`. Não infira ataques faltantes apenas pela quantidade de batalhas: ataques com um ou dois monstros permitem mais confrontos dentro do mesmo limite de 30 unidades.
+
 O `log_type: 2` normalmente revela apenas o trio defensor. Use-o para medir holds, derrotas, amostra e donos da composição. Não invente o ataque inimigo nem declare qual counter venceu uma defesa quando esse trio não estiver no payload.
+
+A ausência do trio atacante inimigo em `log_type: 2` é comportamento normal do jogo, não uma divergência. Não a inclua nos avisos nem nas limitações do resumo; apenas respeite a ausência internamente.
 
 ## Consolidar equivalências
 
@@ -107,10 +111,11 @@ Entregue primeiro um bloco curto e copiável para WhatsApp contendo:
 2. ataques, vitórias, derrotas e aproveitamento ofensivo;
 3. ataques sofridos, holds, derrotas e aproveitamento defensivo;
 4. destaques ofensivos com amostra suficiente;
-5. defesas que mais seguraram e defesas que pedem revisão;
-6. counters observados mais úteis, com placar do confronto;
-7. limitações e divergências relevantes;
-8. legenda.
+5. logo abaixo dos destaques individuais, uma seção `⏳ ATAQUES NÃO UTILIZADOS`: liste primeiro quem não atacou e depois quem usou menos que `max_attack_unit_count`, mostrando `usados/limite` e quantos sobraram; se todos usaram o limite, confirme isso em uma linha;
+6. defesas que mais seguraram e defesas que pedem revisão;
+7. counters observados mais úteis, com placar do confronto;
+8. limitações e divergências relevantes;
+9. legenda.
 
 Depois do bloco, ofereça detalhes somente quando ajudarem a decisão: tabela completa por jogador, todas as composições, histórico entre Sieges ou evidências de um confronto específico.
 

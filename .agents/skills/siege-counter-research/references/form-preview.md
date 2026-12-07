@@ -12,6 +12,7 @@ Apresente um único counter principal por preview, salvo pedido explícito em co
 - Slot 2: nome canônico e alternativas do slot.
 - Slot 3: nome canônico, alternativas ou wildcard quando realmente aplicável.
 - Informe se a defesa exata já existe e será reutilizada.
+- Se o catálogo marcar uma versão SW e uma versão collab com o mesmo `canonicalId`, mostre o nome lógico combinado, mas não liste a versão collab como alternativa. No plano do Guia Visual, registre que o slot usará retrato dividido 50%/50% como na Web.
 
 Os dois primeiros slots não podem ser wildcard. O terceiro pode ser `*` somente quando a proposta representar de fato uma família de defesas.
 
@@ -87,6 +88,7 @@ Use uma tabela com:
 - retratos locais encontrados;
 - retratos ausentes;
 - badges de elemento e imagens de Leader Skill resolvidos para cada slot e alternativa;
+- pares SW/collab equivalentes resolvidos como um único retrato dividido verticalmente, nunca como `OU` ou alternativa;
 - dados que aparecerão na arte;
 - versão prevista do asset.
 

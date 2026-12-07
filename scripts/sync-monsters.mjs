@@ -73,6 +73,16 @@ for (const remoteMonster of playable) {
 
 merged.sort((a, b) => a.name.localeCompare(b.name, "en") || a.element.localeCompare(b.element));
 const deduplicated = [...new Map(merged.map((monster) => [monster.externalIds.com2us, monster])).values()];
+const primaryCom2usIds = new Set(deduplicated.map((monster) => monster.externalIds.com2us));
+const lookupForms = remote
+  .filter((monster) =>
+    Number.isFinite(Number(monster.com2us_id)) &&
+    validElements.has(String(monster.element).toLowerCase()) &&
+    String(monster.name || "").trim()
+  )
+  .filter((monster) => !primaryCom2usIds.has(monster.com2us_id))
+  .map(toLookupForm)
+  .sort((a, b) => a.externalIds.com2us - b.externalIds.com2us);
 
 deduplicated.forEach((monster) => delete monster.equivalence);
 const catalogByCom2us = new Map(deduplicated.map((monster) => [monster.externalIds.com2us, monster]));
@@ -112,8 +122,9 @@ const output = {
     synchronizedAt: new Date().toISOString(),
     remoteRecordCount: remote.length,
     equivalentKitCount: equivalentGroups.length,
-    selection: "obtainable awakened monsters, including second awakenings; leader skills are explicit objects or null",
+    selection: "primary monsters are obtainable awakened forms; lookupForms covers every named elemental form returned by SWARFARM",
   },
+  lookupForms,
   monsters: deduplicated,
 };
 await writeFile(catalogPath, `${JSON.stringify(output, null, 2)}\n`);
@@ -123,6 +134,7 @@ console.log(JSON.stringify({
   playableRecords: playable.length,
   previousCatalog: localCatalog.monsters.length,
   currentCatalog: deduplicated.length,
+  lookupForms: lookupForms.length,
   equivalentKits: equivalentGroups.length,
   downloadedImages: downloaded,
 }, null, 2));
@@ -166,6 +178,30 @@ function toRelatedForm(monster) {
     awakenLevel: monster.awaken_level,
     obtainable: monster.obtainable,
     bestiarySlug: monster.bestiary_slug,
+  };
+}
+
+function toLookupForm(monster) {
+  const element = String(monster.element).toLowerCase();
+  const elementLabel = element[0].toUpperCase() + element.slice(1);
+  const image = monster.image_filename ? `assets/monsters/${basename(monster.image_filename)}` : null;
+  return {
+    id: null,
+    name: monster.name,
+    canonicalName: `${monster.name} (${elementLabel})`,
+    element,
+    image: image && existsSync(resolve(root, "dist", image)) ? image : null,
+    aliases: [],
+    externalIds: { com2us: monster.com2us_id, swarfarm: monster.id },
+    familyId: monster.family_id,
+    skillGroupId: monster.skill_group_id,
+    bestiarySlug: monster.bestiary_slug,
+    gameData: {
+      awakenLevel: monster.awaken_level,
+      obtainable: monster.obtainable,
+      leaderSkill: toLeaderSkill(monster.leader_skill),
+    },
+    identitySource: { providerId: "swarfarm", matchedBy: "com2us_id" },
   };
 }
 

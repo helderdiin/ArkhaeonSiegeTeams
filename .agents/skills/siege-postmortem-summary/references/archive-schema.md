@@ -1,16 +1,22 @@
 # Arquivo local de histórico da Siege
 
-O histórico vive em `data/siege-history/` e nunca depende do Supabase.
+O histórico vive em `data/private/siege-history/`, é ignorado pelo Git e nunca depende do Supabase. A guilda vem do próprio evento; não a presuma nem reutilize a guilda atual para reclassificar partidas antigas.
 
 ```text
-data/siege-history/
+data/private/siege-history/
 ├── index.json
-└── <match_id>/
-    ├── manifest.json
-    ├── summary.json
-    └── raw/
-        └── <timestamp>-<evento>.json
+└── guilds/
+    └── <guild_slug>/
+        └── <match_id>/
+            ├── manifest.json
+            ├── summary.json
+            └── raw/
+                └── <timestamp>-<evento>.json
 ```
+
+`index.json` pode registrar `currentGuild` como contexto operacional para as próximas Sieges. Isso não altera a autoria histórica: cada arquivo continua classificado pela guilda presente nos eventos da própria partida.
+
+Estados antigos de `.siege-batch` podem ser preservados em `<match_id>/working-state/` e listados separadamente em `workingStates`. Eles não são partidas arquivadas, não recebem status `complete` e nunca devem ser tratados como substitutos de `summary.json`, `manifest.json` e `raw/`.
 
 ## `summary.json`
 

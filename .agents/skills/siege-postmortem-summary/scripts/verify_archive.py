@@ -39,9 +39,15 @@ def verify(archive_root: Path, match_id: str | None) -> dict[str, Any]:
     if entry is None:
         raise ValueError(f"match_id não encontrado no índice: {match_id}")
 
-    destination = archive_root / str(entry["matchId"])
-    manifest = load_json(destination / "manifest.json")
-    summary = load_json(destination / "summary.json")
+    manifest_path = (archive_root / str(entry.get("manifest") or f"{entry['matchId']}/manifest.json")).resolve()
+    summary_path = (archive_root / str(entry.get("path") or f"{entry['matchId']}/summary.json")).resolve()
+    if archive_root not in manifest_path.parents or archive_root not in summary_path.parents:
+        raise ValueError("o índice aponta para fora do arquivo privado")
+    destination = manifest_path.parent
+    if summary_path.parent != destination:
+        raise ValueError("resumo e manifesto não pertencem ao mesmo arquivo")
+    manifest = load_json(manifest_path)
+    summary = load_json(summary_path)
     errors = []
 
     for source in manifest.get("sourceEvents") or []:
@@ -84,7 +90,7 @@ def verify(archive_root: Path, match_id: str | None) -> dict[str, Any]:
 def parse_args() -> argparse.Namespace:
     project_root = Path(__file__).resolve().parents[4]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive-dir", default=str(project_root / "data/siege-history"))
+    parser.add_argument("--archive-dir", default=str(project_root / "data/private/siege-history"))
     parser.add_argument("--match-id")
     return parser.parse_args()
 

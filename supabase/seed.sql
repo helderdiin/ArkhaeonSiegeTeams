@@ -17,7 +17,7 @@ values
   (
     'siege-team-helper:juno-lucia-cayde-vs-seara-robo-f29',
     null,
-    'LETHALX',
+    'ZEKKEN',
     array['juno', 'lucia', 'cayde'],
     '[[], [], []]'::jsonb,
     array['seara', 'robo-f29', '*'],
@@ -84,7 +84,7 @@ values
   (
     'siege-team-helper:aragorn-racuni-gyomei-vs-sylvia-daphnis',
     null,
-    'LETHALX',
+    'ZEKKEN',
     array['fire-aragorn', 'racuni', 'gyomei-himejima'],
     '[[], [], ["windy"]]'::jsonb,
     array['sylvia', 'daphnis', 'wind-zenitsu'],
@@ -151,7 +151,7 @@ values
   (
     'siege-team-helper:delphoi-triana-roid-vs-galleon-bernard',
     null,
-    'LETHALX',
+    'ZEKKEN',
     array['delphoi', 'triana', 'roid'],
     '[[], [], []]'::jsonb,
     array['galleon', 'bernard', '*'],
@@ -175,7 +175,7 @@ values
   (
     'siege-team-helper:chiwu-deborah-legolas-vs-tarnisha-miles',
     null,
-    'LETHALX',
+    'ZEKKEN',
     array['chiwu', 'deborah', 'legolas-wind'],
     '[[], [], []]'::jsonb,
     array['tarnisha', 'miles', '*'],
@@ -199,7 +199,7 @@ values
   (
     'siege-team-helper:mihyang-windy-vigor-vs-carcano-liu-mei',
     null,
-    'LETHALX',
+    'ZEKKEN',
     array['mihyang', 'windy', 'vigor'],
     '[[], [], []]'::jsonb,
     array['carcano', 'liu-mei', '*'],

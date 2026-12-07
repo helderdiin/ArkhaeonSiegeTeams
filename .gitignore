@@ -3,3 +3,6 @@ dist/supabase-config.js
 .env*
 node_modules/
 .siege-batch/
+.siege-preflight/
+data/local-cache/
+data/private/

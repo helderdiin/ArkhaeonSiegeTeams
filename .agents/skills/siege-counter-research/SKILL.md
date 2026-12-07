@@ -24,7 +24,7 @@ Quando uma fonte for YouTube ou outro vídeo, tente obter a transcrição uma ú
 Antes da pesquisa externa detalhada:
 
 1. Leia o catálogo local para resolver nomes, elementos, IDs e retratos.
-2. Consulte os dados atuais do projeto/Supabase para detectar a defesa exata, variações próximas e counters já cadastrados.
+2. Consulte primeiro `data/local-cache/siege-snapshot.json` quando ele existir e tiver no máximo 26 horas, conforme o `AGENTS.md`. Se o snapshot estiver ausente, vencido ou incompleto, acesse o Supabase primeiro pelo plugin/MCP oficial; use o dashboard apenas como fallback quando o MCP estiver indisponível, sem autenticação ou sem a capacidade necessária.
 3. Preserve nomes e IDs canônicos. Nunca invente um monstro, build, artefato, estatística ou resultado.
 
 ## Montar o preview
@@ -48,6 +48,7 @@ Quando uma fonte trouxer uma build completa, leia e aplique [build-generalizatio
 
 Não agrupe composições apenas porque dois dos três monstros são iguais. Avalie se a troca preserva a estratégia completa.
 
+- Antes de criar alternativas, consulte `equivalence` no catálogo. Uma versão própria de Summoners War e sua versão collab com o mesmo `canonicalId` são uma única identidade lógica, não alternativas: use apenas o ID canônico nos dados e planeje um retrato dividido 50%/50% no Guia Visual, igual ao padrão Web.
 - Cadastre o monstro como alternativa de um slot somente quando ele cumprir essencialmente a mesma função, mantiver a mesma condição de vitória e não exigir mudanças relevantes de ordem de turnos, prioridade de alvo, pilotagem, riscos ou build do restante do time.
 - Cadastre um counter separado quando a troca alterar a condição de vitória, a função do slot, a ordem de turnos, a prioridade de alvo, a pilotagem, os riscos, as builds necessárias ou a força/tipo da evidência.
 - Quando houver um núcleo de dois monstros compartilhado, trate as composições como uma mesma família para fins de explicação, mas não force alternativas se os campos `gamePlan`, `turnOrder`, `targetPriority`, `risks`, `builds` ou `evidence` precisarem contar histórias diferentes.
@@ -71,7 +72,7 @@ Finalize perguntando exatamente se o usuário aprova aquele preview para gerar o
 - Considere aprovação apenas uma resposta inequívoca ao preview vigente, como “aprovado”, “pode salvar” ou equivalente.
 - A aprovação autoriza a geração local do HTML/PNG e a gravação daquele counter no Supabase. Não autoriza commit, push, integração na UI ou deploy.
 
-Depois da aprovação, siga [approval-and-save.md](references/approval-and-save.md). Use uma sessão autenticada do dashboard do Supabase para inserir ou atualizar o registro diretamente no banco: tente primeiro o navegador interno do Codex e, se a autenticação falhar, use a sessão autenticada do Chrome. Não preencha o formulário público campo a campo. Se surgir qualquer conflito que mude o conteúdo aprovado, interrompa a persistência e apresente um preview revisado.
+Depois da aprovação, siga [approval-and-save.md](references/approval-and-save.md). Use primeiro o plugin/MCP oficial do Supabase para toda leitura direta e persistência: identifique inequivocamente o projeto, releia os registros envolvidos, execute o DML por `execute_sql` em transação e verifique o resultado por nova consulta. Nunca use `apply_migration` para inserir ou atualizar dados; ele é reservado a DDL versionado. Recorra ao dashboard somente se o MCP estiver indisponível, sem autenticação ou sem a capacidade necessária: navegador interno do Codex primeiro e Chrome autenticado depois. Não preencha o formulário público campo a campo. Se surgir qualquer conflito que mude o conteúdo aprovado, interrompa a persistência e apresente um preview revisado.
 
 ## Encerrar
 

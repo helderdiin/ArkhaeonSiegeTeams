@@ -6,8 +6,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sys
+import unicodedata
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -93,7 +95,7 @@ def load_catalog(path: Path) -> dict[int, dict[str, Any]]:
     if data is None:
         raise ValueError(f"catálogo inválido: {path}")
     result = {}
-    for monster in data.get("monsters") or []:
+    for monster in [*(data.get("monsters") or []), *(data.get("lookupForms") or [])]:
         com2us_id = (monster.get("externalIds") or {}).get("com2us")
         if com2us_id is not None:
             result[int(com2us_id)] = monster
@@ -112,7 +114,15 @@ def extract_deck(info: Any, index: int) -> list[int]:
         value = info.get(str(index), info.get(index))
     if not isinstance(value, list):
         return []
-    return [int(item) for item in value]
+    ids = []
+    for item in value:
+        try:
+            com2us_id = int(item)
+        except (TypeError, ValueError):
+            continue
+        if com2us_id > 0:
+            ids.append(com2us_id)
+    return ids
 
 
 def make_team(ids: list[int], catalog: dict[int, dict[str, Any]]) -> dict[str, Any]:
@@ -256,8 +266,22 @@ def player_groups(summary: dict[str, Any] | None, guild_id: int) -> list[dict[st
         for item in summary.get("wizard_info_list") or []
         if int(item.get("guild_id", -1)) == guild_id
     }
+    used_monsters = {
+        int(item["wizard_id"]): int(item.get("used_unit_count") or 0)
+        for item in summary.get("used_unit_count_list") or []
+        if item.get("wizard_id") is not None
+    }
+    monster_limit = int(summary.get("max_attack_unit_count") or 0)
     stats = {
-        wizard_id: {"player": name, "attacks": 0, "attack_wins": 0, "defenses": 0, "holds": 0}
+        wizard_id: {
+            "player": name,
+            "attacks": 0,
+            "attack_wins": 0,
+            "defenses": 0,
+            "holds": 0,
+            "used_monsters": used_monsters.get(wizard_id, 0),
+            "monster_limit": monster_limit,
+        }
         for wizard_id, name in names.items()
     }
     for row in summary.get("wizard_battle_log_list") or []:
@@ -278,8 +302,26 @@ def player_groups(summary: dict[str, Any] | None, guild_id: int) -> list[dict[st
         item["attack_rate"] = percentage(item["attack_wins"], item["attacks"])
         item["defense_losses"] = item["defenses"] - item["holds"]
         item["hold_rate"] = percentage(item["holds"], item["defenses"])
+        item["unused_monsters"] = max(item["monster_limit"] - item["used_monsters"], 0)
         output.append(item)
     return sorted(output, key=lambda item: (item["attack_wins"], item["attacks"]), reverse=True)
+
+
+def participation_summary(players: list[dict[str, Any]]) -> dict[str, Any]:
+    monster_limit = max((int(item.get("monster_limit") or 0) for item in players), default=0)
+    no_attacks = [item for item in players if item["attacks"] == 0]
+    partial = [
+        item
+        for item in players
+        if item["attacks"] > 0 and item.get("unused_monsters", 0) > 0
+    ]
+    sort_key = lambda item: (-int(item.get("unused_monsters") or 0), str(item["player"]))
+    return {
+        "monster_limit": monster_limit,
+        "all_used": bool(players) and all(item.get("unused_monsters", 0) == 0 for item in players),
+        "no_attacks": sorted(no_attacks, key=sort_key),
+        "partial_usage": sorted(partial, key=sort_key),
+    }
 
 
 def history_rows(data: dict[str, Any] | None, guild_id: int) -> list[dict[str, Any]]:
@@ -336,6 +378,42 @@ def render_markdown(report: dict[str, Any]) -> str:
         "🛡️ DEFESA",
         f"• {defend['holds']} holds / {defend['losses']} derrotas — {pt_percentage(defend['rate'])}%",
     ]
+    individual_highlights = [
+        item
+        for item in report["players"]
+        if item["attacks"] >= 5 and item["attack_losses"] == 0
+    ]
+    individual_highlights.sort(
+        key=lambda item: (item["attack_wins"], item["holds"], item["hold_rate"] or 0), reverse=True
+    )
+    if individual_highlights:
+        lines.extend(["", "🔥 DESTAQUES INDIVIDUAIS"])
+        for item in individual_highlights[:4]:
+            defense_suffix = (
+                f" + {item['holds']}/{item['defenses']} holds" if item["holds"] else ""
+            )
+            lines.append(
+                f"• {item['player']} — {item['attack_wins']}/{item['attacks']} no ataque{defense_suffix}"
+            )
+
+    participation = report.get("participation") or {}
+    monster_limit = int(participation.get("monster_limit") or 0)
+    if monster_limit:
+        lines.extend(["", "⏳ ATAQUES NÃO UTILIZADOS"])
+        no_attacks = participation.get("no_attacks") or []
+        partial_usage = participation.get("partial_usage") or []
+        if no_attacks:
+            lines.append(
+                "• Não atacaram: "
+                + ", ".join(f"{item['player']} (0/{monster_limit})" for item in no_attacks)
+            )
+        for item in partial_usage:
+            lines.append(
+                f"• {item['player']} — {item['used_monsters']}/{monster_limit} monstros usados "
+                f"({item['unused_monsters']} não usados)"
+            )
+        if participation.get("all_used"):
+            lines.append(f"• Todos os participantes usaram {monster_limit}/{monster_limit} monstros.")
     ranked_defenses = sorted(
         defense["compositions"], key=lambda item: (item["holds"], item["battles"]), reverse=True
     )[:3]
@@ -363,7 +441,10 @@ def render_markdown(report: dict[str, Any]) -> str:
 
 def archive_report(report: dict[str, Any], archive_root: Path) -> dict[str, Any]:
     match_id = str(report["match"]["match_id"])
-    destination = archive_root.expanduser().resolve() / match_id
+    archive_root = archive_root.expanduser().resolve()
+    guild_slug = slugify(report["guild"]["name"])
+    relative_destination = Path("guilds") / guild_slug / match_id
+    destination = archive_root / relative_destination
     raw_destination = destination / "raw"
     raw_destination.mkdir(parents=True, exist_ok=True)
 
@@ -402,13 +483,13 @@ def archive_report(report: dict[str, Any], archive_root: Path) -> dict[str, Any]
             "status": existing_manifest["status"],
             "writeStatus": "preserved_higher_quality_archive",
             "attemptedStatus": status,
-            "path": match_id,
+            "path": relative_destination.as_posix(),
         }
     archive_metadata = {
         "schemaVersion": 1,
         "status": status,
         "writeStatus": "written",
-        "path": match_id,
+        "path": relative_destination.as_posix(),
         "archivedAt": archived_at,
         "summary": "summary.json",
         "manifest": "manifest.json",
@@ -438,19 +519,21 @@ def archive_report(report: dict[str, Any], archive_root: Path) -> dict[str, Any]
     }
     write_json_atomic(destination / "summary.json", archived_report)
     write_json_atomic(destination / "manifest.json", manifest)
-    update_archive_index(archive_root.expanduser().resolve(), manifest)
+    update_archive_index(archive_root, manifest)
     return archive_metadata
 
 
 def update_archive_index(archive_root: Path, manifest: dict[str, Any]) -> None:
     index_path = archive_root / "index.json"
-    index = load_json(index_path) or {"schemaVersion": 1, "archives": []}
+    index = load_json(index_path) or {"schemaVersion": 2, "archives": []}
+    index["schemaVersion"] = max(int(index.get("schemaVersion") or 1), 2)
     match_id = manifest["match"]["match_id"]
+    archive_path = manifest["path"]
     entry = {
         "matchId": match_id,
         "siegeId": manifest["match"].get("siege_id"),
-        "path": f"{match_id}/summary.json",
-        "manifest": f"{match_id}/manifest.json",
+        "path": f"{archive_path}/summary.json",
+        "manifest": f"{archive_path}/manifest.json",
         "status": manifest["status"],
         "archivedAt": manifest["archivedAt"],
         "guild": manifest["guild"]["name"],
@@ -463,6 +546,13 @@ def update_archive_index(archive_root: Path, manifest: dict[str, Any]) -> None:
     index["archives"].sort(key=lambda item: str(item.get("finish") or ""), reverse=True)
     index["updatedAt"] = manifest["archivedAt"]
     write_json_atomic(index_path, index)
+
+
+def slugify(value: str) -> str:
+    normalized = unicodedata.normalize("NFKD", value or "")
+    ascii_value = normalized.encode("ascii", "ignore").decode("ascii").lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", ascii_value).strip("-")
+    return slug or "guilda-sem-nome"
 
 
 def write_json_atomic(path: Path, value: dict[str, Any]) -> None:
@@ -541,7 +631,20 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
     warnings = []
     expected_attacks = own.get("attack_count")
     if expected_attacks is not None and attacks and int(expected_attacks) != len(attacks):
-        warnings.append(f"Ataques detalhados: {len(attacks)}; total agregado: {expected_attacks}.")
+        expected_attack_units = own.get("attack_unit_count")
+        detailed_attack_units = sum(len(item["attack"]["com2us_ids"]) for item in attacks)
+        difference = int(expected_attacks) - len(attacks)
+        if expected_attack_units is not None and int(expected_attack_units) == detailed_attack_units:
+            warnings.append(
+                f"O agregado registra {expected_attacks} ataques e o log contém {len(attacks)} batalhas. "
+                f"Os {detailed_attack_units} monstros usados estão integralmente detalhados; "
+                f"{difference} contagens extras não possuem batalha nem equipe associada no payload."
+            )
+        else:
+            warnings.append(
+                f"Ataques detalhados: {len(attacks)}; total agregado: {expected_attacks}; "
+                f"monstros detalhados: {detailed_attack_units}; total agregado de monstros: {expected_attack_units}."
+            )
     if len(opponents) == 1 and defenses:
         expected_defenses = opponents[0].get("attack_count")
         if expected_defenses is not None and int(expected_defenses) != len(defenses):
@@ -559,13 +662,12 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
         missing.append(f"{EVENTS['battle']} log_type 2")
     if missing:
         warnings.append("Eventos ausentes: " + ", ".join(missing) + ".")
-    if defense_data:
-        warnings.append("O log defensivo não expõe o trio atacante inimigo na estrutura observada.")
 
     match_info = (matchup or {}).get("match_info") or {}
     sources = {key: str(value[0]) if value else None for key, value in selected.items()}
     sources["battle_log_type_1"] = str(battles[1][0]) if 1 in battles else None
     sources["battle_log_type_2"] = str(battles[2][0]) if 2 in battles else None
+    players = player_groups(summary, own_guild_id)
     return {
         "match": {
             "match_id": match_id,
@@ -593,7 +695,8 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
                 for item in opponents
             ],
         },
-        "players": player_groups(summary, own_guild_id),
+        "players": players,
+        "participation": participation_summary(players),
         "history": history_rows(history, own_guild_id),
         "offense": {
             "summary": totals(attacks, "win"),
@@ -629,8 +732,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--archive-dir",
-        default=str(project_root / "data/siege-history"),
-        help="Diretório local do histórico de Sieges.",
+        default=str(project_root / "data/private/siege-history"),
+        help="Diretório privado local do histórico de Sieges.",
     )
     return parser.parse_args()
 

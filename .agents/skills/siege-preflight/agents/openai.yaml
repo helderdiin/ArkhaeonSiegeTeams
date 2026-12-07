@@ -1,0 +1,4 @@
+interface:
+  display_name: "Warmup de Nova Siege"
+  short_description: "Limpa captures e prepara uma nova Siege"
+  default_prompt: "Use $siege-preflight para preparar o início de uma nova Siege com aprovação antes de limpar os captures antigos."

@@ -11,12 +11,14 @@ Execute este fluxo somente após aprovação inequívoca do preview vigente.
 
 ### Caminho preferido de persistência
 
-- Tente primeiro o dashboard do Supabase pelo navegador interno do Codex (`iab` / `@Browser`). Se essa sessão não autenticar ou apresentar erro de login, use o dashboard na sessão autenticada do Chrome e continue pelo SQL Editor ou Table Editor.
+- Use primeiro o plugin/MCP oficial do Supabase para toda leitura direta e persistência. Liste ou consulte os projetos quando necessário e selecione o projeto exato por nome e `project_id`; nunca presuma o destino quando houver ambiguidade.
+- Pelo MCP, releia `profiles`, `defenses` e `strategies` antes da mutação. Resolva o `owner_id` por um perfil existente e inequívoco; se houver zero ou mais de um perfil para o nick aprovado, pare e peça identificação.
+- Para DML, use `execute_sql` e execute a mutação em transação. `apply_migration` é exclusivo para DDL versionado e nunca deve ser usado para cadastrar ou editar counters.
+- Após a mutação, faça outra consulta pelo MCP e compare todos os campos aprovados com o registro persistido.
+- Use o dashboard somente como fallback quando o plugin/MCP estiver indisponível, sem autenticação ou sem a capacidade necessária. Nesse caso, tente primeiro o navegador interno do Codex (`iab` / `@Browser`); se essa sessão não autenticar ou apresentar erro de login, use a sessão autenticada do Chrome e continue pelo SQL Editor ou Table Editor.
 - Não use o formulário público do ARKHÆON Siege Teams para cadastrar campo por campo quando essa sessão autenticada estiver disponível.
-- Antes do SQL, releia as linhas atuais de `profiles`, `defenses` e `strategies`. Resolva o `owner_id` por um perfil existente e inequívoco; se houver zero ou mais de um perfil para o nick aprovado, pare e peça identificação.
 - Execute a mutação em transação, reutilize a defesa exata existente e restrinja qualquer `update` ao ID do counter verificado. Nunca apague nem sobrescreva outro counter para evitar duplicação.
 - Inclua `sections.referenceImage` no mesmo `insert` sempre que possível. Se o counter já tiver sido criado parcialmente, atualize somente esse registro em vez de criar outro.
-- Após a mutação, faça uma consulta de releitura no próprio Supabase e compare todos os campos aprovados.
 
 Se não houver autenticação/autoria válida, pare antes da gravação. Ainda é permitido preparar os artefatos locais aprovados, mas relate que o banco não foi alterado.
 
@@ -29,9 +31,11 @@ Requisitos mínimos:
 - composição determinística em HTML/CSS;
 - canvas e captura exatamente `1536 × 1024 px`;
 - PNGs originais do catálogo local, sem redesenho generativo;
+- pares SW/collab com o mesmo `canonicalId` renderizados como um único retrato vertical 50%/50%, igual ao `.split-monster-portrait` da Web, com a versão canônica de SW à esquerda e a collab à direita; nunca use `OU`, dois retratos ou uma alternativa de banco para representar a mesma identidade;
 - badges oficiais de elemento no canto superior direito de todos os retratos;
 - imagens oficiais de Leader Skill no canto inferior esquerdo de cada possível líder, inclusive alternativas;
 - badges legíveis e proporcionais, sem ocultar a área central do retrato ou o nome;
+- somente um badge de elemento e um badge de Leader Skill sobre cada retrato dividido equivalente;
 - somente escala, enquadramento e borda elemental nos retratos;
 - nome e elemento sem retrato substituto quando o asset original não existir;
 - dados de artefatos quando aprovados e existentes;
@@ -46,7 +50,7 @@ Valide no DOM:
 - todas as imagens carregadas;
 - nenhum texto cortado.
 
-Inspecione visualmente o PNG e confira defesa, ataque, alternativas, elementos, Leader Skills, ordem, stats, runas, artefatos, riscos e autoria. Se a correção exigir mudar dados do preview, pare e solicite nova aprovação.
+Inspecione visualmente o PNG e confira defesa, ataque, alternativas reais, equivalências SW/collab, elementos, Leader Skills, ordem, stats, runas, artefatos, riscos e autoria. Se a correção exigir mudar dados do preview, pare e solicite nova aprovação.
 
 ## 3. Preparar metadados do asset
 
@@ -62,7 +66,7 @@ Não confunda a criação local do asset com publicação. O caminho pode depend
 
 ## 4. Salvar o counter
 
-- Use o dashboard autenticado do Supabase conforme o caminho preferido acima: navegador interno primeiro e Chrome como fallback de autenticação. Recorra ao fluxo autenticado do aplicativo somente quando nenhum dashboard estiver disponível.
+- Use o plugin/MCP oficial do Supabase conforme o caminho preferido acima. Recorra ao dashboard autenticado somente como fallback do MCP e ao fluxo autenticado do aplicativo somente quando nenhum dos dois estiver disponível.
 - Grave exatamente ataque, defesa, alternativas, classificação, builds e seções aprovados.
 - Grave a build mínima aprovada. A build completa da fonte permanece como evidência e não deve substituir silenciosamente a recomendação simplificada.
 - Para um counter novo desta pesquisa, confirme `safety: experimental` e `status: needs_testing` antes de gravar.

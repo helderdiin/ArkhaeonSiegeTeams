@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extrair Counter do YouTube"
+  short_description: "Analisa HTML e prints fornecidos pelo usuário"
+  default_prompt: "Use $siege-youtube-counter-extract para analisar este link, o HTML da transcrição e os prints que estou enviando, sem acessar o vídeo."

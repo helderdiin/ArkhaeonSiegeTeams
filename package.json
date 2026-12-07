@@ -6,11 +6,18 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "sync:monsters": "node scripts/sync-monsters.mjs",
+    "sync:supabase-snapshot": "node scripts/sync-supabase-snapshot.mjs",
     "test:monster-equivalence": "node --test scripts/monster-equivalence.test.mjs",
+    "test:supabase-snapshot": "node --test scripts/supabase-snapshot.test.mjs",
+    "siege:preflight": "node scripts/siege-preflight.mjs",
+    "test:siege-preflight": "node --test scripts/siege-preflight.test.mjs",
     "siege:batch": "node scripts/siege-batch.mjs",
+    "siege:summary": "node scripts/siege-local-summary.mjs",
+    "test:siege-summary": "node --test scripts/siege-local-summary.test.mjs",
     "test:siege-batch": "node --test scripts/siege-batch.test.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.119.1",
     "sharp": "^0.35.5"
   }
 }

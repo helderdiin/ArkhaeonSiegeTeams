@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1536, initial-scale=1">
+  <title>Mihyang, Chilling e Yeji vs Moore, Parjanya e Bellenus · ARKHÆON</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #0e1c20; --surface: #192d31; --deep: #13262a; --line: #3a5960;
+      --text: #f3efe7; --muted: #bbcacc; --copper: #e7a186; --aqua: #a9dfcf;
+      --blue: #a6cfdf; --amber: #f0d38f; --water: #55a7db; --fire: #df735e;
+    }
+    html, body { width: 1536px; height: 1024px; margin: 0; }
+    body {
+      padding: 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas { height: 100%; display: grid; grid-template-rows: 72px 138px 170px minmax(0, 1fr); gap: 12px; }
+    .header { display: grid; grid-template-columns: 244px minmax(0, 1fr) auto; align-items: center; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { flex: none; width: 64px; height: 64px; border: 1px solid #8e714c; border-radius: 11px; }
+    .brand strong, .brand span { display: block; }
+    .brand strong { font-size: 23px; line-height: 1.12; }
+    .brand span { margin-top: 4px; color: var(--muted); font-size: 13px; letter-spacing: .09em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: 37px; line-height: 1.18; letter-spacing: -.035em; }
+    .badges { display: flex; gap: 8px; }
+    .badge { padding: 9px 13px; border: 1px solid; border-radius: 8px; font-size: 14px; font-weight: 700; }
+    .experimental { color: var(--amber); border-color: #806b46; background: #332d22; }
+    .testing { color: var(--blue); border-color: #507b8d; background: #203743; }
+    .panel { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .team { display: grid; grid-template-columns: 168px minmax(0, 1fr); }
+    .intro { display: flex; align-items: center; padding: 18px; border-right: 1px solid var(--line); border-radius: 13px 0 0 13px; }
+    .intro h2 { margin: 0; font-size: 28px; letter-spacing: -.025em; }
+    .def { border-color: #795044; }
+    .def .intro { color: var(--copper); background: #3b2924; border-color: #795044; }
+    .atk { border-color: #537c72; }
+    .atk .intro { color: var(--aqua); background: #203c37; border-color: #537c72; }
+    .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .slot { display: flex; align-items: center; gap: 14px; padding: 0 22px; border-left: 1px solid var(--line); }
+    .slot:first-child { border-left: 0; }
+    .portrait-wrap { position: relative; flex: none; }
+    .portrait { display: block; width: 100px; height: 100px; object-fit: cover; border: 3px solid; border-radius: 12px; }
+    .atk .portrait { width: 126px; height: 126px; }
+    .portrait.water { border-color: var(--water); }
+    .portrait.fire { border-color: var(--fire); }
+    .element, .leader { position: absolute; z-index: 3; object-fit: contain; }
+    .element { top: 5px; right: 5px; width: 25px; height: 25px; }
+    .leader { bottom: 5px; left: 5px; width: 34px; height: 34px; }
+    .atk .element { width: 30px; height: 30px; }
+    .atk .leader { width: 39px; height: 39px; }
+    .split { position: relative; overflow: hidden; }
+    .split img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .split img:first-child { clip-path: inset(0 50% 0 0); }
+    .split img:last-child { clip-path: inset(0 0 0 50%); }
+    .split::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: #d3dfdc; transform: translateX(-.5px); }
+    .copy { min-width: 0; }
+    .copy strong, .copy span { display: block; }
+    .copy strong { font-size: 23px; line-height: 1.12; }
+    .atk .copy strong { font-size: 26px; }
+    .copy span { margin-top: 6px; color: var(--muted); font-size: 14px; }
+    .bottom { display: grid; grid-template-columns: 1fr 1.04fr; gap: 12px; min-height: 0; }
+    .info { min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 18px; }
+    .info h2 { margin: 0; font-size: 25px; line-height: 1.2; letter-spacing: -.02em; }
+    .list, .builds { display: grid; gap: 7px; }
+    .item { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 10px; padding: 9px 11px; border-radius: 8px; background: var(--deep); }
+    .item h3 { margin: 3px 0 0; color: var(--blue); font-size: 13px; line-height: 1.22; }
+    .item p { margin: 0; font-size: 17px; line-height: 1.26; }
+    .item.order p { font-size: 20px; font-weight: 700; }
+    .target { background: #26352f; }
+    .target h3, .target p { color: var(--aqua); }
+    .risk { background: #352824; }
+    .risk h3 { color: var(--copper); }
+    .tune { margin: 0; padding: 9px 11px; border: 1px solid #70613d; border-radius: 8px; background: #2d2a21; font-size: 15px; line-height: 1.28; }
+    .tune strong { color: var(--amber); }
+    .evidence, .author { margin: auto 0 0; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.25; }
+    .evidence strong { color: var(--blue); }
+    .build { display: grid; gap: 6px; padding: 11px 13px; border: 1px solid #36565d; border-radius: 9px; background: var(--deep); }
+    .build-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .build-head h3 { margin: 0; font-size: 20px; line-height: 1.2; }
+    .build-head b { color: var(--aqua); font-size: 15px; white-space: nowrap; }
+    .stats, .artifact { margin: 0; font-size: 15px; line-height: 1.26; }
+    .stats { font-weight: 700; }
+    .artifact { color: var(--muted); }
+    .artifact strong { color: var(--blue); }
+    .author { display: flex; justify-content: space-between; gap: 12px; }
+    .author strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <header class="header">
+      <div class="brand">
+        <img class="logo" src="../branding/arkhaeon-guilda.png" alt="" width="64" height="64">
+        <div><strong>ARKHÆON</strong><span>Siege Teams</span></div>
+      </div>
+      <h1>Counter de Siege</h1>
+      <div class="badges"><span class="badge experimental">Experimental</span><span class="badge testing">Precisa de testes</span></div>
+    </header>
+
+    <section class="panel team def" aria-labelledby="defense-title">
+      <div class="intro"><h2 id="defense-title">Defesa</h2></div>
+      <div class="slots">
+        <div class="slot">
+          <div class="portrait-wrap">
+            <span class="portrait split water" role="img" aria-label="Moore / RYU">
+              <img src="../monsters/moore.png" alt="">
+              <img src="../monsters/unit_icon_0059_1_1.png" alt="">
+            </span>
+            <img class="element" src="../ui/elements/water.png" alt="Água">
+            <img class="leader" src="../ui/leader-skills/leader_skill_Attack_Speed.png" alt="Leader Skill de Velocidade">
+          </div>
+          <div class="copy"><strong>Moore / RYU (L)</strong><span>Água</span></div>
+        </div>
+        <div class="slot">
+          <div class="portrait-wrap">
+            <img class="portrait water" src="../monsters/unit_icon_0118_1_1.png" alt="Parjanya">
+            <img class="element" src="../ui/elements/water.png" alt="Água">
+          </div>
+          <div class="copy"><strong>Parjanya</strong><span>Água</span></div>
+        </div>
+        <div class="slot">
+          <div class="portrait-wrap">
+            <img class="portrait fire" src="../monsters/unit_icon_0046_1_2.png" alt="Bellenus">
+            <img class="element" src="../ui/elements/fire.png" alt="Fogo">
+          </div>
+          <div class="copy"><strong>Bellenus</strong><span>Fogo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel team atk" aria-labelledby="attack-title">
+      <div class="intro"><h2 id="attack-title">Counter</h2></div>
+      <div class="slots">
+        <div class="slot">
+          <div class="portrait-wrap">
+            <img class="portrait water" src="../monsters/mihyang.png" alt="Mihyang">
+            <img class="element" src="../ui/elements/water.png" alt="Água">
+            <img class="leader" src="../ui/leader-skills/leader_skill_Attack_Speed_Guild.png" alt="Leader Skill de Velocidade em Guilda">
+          </div>
+          <div class="copy"><strong>Mihyang (L)</strong><span>Água</span></div>
+        </div>
+        <div class="slot">
+          <div class="portrait-wrap">
+            <img class="portrait water" src="../monsters/chilling.png" alt="Chilling">
+            <img class="element" src="../ui/elements/water.png" alt="Água">
+          </div>
+          <div class="copy"><strong>Chilling</strong><span>Água</span></div>
+        </div>
+        <div class="slot">
+          <div class="portrait-wrap">
+            <img class="portrait fire" src="../monsters/unit_icon_0132_1_2.png" alt="Yeji and Sapsaree">
+            <img class="element" src="../ui/elements/fire.png" alt="Fogo">
+          </div>
+          <div class="copy"><strong>Yeji and Sapsaree</strong><span>Fogo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom">
+      <section class="panel info" aria-labelledby="plan-title">
+        <h2 id="plan-title">Como usar</h2>
+        <div class="list">
+          <div class="item order"><h3>Ordem de turno</h3><p>Chilling S2 → Yeji S3 → Mihyang S3.</p></div>
+          <div class="item target"><h3>Prioridade de alvo</h3><p>Bellenus → Moore → Parjanya.</p></div>
+          <div class="item"><h3>Plano</h3><p>Estenda imunidade e SPD, elimine Bellenus e preserve a equipe contra o controle do Moore.</p></div>
+          <div class="item risk"><h3>Risco crítico</h3><p>Pode falhar se Chilling não abrir, se Moore remover os buffs ou se o time não sobreviver à primeira rotação.</p></div>
+        </div>
+        <p class="tune"><strong>Ajuste de SPD.</strong> Confirme a ordem em combate. A passiva do Chilling, o escudo inicial e os efeitos de aumento de SPD fazem o SPD da tela enganar.</p>
+        <p class="evidence"><strong>Evidência.</strong> Vitória exata de Mittus em 03/12/2026. Amostra interna 1/1. A defesa segurou 5 de 6 ataques.</p>
+      </section>
+
+      <section class="panel info" aria-labelledby="build-title">
+        <h2 id="build-title">Build mínima recomendada</h2>
+        <div class="builds">
+          <article class="build">
+            <div class="build-head"><h3>Mihyang</h3><b>Violent / Will</b></div>
+            <p class="stats">3ª no time · ATK ≥ +1,5k · DEF ≥ +500 · CD ≥ 150%</p>
+            <p class="artifact"><strong>Artefatos</strong> · Efeito de aumento de SPD / dano crítico da S2 / redução de dano de Água</p>
+          </article>
+          <article class="build">
+            <div class="build-head"><h3>Chilling</h3><b>Swift / Will</b></div>
+            <p class="stats">Abre em combate · HP ≥ +15k · DEF ≥ +500 · 35% ACC observado</p>
+            <p class="artifact"><strong>Artefatos</strong> · Dano adicional por SPD / efeito de aumento de SPD / dano causado em Água</p>
+          </article>
+          <article class="build">
+            <div class="build-head"><h3>Yeji and Sapsaree</h3><b>Swift / Protection</b></div>
+            <p class="stats">2ª em combate · HP ≥ +25k · DEF ≥ +500</p>
+            <p class="artifact"><strong>Artefatos</strong> · Redução de dano de Água / redução de dano de Fogo / HP principal</p>
+          </article>
+        </div>
+        <div class="author"><span>Autor <strong>ZEKKEN</strong> · EVJMJS2D</span><span>Nenhuma substituição validada.</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

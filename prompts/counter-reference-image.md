@@ -10,12 +10,19 @@ Use este padrão sempre que o pedido for **“monte uma imagem de referência pa
 - Fonte dos dados: somente o counter salvo no projeto/Supabase e o catálogo local de monstros.
 - Não inventar estatísticas, runas, ordem de turno, riscos, alternativas, validação ou resultados.
 - Retratos só podem vir dos arquivos originais do catálogo local e devem ser inseridos sem redesenho.
+- Quando `equivalence.variantIds` reunir exatamente a versão própria de Summoners War e a versão collab do mesmo monstro, renderizar uma única identidade visual: um retrato dividido verticalmente em 50%/50%, com a versão canônica de SW à esquerda e a collab à direita, igual ao componente Web `.split-monster-portrait`. Não representar essas versões com `OU`, retratos separados ou slots alternativos.
 - O ícone de elemento de cada monstro deve vir de `dist/assets/ui/elements/` e aparecer no canto superior direito do retrato correspondente.
 - A imagem de Leader Skill deve vir de `dist/assets/ui/leader-skills/` e aparecer no canto inferior esquerdo do retrato do primeiro slot, somente quando aquele monstro possuir Leader Skill no catálogo.
 - Não substituir a imagem oficial de Leader Skill por coroa, glifo, emoji, SVG genérico ou ícone aproximado.
 - Quando a imagem original de um monstro não puder ser usada, exibir apenas seu nome e elemento; nunca gerar um substituto visual.
 - Se um dado não existir, omitir o bloco correspondente em vez de preencher com conteúdo genérico.
 - Nomes de monstros e números devem ser reproduzidos literalmente.
+
+## Marca da guilda
+
+- Identifique o guia como **ARKHÆON Siege Teams**. Use `Arkhaeon` quando o nome precisar ficar em ASCII.
+- Use o PNG roxo oficial `dist/assets/branding/arkhaeon-guilda.png` no cabeçalho, com referência relativa `../branding/arkhaeon-guilda.png`. Preserve a proporção quadrada e mostre a arte inteira. O logo vermelho identifica o grupo de comando e estratégia.
+- Aplique a identidade a partir do próximo guia. Ao refazer um guia específico para revisão, salve o novo HTML e PNG com a próxima versão no nome e preserve o par anterior.
 
 ## Prompt fixo
 
@@ -54,10 +61,12 @@ Composition/framing:
 - Canvas horizontal 3:2, preparado para saída final em 1536 × 1024 px.
 - Margem segura de 64 px em todos os lados.
 - Cabeçalho compacto no topo com “COUNTER DE SIEGE”, segurança e validação.
-- Logo roxo oficial da guilda ARKHÆON, pequeno e discreto. Use o PNG local em ../branding/arkhaeon-guilda.png a partir do HTML em dist/assets/counter-references/.
+- Logo roxo oficial da guilda ARKHÆON ao lado do nome da guilda, em escala discreta e com a arte inteira visível.
 - Primeira faixa: defesa inimiga, visualmente marcada em cobre, com nomes e alternativas por slot ligadas por “OU”. Usar retrato quadrado somente quando ele for o arquivo original do catálogo fornecido como asset; sem asset original, usar um slot tipográfico com nome e elemento. Alternativas devem continuar legíveis: não reduzir seus retratos ou badges a ponto de a imagem de Leader Skill cobrir o monstro ou o elemento perder definição.
+- Pares SW/collab marcados pelo catálogo como a mesma identidade não são alternativas: ocupam um único slot e usam um único retrato 50%/50%, com divisor vertical discreto. Preserve a ordem de `equivalence.variantIds` — canônico de SW à esquerda, collab à direita — e use o nome lógico combinado do catálogo.
 - Segunda faixa: time do counter, maior e mais proeminente, em aqua, com três slots ordenados e nomes. Usar retrato quadrado somente quando ele for o arquivo original do catálogo fornecido como asset; sem asset original, usar um slot tipográfico com nome e elemento.
 - Em todo retrato válido, sobrepor o PNG oficial do elemento no canto superior direito. No primeiro slot de cada composição, sobrepor também o PNG oficial da Leader Skill no canto inferior esquerdo quando existir. Preservar a proporção original de ambos, sem recolorir ou redesenhar.
+- Em retratos divididos SW/collab, sobrepor apenas um badge de elemento e um badge de Leader Skill, porque o par representa um único monstro lógico.
 - Terceira área: grade de consulta rápida com ordem de turno, prioridade de alvo, risco crítico e builds mínimas.
 - Quando houver dados de artefatos no counter, mostrar uma linha ou nota de “ARTEFATOS” dentro da área de build, com a recomendação correspondente a cada monstro e alternativa. Esse conteúdo é obrigatório quando estiver presente na fonte e deve ser omitido quando não existir.
 - Rodapé curto com autoria e observação sobre substituições, apenas quando existirem.
@@ -98,6 +107,7 @@ Text rules:
 
 Constraints:
 - Mostrar exatamente os monstros e alternativas informados, sem trocar elemento, aparência ou ordem dos slots.
+- Detectar equivalências pelo catálogo, não por semelhança de nome. Quando houver `equivalence.variantIds`, mostrar as duas imagens originais dentro do mesmo retrato dividido; nunca duplicar o monstro como alternativa nem inserir `OU` entre as versões.
 - Mostrar o elemento correto em todos os retratos e a Leader Skill correta em cada possível líder, inclusive líderes alternativos.
 - O time atacante deve ser o foco visual; a defesa deve continuar claramente identificável.
 - PROIBIDO gerar, ilustrar, redesenhar, estilizar, completar ou reinterpretar qualquer monstro.
@@ -136,13 +146,13 @@ Infográfico tático premium, consistente com os demais cards da série, imediat
 ## Procedimento de geração
 
 1. Resolver o counter solicitado nos dados do projeto.
-2. Localizar no catálogo os arquivos originais dos monstros, dos elementos e das Leader Skills que serão exibidos.
+2. Localizar no catálogo os arquivos originais dos monstros, dos elementos e das Leader Skills que serão exibidos. Para cada monstro, verificar `equivalence.variantIds` e `canonicalId` antes de montar os slots.
 3. Preencher os placeholders sem inferir informações ausentes, incluindo `{{ARTIFACTS}}` sempre que houver recomendações de artefatos salvas.
 4. Implementar uma única composição determinística em HTML/CSS, em canvas fixo de 1536 × 1024 px, seguindo o prompt visual.
-5. Inserir diretamente os retratos originais do catálogo, os badges oficiais de elemento e as imagens oficiais de Leader Skill, sem redesenho; se algum retrato não existir, manter o slot tipográfico.
+5. Inserir diretamente os retratos originais do catálogo, os badges oficiais de elemento e as imagens oficiais de Leader Skill, sem redesenho; se houver um par SW/collab equivalente, recortar os dois assets em um único retrato 50%/50% igual ao padrão Web; se algum retrato não existir, manter o slot tipográfico.
 6. Renderizar o HTML em viewport de 1536 × 1024 px e validar no DOM dimensões, carregamento das imagens e ausência de overflow.
 7. Capturar o PNG final em 1536 × 1024 px e inspecioná-lo visualmente.
-8. Conferir nomes, elementos, Leader Skills, proporção dos badges, números, runas, artefatos, ordem visual, retratos e ausência de dados inventados.
+8. Conferir o nome ARKHÆON e o logo roxo da guilda, além de nomes dos monstros, elementos, Leader Skills, proporção dos badges, números, runas, artefatos, ordem visual, retratos e ausência de dados inventados.
 9. Rejeitar qualquer saída que contenha um monstro inventado ou reinterpretado.
 10. Corrigir apenas defeitos objetivos encontrados.
 11. Entregar e arquivar o HTML-fonte e o PNG final em `dist/assets/counter-references/`.
