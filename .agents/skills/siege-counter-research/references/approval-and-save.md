@@ -12,7 +12,7 @@ Execute este fluxo somente após aprovação inequívoca do preview vigente.
 ### Caminho preferido de persistência
 
 - Tente primeiro o dashboard do Supabase pelo navegador interno do Codex (`iab` / `@Browser`). Se essa sessão não autenticar ou apresentar erro de login, use o dashboard na sessão autenticada do Chrome e continue pelo SQL Editor ou Table Editor.
-- Não use o formulário público do Oxytocin Siege Teams para cadastrar campo por campo quando essa sessão autenticada estiver disponível.
+- Não use o formulário público do ARKHÆON Siege Teams para cadastrar campo por campo quando essa sessão autenticada estiver disponível.
 - Antes do SQL, releia as linhas atuais de `profiles`, `defenses` e `strategies`. Resolva o `owner_id` por um perfil existente e inequívoco; se houver zero ou mais de um perfil para o nick aprovado, pare e peça identificação.
 - Execute a mutação em transação, reutilize a defesa exata existente e restrinja qualquer `update` ao ID do counter verificado. Nunca apague nem sobrescreva outro counter para evitar duplicação.
 - Inclua `sections.referenceImage` no mesmo `insert` sempre que possível. Se o counter já tiver sido criado parcialmente, atualize somente esse registro em vez de criar outro.

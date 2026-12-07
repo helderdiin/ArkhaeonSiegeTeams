@@ -1,6 +1,6 @@
 ---
 name: siege-counter-research
-description: "Pesquisa counters de Summoners War Siege para uma defesa específica ou a partir do top 10 trending do SWGT, cruza evidências, transforma builds completas em recomendações mínimas práticas, prepara um preview do Oxytocin Family Siege Teams e, somente após aprovação explícita, gera o Guia Visual e salva no Supabase. Use ao encontrar, avaliar, cadastrar ou atualizar counters, consultar defenses trending ou preparar um counter para aprovação."
+description: "Pesquisa counters de Summoners War Siege para uma defesa específica ou a partir do top 10 trending do SWGT, cruza evidências, transforma builds completas em recomendações mínimas práticas, prepara um preview do ARKHÆON Siege Teams e, somente após aprovação explícita, gera o Guia Visual e salva no Supabase. Use ao encontrar, avaliar, cadastrar ou atualizar counters, consultar defenses trending ou preparar um counter para aprovação."
 ---
 
 # Siege Counter Research

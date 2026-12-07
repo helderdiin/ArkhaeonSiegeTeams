@@ -96,7 +96,7 @@ await runPool(missingImages, 8, async (monster) => {
   const remoteMonster = remote.find((item) => item.com2us_id === monster.externalIds.com2us);
   if (!remoteMonster?.image_filename) return;
   const response = await fetch(`${imageRoot}${encodeURIComponent(basename(remoteMonster.image_filename))}`, {
-    headers: { "User-Agent": "OxytocinSiegeTeams/0.2 catalog sync" },
+    headers: { "User-Agent": "ArkhaeonSiegeTeams/0.2 catalog sync" },
   });
   if (!response.ok) throw new Error(`Imagem ${remoteMonster.image_filename}: HTTP ${response.status}`);
   await writeFile(resolve(imageDirectory, basename(remoteMonster.image_filename)), Buffer.from(await response.arrayBuffer()));
@@ -137,7 +137,7 @@ async function fetchAllMonsters() {
 
 async function fetchPage(page) {
   const response = await fetch(`${apiRoot}?page=${page}`, {
-    headers: { "User-Agent": "OxytocinSiegeTeams/0.2 catalog sync" },
+    headers: { "User-Agent": "ArkhaeonSiegeTeams/0.2 catalog sync" },
   });
   if (!response.ok) throw new Error(`SWARFARM página ${page}: HTTP ${response.status}`);
   return response.json();

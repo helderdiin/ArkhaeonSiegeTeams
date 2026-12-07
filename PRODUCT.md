@@ -1,4 +1,4 @@
-# Oxytocin Siege Teams
+# ARKHÆON Siege Teams
 
 <!-- impeccable:product-schema 1 -->
 
@@ -8,13 +8,13 @@ web
 
 ## Users
 
-- Oxytocin Family guild members participating in Siege.
+- ARKHÆON guild members participating in Siege.
 - Members may use the tool on mobile or desktop while the battle is active.
 - Identification is intentionally lightweight for the current guild rollout: the player enters their in-game nickname while the data model remains ready for authenticated ownership later.
 
 ## Product Purpose
 
-Oxytocin Siege Teams is an internal web tool for the Oxytocin Family guild in Summoners War: Sky Arena. It maps enemy Siege defenses to attack compositions the guild has tested or recommends.
+ARKHÆON Siege Teams is an internal web tool for the ARKHÆON guild in Summoners War: Sky Arena. It maps enemy Siege defenses to attack compositions the guild has tested or recommends.
 
 The product is used in a time-critical moment: a member sees an enemy base, searches by the defending monsters, and needs to decide quickly whether a saved counter fits that exact situation.
 
@@ -52,7 +52,7 @@ Given an enemy defense, find a relevant counter and understand, at a glance:
 
 ## Brand Commitments
 
-- Use the Oxytocin name and O2 mark.
+- Use ARKHÆON in the interface and Arkhaeon where plain ASCII is required. Use the purple guild logo from `dist/assets/branding/arkhaeon-guilda.png`. The red logo identifies the command and strategy group.
 - Preserve the established guild terminology: defense, counter, build, Siege, safety, validation, and evidence.
 - Monster artwork is functional identification and must remain prominent.
 

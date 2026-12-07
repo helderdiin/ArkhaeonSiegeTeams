@@ -1,5 +1,5 @@
 ---
-name: Oxytocin Siege Teams
+name: ARKHÆON Siege Teams
 description: A defense-first tactical desk for fast, trusted Siege counter decisions.
 colors:
   operations-bg: "#142428"
@@ -116,7 +116,7 @@ components:
     padding: "4px 8px"
 ---
 
-# Design System: Oxytocin Siege Teams
+# Design System: ARKHÆON Siege Teams
 
 ## Overview
 
@@ -142,7 +142,7 @@ The palette is a low-chroma night environment in which warm copper and cool stat
 
 ### Primary
 
-- **Action Copper** (`action-copper`): Primary actions, the O2 mark, selected filters, destructive emphasis, and the strongest focus cues. Its darker warmth creates urgency without reading as alarm-red.
+- **Action Copper** (`action-copper`): Primary actions, selected filters, destructive emphasis, and the strongest focus cues. Its darker warmth creates urgency without reading as alarm-red.
 - **Danger Copper** (`danger-copper`): Risk labels, warning focus, and defense-related danger states. Use it for consequence, not general decoration.
 
 ### Secondary
@@ -183,7 +183,7 @@ The palette is a low-chroma night environment in which warm copper and cool stat
 **Body Font:** DM Sans (with sans-serif fallback)
 **Label/Mono Font:** DM Sans (with sans-serif fallback)
 
-**Character:** Space Grotesk gives headings and the O2 identity a compact, technical authority. DM Sans keeps operational copy, metadata, and form controls calm and highly readable at dense sizes.
+**Character:** Space Grotesk gives headings and the ARKHÆON wordmark a compact, technical authority. DM Sans keeps operational copy, metadata, and form controls calm and highly readable at dense sizes.
 
 ### Hierarchy
 
@@ -281,7 +281,7 @@ Inputs feel embedded in the desk until focused, when their operational importanc
 
 ### Navigation
 
-The sticky top bar is a 76px petrol slab with a subtle lower border and Chrome Lift. The copper O2 mark anchors the left; guild identity uses Space Grotesk with a small uppercase DM Sans descriptor. Actions and user state sit at right. On narrow screens the bar becomes 66px, nonessential status and user copy disappear, and the add action keeps a concise text label or accessible name.
+The sticky top bar is a 76px petrol slab with a subtle lower border and Chrome Lift. The square purple guild logo anchors the left; guild identity uses Space Grotesk with a small uppercase DM Sans descriptor. Actions and user state sit at right. On narrow screens the bar becomes 66px, nonessential status and user copy disappear, and the add action keeps a concise text label or accessible name.
 
 ### Bootstrap & Loading
 

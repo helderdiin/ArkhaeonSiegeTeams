@@ -40,7 +40,7 @@ Scene/backdrop:
 Mesa tática noturna abstrata em azul-petróleo profundo, com superfícies discretamente estratificadas e textura fosca muito sutil. Sem cenário figurativo, sem paisagem e sem efeitos neon. A informação deve dominar a composição.
 
 Visual system:
-- Identidade “Night Operations Desk” do Oxytocin Siege Teams.
+- Identidade “Night Operations Desk” do ARKHÆON Siege Teams.
 - Fundo azul-petróleo profundo; superfícies em petróleo/slate.
 - Cobre apenas para defesa, risco e ações críticas.
 - Aqua dessaturado para o counter e sinais de segurança.
@@ -54,7 +54,7 @@ Composition/framing:
 - Canvas horizontal 3:2, preparado para saída final em 1536 × 1024 px.
 - Margem segura de 64 px em todos os lados.
 - Cabeçalho compacto no topo com “COUNTER DE SIEGE”, segurança e validação.
-- Logo O₂ pequeno e discreto, sem competir com os dados.
+- Logo roxo oficial da guilda ARKHÆON, pequeno e discreto. Use o PNG local em ../branding/arkhaeon-guilda.png a partir do HTML em dist/assets/counter-references/.
 - Primeira faixa: defesa inimiga, visualmente marcada em cobre, com nomes e alternativas por slot ligadas por “OU”. Usar retrato quadrado somente quando ele for o arquivo original do catálogo fornecido como asset; sem asset original, usar um slot tipográfico com nome e elemento. Alternativas devem continuar legíveis: não reduzir seus retratos ou badges a ponto de a imagem de Leader Skill cobrir o monstro ou o elemento perder definição.
 - Segunda faixa: time do counter, maior e mais proeminente, em aqua, com três slots ordenados e nomes. Usar retrato quadrado somente quando ele for o arquivo original do catálogo fornecido como asset; sem asset original, usar um slot tipográfico com nome e elemento.
 - Em todo retrato válido, sobrepor o PNG oficial do elemento no canto superior direito. No primeiro slot de cada composição, sobrepor também o PNG oficial da Leader Skill no canto inferior esquerdo quando existir. Preservar a proporção original de ambos, sem recolorir ou redesenhar.
@@ -106,7 +106,7 @@ Constraints:
 - Não adicionar personagens, mascotes, armas, runas, atributos ou efeitos não fornecidos.
 - Não usar marcas externas, publicidade, placar, interface de celular, mockup de dispositivo ou watermark.
 - Não inventar conteúdo para preencher espaços vazios.
-- Não cortar retratos, nomes, números ou o logo O₂.
+- Não cortar retratos, nomes, números ou o logo da guilda.
 - Não deixar o badge de elemento ou de Leader Skill ilegível, pixelado por ampliação excessiva ou desproporcional ao retrato.
 
 Output intent:

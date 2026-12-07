@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { buildShareMeta, fetchSharePreview, shareRoute } from "../lib/share-preview.js";
+import { buildShareMeta, fetchSharePreview, shareRoute, SITE_NAME } from "../lib/share-preview.js";
 
 const appHtml = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
 
@@ -20,7 +20,7 @@ function injectShareMetadata(html, { title, description, imageAlt }, canonicalUr
   const tags = `
     <link rel="canonical" href="${safeCanonicalUrl}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Oxytocin Siege Teams" />
+    <meta property="og:site_name" content="${escapeAttribute(SITE_NAME)}" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="${safeTitle}" />
     <meta property="og:description" content="${safeDescription}" />

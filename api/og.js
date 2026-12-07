@@ -1,15 +1,19 @@
+import { readFileSync } from "node:fs";
 import sharp from "sharp";
 import {
   compactText,
   fetchSharePreview,
   formatSafety,
   formatStatus,
+  GUILD_NAME,
+  SITE_NAME,
   teamLabel,
   teamSlots,
 } from "../lib/share-preview.js";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
+const guildLogo = readFileSync(new URL("../dist/assets/branding/arkhaeon-guilda.png", import.meta.url), "base64");
 
 function escapeXml(value) {
   return String(value || "")
@@ -18,6 +22,12 @@ function escapeXml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
+}
+
+function brandHeader(y) {
+  return `
+    <image href="data:image/png;base64,${guildLogo}" x="60" y="${y - 24}" width="36" height="36" />
+    <text x="108" y="${y}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#b86749">${escapeXml(GUILD_NAME)} · SIEGE</text>`;
 }
 
 function wrapText(value, maxCharacters = 54, maxLines = 2) {
@@ -107,7 +117,7 @@ function strategySvg(preview, portraits) {
   const negative = Number(preview.negativeCount) || 0;
   const order = compactText(preview.sections?.turnOrder, 112);
   return `
-    <text x="60" y="54" font-size="16" font-weight="700" letter-spacing="2.4" fill="#b86749">OXYTOCIN FAMILY · SIEGE</text>
+    ${brandHeader(54)}
     <text x="1140" y="54" text-anchor="end" font-size="15" font-weight="600" fill="#9dacaf">COUNTER ${escapeXml(preview.shortId)}</text>
     ${titleLines.map((line, index) => `<text x="60" y="${102 + index * 38}" font-size="31" font-weight="700" fill="#f0eee6">${escapeXml(line)}</text>`).join("")}
     ${teamPanel("Seu ataque", attackSlots, portraits, { x: 60, y: 178, width: 520, accent: "#7fac9f", prefix: "attack" })}
@@ -119,7 +129,7 @@ function strategySvg(preview, portraits) {
     <text x="1072" y="482" text-anchor="end" font-size="18" font-weight="700" fill="#d47b58">−${negative}</text>
     <text x="60" y="550" font-size="13" font-weight="700" letter-spacing="1.5" fill="#7faec3">ORDEM DE TURNO</text>
     <text x="60" y="579" font-size="17" font-weight="500" fill="#c3cccb">${escapeXml(order || "Consulte o plano completo antes do ataque.")}</text>
-    <text x="1140" y="610" text-anchor="end" font-size="14" font-weight="600" fill="#9dacaf">Por ${escapeXml(preview.player || "Oxytocin")}</text>`;
+    <text x="1140" y="610" text-anchor="end" font-size="14" font-weight="600" fill="#9dacaf">Por ${escapeXml(preview.player || GUILD_NAME)}</text>`;
 }
 
 function defenseSvg(preview, portraits) {
@@ -133,7 +143,7 @@ function defenseSvg(preview, portraits) {
   const counterCount = Number(preview.counterCount) || 0;
   const provenCount = Number(preview.provenCount) || 0;
   return `
-    <text x="60" y="54" font-size="16" font-weight="700" letter-spacing="2.4" fill="#b86749">OXYTOCIN FAMILY · SIEGE</text>
+    ${brandHeader(54)}
     <text x="1140" y="54" text-anchor="end" font-size="15" font-weight="600" fill="#9dacaf">DEFESA ${escapeXml(preview.shortId)}</text>
     ${titleLines.map((line, index) => `<text x="60" y="${105 + index * 42}" font-size="35" font-weight="700" fill="#f0eee6">${escapeXml(line)}</text>`).join("")}
     ${teamPanel("Defesa encontrada", defenseSlots, portraits, { x: 60, y: 190, width: 520, accent: "#d47b58", prefix: "defense" })}
@@ -146,7 +156,7 @@ function defenseSvg(preview, portraits) {
     <rect x="60" y="466" width="1080" height="100" rx="16" fill="#223b40" />
     <text x="88" y="502" font-size="13" font-weight="700" letter-spacing="1.6" fill="#9dacaf">DECIDA ANTES DE ATACAR</text>
     <text x="88" y="539" font-size="20" font-weight="600" fill="#f0eee6">Compare segurança, riscos, ordem de turno e builds.</text>
-    <text x="1140" y="610" text-anchor="end" font-size="14" font-weight="600" fill="#9dacaf">oxytocin-family-siege-teams.vercel.app</text>`;
+    <text x="1140" y="610" text-anchor="end" font-size="14" font-weight="600" fill="#9dacaf">${escapeXml(SITE_NAME)}</text>`;
 }
 
 function renderSvg(preview, portraits) {
@@ -167,8 +177,8 @@ function genericSvg() {
       <rect width="${WIDTH}" height="${HEIGHT}" fill="#142428" />
       <rect x="0" y="0" width="${WIDTH}" height="8" fill="#b86749" />
       <g font-family="DM Sans, Arial, sans-serif">
-        <text x="60" y="72" font-size="17" font-weight="700" letter-spacing="2.4" fill="#b86749">OXYTOCIN FAMILY · SIEGE</text>
-        <text x="60" y="235" font-size="54" font-weight="700" fill="#f0eee6">Oxytocin Siege Teams</text>
+        ${brandHeader(72)}
+        <text x="60" y="235" font-size="54" font-weight="700" fill="#f0eee6">${escapeXml(SITE_NAME)}</text>
         <text x="60" y="295" font-size="25" font-weight="500" fill="#c3cccb">Counters testados e compartilhados pela guilda.</text>
         <rect x="60" y="370" width="1080" height="120" rx="18" fill="#1a2e32" stroke="#365158" />
         <text x="92" y="422" font-size="14" font-weight="700" letter-spacing="1.8" fill="#7fac9f">BUSCA RÁPIDA DE COUNTER</text>

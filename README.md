@@ -1,6 +1,6 @@
-# Oxytocin Siege Teams
+# ARKHÆON Siege Teams
 
-Aplicação interna da guilda Oxytocin para registrar, validar e consultar counters contra defesas no Siege de Summoners War: Sky Arena.
+Aplicação interna da guilda ARKHÆON para registrar, validar e consultar counters contra defesas no Siege de Summoners War: Sky Arena.
 
 ## Como executar
 
