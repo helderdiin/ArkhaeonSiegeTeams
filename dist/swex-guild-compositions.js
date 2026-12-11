@@ -1,5 +1,5 @@
 import { compareGuildCompositions, prepareGuildCompositions } from "./siege-guild-compositions.js?v=team-fit";
-import { statLabels } from "./rune-assessment.js?v=team-fit";
+import { describeRuneForLookup, statLabels } from "./rune-assessment.js?v=rune-lookup";
 
 const number = new Intl.NumberFormat("pt-BR");
 const statusText = { met: "Confere", missed: "Difere", unknown: "A conferir" };
@@ -31,17 +31,14 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
     </div></li>`;
   }
 
-  function guides(entry, showOverview) {
-    if (!entry.guides?.length && !(showOverview && entry.summary)) return "";
-    return `<details class="guild-guide-notes"><summary>Notas e variantes do guia</summary>
-      ${showOverview && entry.summary ? `<p>${escapeHtml(entry.summary)}</p>` : ""}
-      ${(entry.guides ?? []).map((guide) => {
+  function guideNotes(entry) {
+    return (entry.guides ?? []).map((guide) => {
       const source = knowledge.sources?.[guide.source];
       return `<h5>${escapeHtml(source?.title ?? guide.source)}</h5>
         ${(guide.notes ?? []).map((note) => `<p><strong>${escapeHtml(note.label)}</strong> · ${escapeHtml(note.text)}</p>`).join("")}
         <ul class="guild-source-links">${(guide.links ?? []).filter(({ url }) => url.startsWith("https://") || url.startsWith("http://"))
           .map(({ url, label }) => `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a></li>`).join("")}</ul>`;
-    }).join("")}</details>`;
+    }).join("");
   }
 
   function collaborativeReferences(entry, defense) {
@@ -66,46 +63,100 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
     </details>`;
   }
 
-  function fitDetails(entry, fit) {
-    const order = fit.speedOrder.map((chain) => chain.map((slot) => entry.cards[slot].name).join(" → ")).join(" · ");
-    const reference = fit.referenceId && entry.collaborative.find(({ counterId }) => counterId === fit.referenceId);
-    return `<h4>${escapeHtml(fit.name)}</h4>
-      ${fit.matchup ? `<p><strong>Contra</strong> · ${escapeHtml(fit.matchup)}${reference ? ` · ${escapeHtml(counterStatus[reference.status])}` : ""}</p>` : ""}
-      ${order ? `<p><strong>SPD de ficha</strong> · ${escapeHtml(order)}</p>` : ""}
-      ${fit.condition ? `<p>${escapeHtml(fit.condition)}</p>` : ""}
-      <p class="guild-comp-muted">Os valores abaixo comparam a build encontrada com as metas da variante.</p>
-      <ul class="guild-fit-builds">${fit.builds.map((build, slot) => `<li>
-        <strong>${escapeHtml(entry.cards[slot].name)}</strong>
-        <div>${escapeHtml(build.sets.join(" + "))} · ${number.format(build.speed)} SPD total</div>
-        <div class="guild-comp-muted">${build.checks.map(({ stat, actual, target }) => (
-          `${statLabels[stat]} ${formatStat(stat, actual)} / ${formatStat(stat, target)}`
-        )).join(" · ")}</div>
-        <details class="guild-fit-runes"><summary>Ver as seis runas</summary>
-          <ul>${build.runes.map(({ id, slot, set, main, level, speed }) =>
-            `<li>Slot ${slot} · ${escapeHtml(set)} +${level} · ${escapeHtml(main)} · +${speed} SPD <small>#${escapeHtml(id)}</small></li>`).join("")}</ul>
-        </details></li>`).join("")}</ul>`;
+  function runeLookupRow({ id, slot, set, main, level }) {
+    const detail = describeRuneForLookup(profile.runesById[id]);
+    const type = detail?.ancient === true ? "Ancient" : detail?.ancient === false ? "Padrão" : "Tipo indisponível";
+    const effectText = ({ stat, value, percent }) => `${stat} +${number.format(value)}${percent ? "%" : ""}`;
+    return `<li class="guild-rune-piece">
+      <div class="guild-rune-title">
+        <strong>Slot ${slot} · ${escapeHtml(set)} +${level}</strong>
+        <small class="${detail?.ancient ? "guild-rune-ancient" : ""}">${type}${detail?.stars ? ` · ${detail.stars}★` : ""}</small>
+      </div>
+      <div class="guild-rune-effects">
+        <span>Principal <strong>${detail?.main ? effectText(detail.main) : escapeHtml(main)}</strong></span>
+        ${detail?.innate ? `<span>Inato <strong>${effectText(detail.innate)}</strong></span>` : ""}
+      </div>
+      ${detail?.substats.length ? `<div class="guild-rune-substats" role="group" aria-label="Substats">
+        ${detail.substats.map((effect) => `<span>${effectText(effect)}</span>`).join("")}
+      </div>` : ""}
+      <small class="guild-rune-id">#${escapeHtml(id)}</small>
+    </li>`;
   }
 
-  function teamCard(entry, defense, fit = null) {
+  function fitDetails(entry, fit, defense) {
+    const [chain] = fit.speedOrder;
+    const orderedList = fit.speedOrder.length === 1 && chain.length === fit.builds.length;
+    const slots = orderedList ? chain : fit.builds.map((_, slot) => slot);
+    const order = orderedList ? "" : fit.speedOrder.map((chain) => chain.map((slot) => entry.cards[slot].name).join(" → ")).join(" · ");
+    const reference = fit.referenceId && entry.collaborative.find(({ counterId }) => counterId === fit.referenceId);
+    return `<p class="guild-fit-plan"><strong>${escapeHtml(fit.name)}</strong>
+      ${reference ? `<small>${escapeHtml(counterStatus[reference.status] ?? reference.status)}</small>` : ""}</p>
+      ${orderedList || order ? `<p class="guild-fit-order"><span>Ordem de SPD</span> ${escapeHtml(order)}</p>` : ""}
+      <ul class="guild-fit-loadouts">${slots.map((slot) => {
+        const build = fit.builds[slot];
+        return `<li>
+          <strong>${escapeHtml(entry.cards[slot].name)}</strong>
+          <span>${escapeHtml(build.sets.join(" + "))}</span>
+          <span><strong>${number.format(build.speed)}</strong> SPD</span>
+        </li>`;
+      }).join("")}</ul>
+      ${fit.condition ? `<p class="guild-fit-condition">${escapeHtml(fit.condition)}</p>` : ""}
+      <details class="guild-fit-runes"><summary>Runas e metas</summary>
+        <p class="guild-comp-muted">Build simulada / meta da variante. Substats incluem os grinds.</p>
+        ${slots.map((slot, index) => {
+          const build = fit.builds[slot];
+          return `<details class="guild-fit-rune-group" name="runes-${escapeHtml(entry.id)}"${index === 0 ? " open" : ""}>
+          <summary>${escapeHtml(entry.cards[slot].name)}</summary>
+          <p class="guild-comp-muted">${build.checks.map(({ stat, actual, target }) =>
+            `${statLabels[stat]} ${formatStat(stat, actual)} / ${formatStat(stat, target)}`).join(" · ")}</p>
+          <ol>${build.runes.map(runeLookupRow).join("")}</ol>
+        </details>`;
+        }).join("")}
+        <p class="guild-comp-muted">Valide em amistoso com leads e artefatos.${defense ? "" : " Você pode reaproveitar runas entre pré-sets de ataque."}</p>
+      </details>`;
+  }
+
+  function retentionText(entry) {
+    const retention = Object.entries(entry.retention ?? {}).map(([key, sample]) =>
+      `${key === "tournament" ? "Torneio" : key.toUpperCase()} ${number.format(sample.holdRate)}% (${number.format(sample.attacks)} ataques)`);
+    return retention.length ? `<p class="guild-comp-muted">Retenção ${escapeHtml(knowledge.retentionSeason)} · ${retention.join(" · ")}</p>` : "";
+  }
+
+  function recommendationRow(entry, fit, defense) {
+    const trial = !defense && (fit.trialFirst || entry.trialFirst);
+    const state = entry.savedDeck ? `Ajustar defesa ${entry.savedDeck}` : trial ? "Amistoso primeiro" : "";
+    const metadata = [labels[entry.tower], fit.matchup ? `Contra ${fit.matchup}` : fitTypes[fit.type]];
+    const notes = (entry.summary ? `<p>${escapeHtml(entry.summary)}</p>` : "")
+      + retentionText(entry) + collaborativeReferences(entry, defense) + guideNotes(entry);
+    return `<details class="guild-comp-entry guild-fit-entry" name="guild-fit-${defense ? "defense" : "attack"}">
+      <summary>
+        <span class="guild-fit-portraits" aria-hidden="true">${entry.cards.map(({ portrait }) => renderPortrait(portrait)).join("")}</span>
+        <span class="guild-fit-name"><strong>${entry.cards.map(({ name }) => escapeHtml(name)).join(" · ")}</strong>
+          <small>${metadata.map(escapeHtml).join(" · ")}${state ? ` · <span class="${trial ? "guild-fit-trial" : "guild-fit-saved"}">${state}</span>` : ""}</small></span>
+      </summary>
+      <div class="guild-comp-body">
+        ${fitDetails(entry, fit, defense)}
+        ${notes ? `<details class="guild-fit-context"><summary>Guia do trio</summary>${notes}</details>` : ""}
+      </div>
+    </details>`;
+  }
+
+  function teamCard(entry, defense) {
     const status = entry.savedDeck ? `Defesa salva · ${entry.savedDeck}` : entry.owned < 3 ? `${entry.owned}/3 no formato exigido`
       : entry.built < 3 ? "Falta evoluir" : entry.conflicts ? "Disputa cópias" : entry.trialFirst ? "Amistoso primeiro" : "Trio 6★ no Nv. 40";
     const category = entry.savedDeck ? "saved" : entry.owned < 3 || entry.built < 3 || entry.trialFirst || entry.conflicts ? "pending" : "available";
-    const requiresTrial = !defense && (fit?.trialFirst || entry.trialFirst);
-    const fitBadge = entry.savedDeck ? `Ajustar defesa ${entry.savedDeck}` : requiresTrial ? "Amistoso primeiro" : "Montar";
-    const retention = Object.entries(entry.retention ?? {}).map(([key, sample]) =>
-      `${key === "tournament" ? "Torneio" : key.toUpperCase()} ${number.format(sample.holdRate)}% (${number.format(sample.attacks)} ataques)`);
+    const notes = guideNotes(entry);
     return `<details class="guild-comp-entry">
       <summary><span><strong>${entry.cards.map(({ name }) => escapeHtml(name)).join(" · ")}</strong>
-        ${fit ? `<small>${labels[entry.tower]} · ${fitTypes[fit.type]}</small>`
-          : entry.rank ? `<small>${entry.tier === "extra" ? "Candidato" : "Pré-set"} ${escapeHtml(entry.rank)}</small>` : ""}</span>
-        <span class="guild-comp-tag ${fit ? (entry.savedDeck ? "saved" : requiresTrial ? "pending" : "available") : category}">${fit ? fitBadge : status}</span></summary>
+        ${entry.rank ? `<small>${entry.tier === "extra" ? "Candidato" : "Pré-set"} ${escapeHtml(entry.rank)}</small>` : ""}</span>
+        <span class="guild-comp-tag ${category}">${status}</span></summary>
       <div class="guild-comp-body">
-        ${fit ? fitDetails(entry, fit) : `<ul class="guild-comp-roster">${entry.cards.map(slotDetails).join("")}</ul>`}
-        ${!fit && entry.summary ? `<p>${escapeHtml(entry.summary)}</p>` : ""}
-        ${retention.length ? `<p class="guild-comp-muted">Retenção ${escapeHtml(knowledge.retentionSeason)} · ${retention.join(" · ")}</p>` : ""}
-        ${!fit && entry.checks.length ? `<h5>Conferência da build registrada</h5><ul class="guild-build-checks">${entry.checks.map((check) => `<li><strong>${statusText[check.state]}</strong> · ${escapeHtml(check.label)} (${escapeHtml(check.detail)})</li>`).join("")}</ul><p class="guild-comp-muted">A ficha usa os bônus de runas e de sets conhecidos. Leads, artefatos e efeitos de combate exigem conferência em amistoso.</p>` : ""}
+        <ul class="guild-comp-roster">${entry.cards.map(slotDetails).join("")}</ul>
+        ${entry.summary ? `<p>${escapeHtml(entry.summary)}</p>` : ""}
+        ${retentionText(entry)}
+        ${entry.checks.length ? `<h5>Conferência da build registrada</h5><ul class="guild-build-checks">${entry.checks.map((check) => `<li><strong>${statusText[check.state]}</strong> · ${escapeHtml(check.label)} (${escapeHtml(check.detail)})</li>`).join("")}</ul><p class="guild-comp-muted">Valide a ordem em combate com leads e artefatos.</p>` : ""}
         ${collaborativeReferences(entry, defense)}
-        ${guides(entry, Boolean(fit))}
+        ${notes ? `<details class="guild-guide-notes"><summary>Notas e variantes do guia</summary>${notes}</details>` : ""}
       </div>
     </details>`;
   }
@@ -124,6 +175,7 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
     const panel = section.querySelector("[data-guild-fit-panel]");
     const fitList = section.querySelector("[data-guild-fit]");
     const fitStatus = section.querySelector("[data-guild-fit-status]");
+    const fitCount = section.querySelector("[data-guild-fit-count]");
     let worker = null;
 
     const fail = () => {
@@ -140,6 +192,7 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
       fitList.replaceChildren();
       fitList.setAttribute("aria-busy", "false");
       fitStatus.textContent = "";
+      fitCount.textContent = "";
       if (!entries?.length) return;
       const byId = new Map(entries.map((entry) => [entry.id, entry]));
       fitList.setAttribute("aria-busy", "true");
@@ -158,9 +211,9 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
             fitStatus.textContent = data.evaluated ? "Nenhum trio simulado atingiu as metas de runas." : "Ainda não há um trio completo e disponível para simular.";
             return;
           }
-          fitStatus.textContent = defense ? "Sugestões com cópias e runas distintas. Valide em amistoso com leads e artefatos."
-            : "Cópias distintas, com runas que podem ser reaproveitadas entre pré-sets. Confira cada confronto em amistoso.";
-          fitList.innerHTML = data.picks.map(({ id, fit }) => teamCard(byId.get(id), defense, fit)).join("");
+          fitCount.textContent = `${data.picks.length} ${data.picks.length === 1 ? "sugestão" : "sugestões"}`;
+          fitStatus.textContent = "";
+          fitList.innerHTML = data.picks.map(({ id, fit }) => recommendationRow(byId.get(id), fit, defense)).join("");
         });
         task.postMessage({
           kind,
@@ -193,9 +246,11 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
         continue;
       }
       const complete = rows.filter((entry) => entry.owned === 3).length;
-      status.textContent = `${complete} de ${rows.length} trios completos na sua conta`;
+      status.textContent = "";
       const towers = ["4-star", "open"].map((tower) => towerGroup(rows, tower, kind === "defenses")).join("");
-      list.innerHTML = towers ? `<details class="guild-full-guide"><summary>Explorar guia completo · ${rows.length} ${kind === "defenses" ? "defesas" : "ataques"}</summary>${towers}</details>` : "";
+      list.innerHTML = towers ? `<details class="guild-full-guide">
+        <summary>Guia completo <small>${complete}/${rows.length} trios na conta</small></summary>${towers}</details>`
+        : "Nenhum trio ativo no guia.";
     }
   }
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { assessRuneSets, runeBonuses } from "../dist/rune-assessment.js";
+import { assessRuneSets, describeRuneForLookup, runeBonuses } from "../dist/rune-assessment.js";
 
 const policy = JSON.parse(readFileSync(new URL("../dist/data/siege-rune-assessment.json", import.meta.url), "utf8"));
 
@@ -11,6 +11,30 @@ test("converte stats percentuais pela base e soma somente o grind de cada substa
     substats: [[8, 24, 1, 5], [2, 10, 1, 7], [11, 8, 0, 0]],
   };
   assert.deepEqual(runeBonuses(rune, [10000, 500, 600, 110, 15, 50, 15, 0]), [7700, 0, 60, 29, 0, 0, 8, 0]);
+});
+
+test("identifica Ancient e descreve principal, inato e substats como aparecem na runa", () => {
+  const data = {
+    class: 16,
+    main: [6, 63],
+    innate: [5, 19],
+    substats: [[8, 7, 0, 5], [2, 16, 1, 9], [9, 15, 0, 0], [1, 590, 0, 471]],
+  };
+  assert.deepEqual(describeRuneForLookup(data), {
+    ancient: true,
+    stars: 6,
+    main: { stat: "DEF", value: 63, percent: true },
+    innate: { stat: "DEF", value: 19, percent: false },
+    substats: [
+      { stat: "SPD", value: 12, percent: false },
+      { stat: "HP", value: 25, percent: true },
+      { stat: "CR", value: 15, percent: true },
+      { stat: "HP", value: 1061, percent: false },
+    ],
+  });
+  assert.equal(describeRuneForLookup({ ...data, class: 6 }).ancient, false);
+  assert.equal(describeRuneForLookup({ ...data, class: undefined }).ancient, null);
+  assert.equal(describeRuneForLookup({ ...data, innate: [0, 0] }).innate, null);
 });
 
 function swiftBuild(offset, speed) {

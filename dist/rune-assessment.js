@@ -104,6 +104,34 @@ export function runeBonuses(rune, base) {
   return stats;
 }
 
+export function describeRuneForLookup(rune) {
+  if (!rune) return null;
+
+  function describeEffect([type, value, , grind = 0] = [], includeGrind = false) {
+    const effect = runeEffects[type];
+    if (!effect || !Number.isFinite(value)) return null;
+    const [index, percentBonus] = effect;
+    return {
+      stat: statLabels[statKeys[index]],
+      value: value + (includeGrind ? grind : 0),
+      percent: percentBonus || index >= 4,
+    };
+  }
+
+  // SWEX uses the rune's star count plus 10 for Ancient runes.
+  const grade = rune.class;
+  const ancient = Number.isInteger(grade) && grade >= 11 && grade <= 16;
+  const stars = ancient ? grade - 10 : grade;
+  const hasType = Number.isInteger(stars) && stars >= 1 && stars <= 6;
+  return {
+    ancient: hasType ? ancient : null,
+    stars: hasType ? stars : null,
+    main: describeEffect(rune.main),
+    innate: describeEffect(rune.innate),
+    substats: (rune.substats ?? []).map((effect) => describeEffect(effect, true)).filter(Boolean),
+  };
+}
+
 function displayedStat(key, total) {
   const value = Math.max(0, Math.ceil(total - 1e-9));
   return wholePercent.has(key) ? Math.min(100, value) : value;

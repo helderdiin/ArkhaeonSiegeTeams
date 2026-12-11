@@ -1,4 +1,4 @@
-import { createSwexAccountView } from "./swex-account.js?v=team-fit";
+import { createSwexAccountView } from "./swex-account.js?v=rune-lookup";
 import { readStoredSwexProfile, readSwexFile, storeSwexProfile, swexProfileKey } from "./swex-profile.js?v=nick";
 
 const STORAGE_KEYS = {
