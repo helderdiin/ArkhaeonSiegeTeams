@@ -1,3 +1,6 @@
+import { createSwexAccountView } from "./swex-account.js?v=guild-comps";
+import { readStoredSwexProfile, readSwexFile, storeSwexProfile, swexProfileKey } from "./swex-profile.js?v=nick";
+
 const STORAGE_KEYS = {
   user: "oxytocin-siege-user",
   strategies: "oxytocin-siege-strategies",
@@ -293,6 +296,12 @@ const appShell = $("#appShell");
 const strategyDialog = $("#strategyDialog");
 const monsterDialog = $("#monsterDialog");
 const deleteStrategyDialog = $("#deleteStrategyDialog");
+const swexAccountView = $("#swexAccountView");
+const swexAccountLink = $("#swexAccountLink");
+const swexAccount = createSwexAccountView(swexAccountView, {
+  escapeHtml,
+  renderPortrait: (monster) => monsterPortraitFrame(monster, "dupe-portrait", { loading: true }),
+}, adoptImportedAccount);
 const database = window.oxytocinDb;
 const cloudEnabled = Boolean(database?.isConfigured());
 
@@ -555,8 +564,8 @@ function updateStorageUi(mode) {
       : "v0.35 · dados locais";
 }
 
-async function connectCloudUser() {
-  currentUserId = await database.ensureUser(currentUser);
+async function connectCloudUser(player = currentUser) {
+  currentUserId = await database.ensureUser(player);
   const [strategyRows, defenseShortIds] = await Promise.all([
     database.listStrategies(),
     database.listDefenseShortIds(),
@@ -830,10 +839,78 @@ function getMonster(id) {
 
 function setCurrentUserUi() {
   $("#currentUser").textContent = currentUser;
-  $("#avatar").textContent = currentUser.charAt(0).toUpperCase();
+  $("#avatar").textContent = ([...currentUser][0] || "").toUpperCase();
+}
+
+function validatedPlayerName(value) {
+  const player = value.trim();
+  const length = [...player].length;
+  if (length < 2 || length > 32) throw new Error("O nick do jogador precisa ter de 2 a 32 caracteres.");
+  return player;
+}
+
+function rememberPlayer(player) {
+  localStorage.setItem(STORAGE_KEYS.user, player);
+  currentUser = player;
+}
+
+function storedPlayerName(player) {
+  try {
+    const profile = readStoredSwexProfile(player);
+    if (!profile) return player;
+    const official = validatedPlayerName(profile.wizard.name);
+    if (swexProfileKey(player) !== swexProfileKey(official)) {
+      const existing = readStoredSwexProfile(official);
+      if (existing && existing.wizard.id !== profile.wizard.id) return player;
+      if (!existing || Date.parse(existing.importedAt) < Date.parse(profile.importedAt)) storeSwexProfile(profile);
+    }
+    return official;
+  } catch {
+    return player;
+  }
+}
+
+async function adoptImportedAccount(profile) {
+  const player = validatedPlayerName(profile.wizard.name);
+  const logout = $("#logoutButton");
+  logout.disabled = true;
+  try {
+    storeSwexProfile(profile);
+    if (cloudEnabled && player !== currentUser) {
+      try {
+        await initializationPromise;
+        currentUserId = await database.ensureUser(player);
+      } catch (error) {
+        console.error(error);
+        throw new Error("Não foi possível atualizar seu nick na guilda. Tente importar novamente.");
+      }
+    }
+    rememberPlayer(player);
+    swexAccount.setPlayer(player, profile);
+    setCurrentUserUi();
+    render();
+  } finally {
+    logout.disabled = false;
+  }
+}
+
+function syncWorkspace() {
+  const showAccount = Boolean(currentUser) && window.location.hash === "#minha-conta";
+  appShell.classList.toggle("is-account-view", showAccount);
+  swexAccountView.hidden = !showAccount;
+  $("#siegeLibraryView").hidden = showAccount;
+  $("#openFormButton").hidden = showAccount;
+  if (showAccount) {
+    swexAccountLink.setAttribute("aria-current", "page");
+    swexAccount.setPlayer(currentUser);
+  } else {
+    swexAccountLink.removeAttribute("aria-current");
+  }
+  return showAccount;
 }
 
 function showLogin() {
+  swexAccount.setPlayer("");
   bootstrapScreen.hidden = true;
   appShell.hidden = true;
   appShell.classList.remove("is-loading", "is-error");
@@ -854,6 +931,7 @@ function showAppLoading({ error = false } = {}) {
     : "Buscando os counters mais recentes da guilda.";
   $("#retryConnectionButton").hidden = !error;
   $("#openFormButton").disabled = true;
+  syncWorkspace();
 }
 
 function showApp() {
@@ -867,6 +945,8 @@ function showApp() {
 }
 
 function render() {
+  if (syncWorkspace() || appShell.classList.contains("is-loading")) return;
+
   const monsterTokens = searchTokens($("#searchInput")?.value || "");
   const detailTokens = searchTokens($("#detailSearchInput")?.value || "");
   const activeStrategies = strategies.filter((strategy) => strategy.isActive !== false);
@@ -1947,29 +2027,68 @@ async function copyText(text) {
   }
 }
 
-$("#loginForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const nextUser = new FormData(event.currentTarget).get("playerName").trim();
-  if (!nextUser) return;
-  const submitButton = event.currentTarget.querySelector("button[type='submit']");
-  submitButton.disabled = true;
-  submitButton.textContent = cloudEnabled ? "Conectando..." : "Entrando...";
+const loginForm = $("#loginForm");
+const loginName = $("#playerName");
+const loginSubmit = loginForm.querySelector("button[type='submit']");
+const loginImportButton = $("#loginImportButton");
+const loginFile = $("#loginProfileFile");
+const loginError = $("#loginError");
+
+async function enterSiege({ nickname, file }) {
+  if (loginSubmit.disabled) return;
+  loginName.disabled = loginSubmit.disabled = loginImportButton.disabled = true;
+  loginError.hidden = true;
+  loginError.textContent = "";
+  const activeButton = file ? loginImportButton : loginSubmit;
+  activeButton.textContent = file ? "Lendo JSON…" : "Entrando…";
   try {
+    const imported = file ? await readSwexFile(file) : null;
+    const player = validatedPlayerName(imported ? imported.wizard.name : storedPlayerName(nickname));
+    if (imported) storeSwexProfile(imported);
     await initializationPromise;
-    currentUser = nextUser;
-    if (cloudEnabled) await connectCloudUser();
-    else strategies = migrateStrategies(readStoredStrategies());
-    localStorage.setItem(STORAGE_KEYS.user, currentUser);
+    activeButton.textContent = "Entrando…";
+    if (cloudEnabled) {
+      try {
+        await connectCloudUser(player);
+        updateStorageUi("cloud");
+      } catch (error) {
+        console.error(error);
+        updateStorageUi("error");
+        throw new Error("Não foi possível conectar à guilda. Verifique a conexão e tente novamente.");
+      }
+    } else {
+      strategies = migrateStrategies(readStoredStrategies());
+    }
+    rememberPlayer(player);
+    if (imported) {
+      swexAccount.setPlayer(player, imported);
+      if (window.location.pathname === "/" && !window.location.hash) {
+        window.history.replaceState({}, "", "/#minha-conta");
+      }
+    }
     showApp();
+    if (imported && !swexAccountView.hidden) $("#swexAccountTitle").focus({ preventScroll: true });
   } catch (error) {
-    console.error(error);
-    currentUser = "";
-    updateStorageUi("error");
-    showToast("Não foi possível conectar ao Supabase. Confira a migration e o login anônimo.");
+    currentUserId = null;
+    loginError.hidden = false;
+    loginError.textContent = error.message;
   } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Entrar";
+    loginName.disabled = loginSubmit.disabled = loginImportButton.disabled = false;
+    loginSubmit.textContent = "Entrar";
+    loginImportButton.textContent = "Entrar com JSON";
   }
+}
+
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  void enterSiege({ nickname: loginName.value });
+});
+
+loginImportButton.addEventListener("click", () => loginFile.click());
+loginFile.addEventListener("change", () => {
+  const file = loginFile.files[0];
+  loginFile.value = "";
+  if (file) void enterSiege({ file });
 });
 
 $("#logoutButton").addEventListener("click", () => {
@@ -1977,7 +2096,8 @@ $("#logoutButton").addEventListener("click", () => {
   currentUser = "";
   currentUserId = null;
   showLogin();
-  $("#playerName").focus();
+  loginName.value = "";
+  loginName.focus();
 });
 
 $("#retryConnectionButton").addEventListener("click", async () => {
@@ -2452,6 +2572,22 @@ $(".brand").addEventListener("click", (event) => {
   openDefenseCatalog();
 });
 
+swexAccountLink.addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (window.location.hash !== "#minha-conta") window.history.pushState({}, "", "/#minha-conta");
+  render();
+  $("#swexAccountTitle").focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "instant" });
+});
+
+$("#swexAccountBack").addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openDefenseCatalog();
+  swexAccountLink.focus({ preventScroll: true });
+});
+
 window.addEventListener("popstate", () => {
   const location = readShareLocation();
   selectedDefenseId = null;
@@ -2490,13 +2626,17 @@ $("#clearFiltersButton").addEventListener("click", () => {
 
 document.addEventListener("keydown", (event) => {
   const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
-  if (event.key === "/" && !isTyping && !strategyDialog.open && !monsterDialog.open) {
+  if (event.key === "/" && !isTyping && swexAccountView.hidden && !strategyDialog.open && !monsterDialog.open) {
     event.preventDefault();
     $("#searchInput").focus();
   }
 });
 
 async function init() {
+  if (currentUser) {
+    const player = storedPlayerName(currentUser);
+    if (player !== currentUser) rememberPlayer(player);
+  }
   if (currentUser) showAppLoading();
   else showLogin();
   try {
@@ -2504,6 +2644,7 @@ async function init() {
     if (!response.ok) throw new Error("Catálogo indisponível");
     const catalog = await response.json();
     const preparedCatalog = prepareMonsterCatalog(catalog.monsters);
+    void swexAccount.setCatalog(catalog);
     monsters = preparedCatalog.preferred;
     monsterById = preparedCatalog.byId;
     monsterByName = preparedCatalog.byName;

@@ -36,6 +36,25 @@ Abra `http://localhost:4173`.
 
 Enquanto a configuração do Supabase não estiver preenchida, os dados continuam somente no `localStorage` do navegador.
 
+## Régua de avaliação de runas
+
+Edite [siege-rune-assessment.json](dist/data/siege-rune-assessment.json) e recarregue **Minha conta** para experimentar outra régua com o inventário importado.
+
+- `profiles` define a função, o monstro de referência, seus stats base de nível 40 e 6★, as metas e a importância relativa de cada stat. O motor normaliza os pesos. Por exemplo, para exigir mais velocidade em suportes, aumente `target` de `spd` em `profiles.support.goals`.
+- `assessments` escolhe os sets exibidos, o perfil usado em cada avaliação e as combinações em ordem de preferência. Cada combinação inclui o set avaliado e fecha seis peças. O mesmo set pode aparecer em mais de um perfil. `featured` deixa a avaliação na lista inicial.
+- `minimumRuneLevel` e `scoring` controlam a seleção de runas, a nota e as faixas visuais. `secondBuildWeight` é a fração da nota reservada à segunda build. O motor tenta montá-la com outras seis runas da mesma combinação.
+
+As regras do jogo, como bônus de set, arredondamento de ficha e Intangible, ficam no [motor de avaliação](dist/rune-assessment.js). Os testes de extensão e mecânica rodam com `node --test scripts/rune-assessment.test.mjs`.
+
+## Composições e dupes da guilda
+
+A base editável da tela **Minha conta** fica em [siege-guild-compositions.json](dist/data/siege-guild-compositions.json) e [siege-dupe-targets.json](dist/data/siege-dupe-targets.json). Edite um registro por vez e recarregue a página. Use `"active": false` para ocultar um item mantendo seu histórico ou remova o registro da lista. Para adicionar, duplique a estrutura de um registro da mesma lista.
+
+- Em `defenses` e `attacks`, mantenha um `id` único por composição. Cada trio usa três `slots` com `monsterId` do catálogo local. Use `awakenLevel: 2` para exigir 2A e `1` para a forma despertada. As fontes em `guides` guardam a origem das instruções e das propostas de teste. A primeira posição preserva a ordem da ficha de origem; a ordem de turnos tem seus próprios registros.
+- O bloco opcional `collaborative` vincula referências aos três slots registrados em `lineup`. Uma referência individual também aceita `"active": false`. Nas defesas, são counters para ensaiar contra o trio. Nos ataques, `builds` traz as metas para aquele confronto, com os slots numerados de 0 a 2. A data da seleção de referências fica em `collaborativeSnapshotAt`.
+- Em `targets` e `mentions`, a identidade é o `monsterId`. `min` e `max` dão a meta de quantidade dos prioritários. Para um dupe novo, execute `node scripts/sync-dupe-skill-caps.mjs` para atualizar os limites de habilidade públicos usados na contagem de full skill.
+- O cruzamento usa o export no navegador. Para uma defesa salva, a conferência usa suas runas do preset de Siege. Para ataques, a conferência usa a ficha normal registrada no export. Os placares de retenção são históricos da S22 e os testes em amistoso continuam sendo o critério para aprovar uma variante.
+
 ## Snapshot local para consultas rápidas
 
 Para consultas durante conversas e análises locais, o projeto mantém uma cópia sanitizada e somente leitura dos dados colaborativos do Supabase:

@@ -1,0 +1,3436 @@
+{
+  "version": 1,
+  "sourceChatId": "01a25e9f-a33c-78e3-9049-9dcfc9065ed1",
+  "researchedOn": "2026-12-10",
+  "retentionSeason": "S22",
+  "sources": {
+    "guild": {
+      "path": "exa-results/siege-defesas-da-guilda-2026-12-10.md",
+      "title": "ARKHÆON · Defesas fortes para a guilda na Siege"
+    },
+    "anti-cleave": {
+      "path": "exa-results/siege-defesas-bait-cleave-2026-12-10.md",
+      "title": "ARKHÆON · Defesas bait contra Sonia, Rigna e Lushen"
+    },
+    "anti-counter": {
+      "path": "exa-results/siege-defesas-bait-counters-2026-12-10.md",
+      "title": "ARKHÆON · Defesas bait contra counters manjados"
+    },
+    "top-10": {
+      "path": "exa-results/top-10-presets-siege-2026-12-10.md",
+      "title": "ARKHÆON · 10 pré-sets de ataque para Siege"
+    },
+    "extras": {
+      "path": "exa-results/siege-10-candidatos-extras-2026-12-10.md",
+      "title": "ARKHÆON · 10 candidatos extras para pré-sets de Siege"
+    }
+  },
+  "defenses": [
+    {
+      "id": "defense-fiona-rosemary-chamomile",
+      "active": true,
+      "tier": "main",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "fiona",
+          "name": "Fiona",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "rosemary",
+          "name": "Rosemary",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "chamomile",
+          "name": "Chamomile",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Comece com Fiona → Rosemary → Chamomile, sequência observada por um colaborador do SWGT. Teste Swift Fiona onde a abertura decide e Violent Fiona onde consegue jogar com a mesma ordem e sobra bulk. Rosemary recebe dano e Precisão suficientes para punir após o strip. Chamomile recebe HP e Defesa para manter a rotação. Ajuste os artefatos ao golpe que mata Rosemary no treino.",
+      "retention": {
+        "g3": {
+          "holdRate": 18.2,
+          "attacks": 3078
+        },
+        "tournament": {
+          "holdRate": 17.1,
+          "attacks": 3282,
+          "holds": 562
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 39,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "Foi a linha mais atacada do torneio no painel e a de maior retenção entre as que receberam ao menos 250 ataques. No Global, reteve 264/1.521, ou 17,4%, com média regional de 9,8%. A Fiona abre caminho para a pressão da Rosemary. Chamomile dá tempo para uma segunda rotação."
+            },
+            {
+              "label": "Como montar",
+              "text": "Comece com Fiona → Rosemary → Chamomile, sequência observada por um colaborador do SWGT. Teste Swift Fiona onde a abertura decide e Violent Fiona onde consegue jogar com a mesma ordem e sobra bulk. Rosemary recebe dano e Precisão suficientes para punir após o strip. Chamomile recebe HP e Defesa para manter a rotação. Ajuste os artefatos ao golpe que mata Rosemary no treino."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Rode um snipe concentrado e o #10 da lista de ataques como teste. Se o atacante sempre remove a peça de dano antes da segunda rotação, mude proteção ou tune antes de copiar a defesa para a torre."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=27013&monster3=27011&monsterLeader=29715"
+            },
+            {
+              "label": "SWLens, mínimo de 250 ataques",
+              "url": "https://www.swlens.io/webapp/hub/tournament/defences?def_server=all&min=250"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "speedOrder",
+          "slots": [
+            0,
+            1,
+            2
+          ],
+          "label": "Fiona → Rosemary → Chamomile"
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "fiona",
+          "rosemary",
+          "chamomile"
+        ],
+        "references": [
+          {
+            "counterId": "L64Y5KVX",
+            "team": "Carbine + Molly + Minji and Sapsaree",
+            "status": "needs_testing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-morris-orion-trevor",
+      "active": true,
+      "tier": "main",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "morris",
+          "name": "Morris",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "orion",
+          "name": "Orion",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "trevor",
+          "name": "Trevor",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Orion abre, Trevor precisa jogar ainda na primeira rotação e Morris tem de sobreviver ao snipe. Comece com Swift Orion e compare Violent em Morris e Trevor. Teste Precisão para Orion, proteção contra Água no Trevor quando houver snipe recorrente e recuperação/bulk no Morris conforme a luta. Observe a abertura da IA em mais de uma tentativa.",
+      "retention": {
+        "g1": {
+          "holdRate": 25.7,
+          "attacks": 1711
+        },
+        "g2": {
+          "holdRate": 17.5,
+          "attacks": 3732
+        },
+        "g3": {
+          "holdRate": 11.2,
+          "attacks": 5568
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 45,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "Com a lead de 24% SPD de guilda do Morris, Orion ameaça abrir em strip e controle. Morris acrescenta chance de reviver e Trevor concentra o dano. É a defesa 4★ elemental com melhor ponto de partida para nossa seleção em G1. A retenção caiu conforme subiu o rank, mesmo com mais ataques observados."
+            },
+            {
+              "label": "Como montar",
+              "text": "Orion abre, Trevor precisa jogar ainda na primeira rotação e Morris tem de sobreviver ao snipe. Comece com Swift Orion e compare Violent em Morris e Trevor. Teste Precisão para Orion, proteção contra Água no Trevor quando houver snipe recorrente e recuperação/bulk no Morris conforme a luta. Observe a abertura da IA em mais de uma tentativa."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Enfrente um snipe rápido de Trevor, como Mihyang/Chloe/Kahli, e o Conrad/ROBO-R40/Lulu 2A que depende de jogar antes de Orion. Se os dois sempre jogarem antes de Orion ou entrarem sem punição, a cópia perde a razão de ocupar a torre."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=18011&monster3=20012&monsterLeader=21313"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "set",
+          "slot": 1,
+          "set": "Swift",
+          "label": "Orion Swift"
+        },
+        {
+          "type": "speedOrder",
+          "slots": [
+            1,
+            0
+          ],
+          "label": "Orion antes de Morris"
+        },
+        {
+          "type": "speedOrder",
+          "slots": [
+            1,
+            2
+          ],
+          "label": "Orion antes de Trevor"
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "morris",
+          "orion",
+          "trevor"
+        ],
+        "references": [
+          {
+            "counterId": "Z8KPFBKT",
+            "team": "Mihyang + Chloe + Roid 2A",
+            "status": "proven"
+          },
+          {
+            "counterId": "EA36JMWZ",
+            "team": "Platy + Shihwa + Elucia 2A / Iona / Betta",
+            "status": "recommended"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-fiona-vigor-chamomile",
+      "active": true,
+      "tier": "main",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "fiona",
+          "name": "Fiona",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "vigor",
+          "name": "Vigor 2A",
+          "awakenLevel": 2
+        },
+        {
+          "monsterId": "chamomile",
+          "name": "Chamomile",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Teste primeiro Fiona antes de Vigor para que ele possa punir um alvo exposto. Quando o risco é cleave, compare Vigor Swift primeiro e veja quantas vezes a IA acerta o buff de velocidade e anticrítico na abertura. Traga HP/Precisão no Vigor, bulk na Chamomile e velocidade suficiente na Fiona para jogar em sequência. A sugestão de Swift Vigor tem precedente em relatos de jogadores.",
+      "retention": {
+        "tournament": {
+          "holdRate": 11.9,
+          "attacks": 2167,
+          "holds": 258
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 51,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "Vigor oferece buff de SPD, proteção contra críticos e ameaça de DEF Break. É uma variação mais sustentada da torre de Fiona, ainda usada na escalação pública S23. O recorte de finais S22 caiu para 16/266, 6,0%, ante 11,9% no torneio inteiro."
+            },
+            {
+              "label": "Como montar",
+              "text": "Teste primeiro Fiona antes de Vigor para que ele possa punir um alvo exposto. Quando o risco é cleave, compare Vigor Swift primeiro e veja quantas vezes a IA acerta o buff de velocidade e anticrítico na abertura. Traga HP/Precisão no Vigor, bulk na Chamomile e velocidade suficiente na Fiona para jogar em sequência. A sugestão de Swift Vigor tem precedente em relatos de jogadores."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Use #5 Tetra/Kunite/Malite e um burst que pense em retirar Fiona. Compare quantas vezes a defesa força uma segunda rotação ou elimina alguém antes da limpeza da Tetra."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=27013&monster3=14031&monsterLeader=29715&usePublic=false"
+            },
+            {
+              "label": "SWLens, finais S22",
+              "url": "https://www.swlens.io/webapp/hub/tournament/defences?def_server=all&min=40&round=6"
+            },
+            {
+              "label": "Discussão de defesas G1–G3",
+              "url": "https://www.reddit.com/r/summonerswar/comments/1uw97ze/what_are_your_g1g3_siege_best_wr_defences/"
+            }
+          ]
+        },
+        {
+          "source": "anti-cleave",
+          "line": 29,
+          "notes": [
+            {
+              "label": "Cópia tanque",
+              "text": "Abra a build pelo HP efetivo da Fiona e da Chamomile. Dê redução de Vento aos três e teste Violent/Shield nas duas que fecharem HP e tune. Vigor precisa de HP, SPD e capacidade de devolver pressão na S3 depois da abertura. Se o segundo set Shield fizer as duas sobreviverem, priorize-o. Se as duas já sobrevivem e falta resposta, experimente Nemesis no Vigor e confira no replay se ele ganha barra depois de perder HP."
+            },
+            {
+              "label": "Outra cópia",
+              "text": "Vigor Swift com a S2 designada para tentar colocar SPD e anticrítico antes das cartas, seguido por Fiona. Mantenha números de dano que permitam à defesa vencer depois de ganhar o turno. A proteção da S2 depende de Vigor conseguir jogar. O adversário também consegue consultar a skill designada no jogo."
+            },
+            {
+              "label": "Amistoso",
+              "text": "Use Mirinae/Dova/Lushen para testar o dano e Mihyang/Dova/Lushen para testar a corrida. Por último, rode Praline/Lushen/Julie para ver se a segunda fonte de dano mata o Vigor. A formação exata reteve 258/2.167 ataques no torneio S22 e foi vista na escalação pública da Rock Bottom na S23. O relato de Swift Vigor contra Mirinae refere-se ao arquétipo. Os sets do torneio e a retenção contra Lushen especificamente não foram publicados nas fontes consultadas."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, defesa exata",
+              "url": "https://swgt.io/3mdc/?monster2=27013&monster3=14031&monsterLeader=29715&usePublic=false"
+            },
+            {
+              "label": "SWLens, torneio S22",
+              "url": "https://www.swlens.io/webapp/hub/tournament/defences?def_server=all"
+            },
+            {
+              "label": "Rock Bottom",
+              "url": "https://sw-rockbottom.com/"
+            },
+            {
+              "label": "Relato sobre Swift Vigor",
+              "url": "https://www.reddit.com/r/summonerswar/comments/1uw97ze/what_are_your_g1g3_siege_best_wr_defences/"
+            },
+            {
+              "label": "Primeira habilidade na Siege",
+              "url": "https://summonerswar.spokland.com/game/update/v8.6.8_update_notice-2025-03-30"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "speedOrder",
+          "slots": [
+            0,
+            1
+          ],
+          "label": "Fiona antes de Vigor na variante padrão"
+        }
+      ]
+    },
+    {
+      "id": "defense-mihyang-cichlid-hraesvelg",
+      "active": true,
+      "tier": "main",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "mihyang",
+          "name": "Mihyang",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "cichlid",
+          "name": "Cichlid",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "hraesvelg",
+          "name": "Hraesvelg",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Comece com Cichlid antes das duas ameaças de dano. Compare Hraesvelg antes de Mihyang para aproveitar o buff de ATK quando a IA usar a habilidade. Cichlid precisa de Precisão e de sobreviver ao primeiro turno. Mihyang e Hraesvelg precisam de dano real para aproveitar o DEF Break. Teste Precisão S3 em Cichlid e dano nas skills de finalização dos outros dois.",
+      "retention": {
+        "g3": {
+          "holdRate": 12.3,
+          "attacks": 4722
+        },
+        "tournament": {
+          "holdRate": 12.5,
+          "attacks": 575,
+          "holds": 72
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 57,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "Lead de SPD de guilda de Mihyang, remoção de buff e DEF Break da Cichlid, buff de ATK/SPD e pressão de dano do Hraesvelg. O trio apareceu também na escalação pública S23. Boa segunda defesa 4★ para a guilda por requerer três 4★ elementais."
+            },
+            {
+              "label": "Como montar",
+              "text": "Comece com Cichlid antes das duas ameaças de dano. Compare Hraesvelg antes de Mihyang para aproveitar o buff de ATK quando a IA usar a habilidade. Cichlid precisa de Precisão e de sobreviver ao primeiro turno. Mihyang e Hraesvelg precisam de dano real para aproveitar o DEF Break. Teste Precisão S3 em Cichlid e dano nas skills de finalização dos outros dois."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Use Will de um lado e um opener que passe Cichlid do outro. Registre se a defesa remove o Will e se o dano chega antes da limpeza. Se o buff da IA raramente ajuda o primeiro golpe, priorize a ordem que produz mais abates com o opener real."
+            }
+          ],
+          "links": [
+            {
+              "label": "Rock Bottom",
+              "url": "https://sw-rockbottom.com/"
+            },
+            {
+              "label": "SWGT, G3 S22",
+              "url": "https://swgt.io/controllers/allServerAnalytics/defenseTrending/load?siegeSpecialDate=SSD_70&battleType=SIEGE&battleRank=G3&naturalStars=%2A"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "speedOrder",
+          "slots": [
+            1,
+            0
+          ],
+          "label": "Cichlid antes de Mihyang"
+        },
+        {
+          "type": "speedOrder",
+          "slots": [
+            1,
+            2
+          ],
+          "label": "Cichlid antes de Hraesvelg"
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "mihyang",
+          "cichlid",
+          "hraesvelg"
+        ],
+        "references": [
+          {
+            "counterId": "N8VC7SSE",
+            "team": "Mihyang + Chilling + Chloe",
+            "status": "needs_testing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-morris-rex-shumar-dark",
+      "active": true,
+      "tier": "main",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "morris",
+          "name": "Morris",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "rex",
+          "name": "Rex",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "shumar-dark",
+          "name": "Shumar 2A",
+          "awakenLevel": 2
+        }
+      ],
+      "summary": "Uma cópia reportada em G2/G3 usou Morris Violent/Destroy, Rex Violent ou Despair/Destroy e Shumar Violent/Destroy. Compare com Shumar Swift bem montado para contestar snipers. Em ambos os casos, teste quanto dano perde ao trocar o set e quanto bulk evita que Shumar morra na abertura. Ajuste Precisão de Rex e dano no Shumar ao replay.",
+      "retention": {
+        "g1": {
+          "holdRate": 22,
+          "attacks": 3075
+        },
+        "g2": {
+          "holdRate": 12,
+          "attacks": 1475
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 63,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "Shumar ameaça abate cedo. Morris e Rex mantêm a ameaça de reviver, com dano e pressão de debuffs entre as tentativas. Mais atraente como defesa G1 na nossa seleção, com 22,0% em 3.075 ataques."
+            },
+            {
+              "label": "Como montar",
+              "text": "Uma cópia reportada em G2/G3 usou Morris Violent/Destroy, Rex Violent ou Despair/Destroy e Shumar Violent/Destroy. Compare com Shumar Swift bem montado para contestar snipers. Em ambos os casos, teste quanto dano perde ao trocar o set e quanto bulk evita que Shumar morra na abertura. Ajuste Precisão de Rex e dano no Shumar ao replay."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Quebre com o #6 Eliza/Eshir/Cichlid e rode o A2 Tetra/Windy/Kinki onde houver. O primeiro teste mede se Shumar passa o antirrevive. O segundo mostra se a cópia consegue vencer um ataque lento mesmo depois do primeiro burst."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=31412&monster3=10635&monsterLeader=21313"
+            },
+            {
+              "label": "Relato de sets e counters G2/G3",
+              "url": "https://www.reddit.com/r/summonerswar/comments/1tjz383/sharing_your_siege_offense_decks_g2g3_siege/"
+            }
+          ]
+        },
+        {
+          "source": "anti-cleave",
+          "line": 35,
+          "notes": [
+            {
+              "label": "Cópia tanque",
+              "text": "Existe relato de Shumar com +25k HP, +800 DEF e redução de Água para atrair Mihyang. Use esses bônus de equipamento como referência do relato. Preserve SPD e dano na S2 do Shumar. Se o abate vier de Kahli, teste redução de Fogo no Shumar em outra cópia. Se o ataque for de Eliza, a ameaça principal é Vento e o antirrevive torna a sobrevivência ao primeiro golpe ainda mais importante."
+            },
+            {
+              "label": "Resposta da defesa",
+              "text": "Deixe Morris com HP para reativar a pressão e Rex com HP/Precisão para jogar. No teste de acumular Shield, comece por Morris/Rex e mantenha as runas que permitem ao Shumar responder. Um Shumar que vive no vermelho sem turno ou dano só adia o abate."
+            },
+            {
+              "label": "Amistoso",
+              "text": "Use Mihyang/Chilling/Mork, Mihyang/Kahli/Chloe e Eliza/Eshir/Cichlid. O SWGT tem estratégia de snipe em Shumar para os três. O relato de +25k/+800 documenta um Shumar de trap, sem identificar os dois aliados. A aplicação à formação exata é a nossa proposta."
+            }
+          ],
+          "links": [
+            {
+              "label": "Relato G1–G3",
+              "url": "https://www.reddit.com/r/summonerswar/comments/1uw97ze/what_are_your_g1g3_siege_best_wr_defences/"
+            },
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=31412&monster3=10635&monsterLeader=21313"
+            }
+          ]
+        },
+        {
+          "source": "anti-counter",
+          "line": 29,
+          "notes": [
+            {
+              "label": "O hábito",
+              "text": "Eshir dá o boost. Cichlid ou Iselia abre o caminho, e Eliza mata Shumar com a S2 para bloquear os revives. A versão Cichlid tem 4,4/5 em cinco avaliações e sequência publicada. Iselia tem 4,0/5 em duas avaliações. O antirrevive só decide se o golpe for letal."
+            },
+            {
+              "label": "A bait",
+              "text": "Uma cópia de Shumar Swift para contestar o Eshir e tirar o turno do meio do combo. Outra com HP, DEF e redução de Vento no Shumar para deixar a S2 da Eliza aquém do abate. A S2 ignora efeitos benéficos que reduzem dano, então faça o teste com os artefatos equipados e com o DEF Break da Cichlid aplicado. Dimensione o Shumar para aguentar sem depender de Shield e confira o comportamento do escudo no replay. O Shumar Swift e a resposta com Eliza/Iselia aparecem em discussão de G2/G3."
+            },
+            {
+              "label": "O que validar",
+              "text": "Veja se Shumar alcança Eliza na volta e se o ataque continua vencendo quando muda o alvo. Depois rode Tetra/Windy/Kinki. Uma defesa que troca dano demais para resistir à Eliza pode virar luta confortável para o time lento. O guia contra cleave traz uma segunda build para miar Mihyang."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=31412&monster3=10635&monsterLeader=21313"
+            },
+            {
+              "label": "Crescent Kick da Eliza",
+              "url": "https://swarfarm.com/bestiary/30103-wind-cyborg/"
+            },
+            {
+              "label": "Discussão G2/G3",
+              "url": "https://www.reddit.com/r/summonerswar/comments/1tjz383/sharing_your_siege_offense_decks_g2g3_siege/"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "set",
+          "slot": 0,
+          "set": "Violent",
+          "label": "Morris Violent"
+        },
+        {
+          "type": "set",
+          "slot": 0,
+          "set": "Destroy",
+          "label": "Morris Destroy"
+        },
+        {
+          "type": "set",
+          "slot": 1,
+          "set": [
+            "Violent",
+            "Despair"
+          ],
+          "label": "Rex Violent ou Despair"
+        },
+        {
+          "type": "set",
+          "slot": 1,
+          "set": "Destroy",
+          "label": "Rex Destroy"
+        },
+        {
+          "type": "set",
+          "slot": 2,
+          "set": "Violent",
+          "label": "Shumar Violent na variante publicada"
+        },
+        {
+          "type": "set",
+          "slot": 2,
+          "set": "Destroy",
+          "label": "Shumar Destroy na variante publicada"
+        },
+        {
+          "type": "minimumBonus",
+          "slot": 2,
+          "stat": "hp",
+          "minimum": 25000,
+          "label": "Shumar +25.000 HP na referência tanque"
+        },
+        {
+          "type": "minimumBonus",
+          "slot": 2,
+          "stat": "def",
+          "minimum": 800,
+          "label": "Shumar +800 DEF na referência tanque"
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "morris",
+          "rex",
+          "shumar-dark"
+        ],
+        "references": [
+          {
+            "counterId": "2VDRZE9M",
+            "team": "Platy + Betta + Kinki",
+            "status": "needs_testing"
+          },
+          {
+            "counterId": "BGN5U47Y",
+            "team": "Platy + Iona / Betta + Shihwa",
+            "status": "needs_testing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-morris-liu-mei-vigor",
+      "active": true,
+      "tier": "main",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "morris",
+          "name": "Morris",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "liu-mei",
+          "name": "Liu Mei",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "vigor",
+          "name": "Vigor 2A",
+          "awakenLevel": 2
+        }
+      ],
+      "summary": "Teste Vigor antes da Liu Mei para que ela ataque depois de buff ou DEF Break. Compare Swift Vigor com uma cópia Violent que sobreviva à primeira sequência. Priorize bulk do Morris, Precisão onde o controle decide e dano adicional por atributo nos multihits da Liu Mei, se o ganho se confirmar no simulador do jogo.",
+      "retention": {
+        "g1": {
+          "holdRate": 20,
+          "attacks": 2709
+        },
+        "g2": {
+          "holdRate": 12.7,
+          "attacks": 5781
+        },
+        "g3": {
+          "holdRate": 8.8,
+          "attacks": 10726
+        },
+        "tournament": {
+          "holdRate": 14.2,
+          "attacks": 626,
+          "holds": 89
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 69,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "Alternativa de Morris com pressão de barra na Liu Mei e cobertura de sustain e DEF Break do Vigor. O torneio reteve 89/626 ataques e o G3 regular caiu para 8,8%, com amostra bem maior. Boa candidata para comparar no nosso G1/G2 de referência quando conseguimos runar melhor essa formação."
+            },
+            {
+              "label": "Como montar",
+              "text": "Teste Vigor antes da Liu Mei para que ela ataque depois de buff ou DEF Break. Compare Swift Vigor com uma cópia Violent que sobreviva à primeira sequência. Priorize bulk do Morris, Precisão onde o controle decide e dano adicional por atributo nos multihits da Liu Mei, se o ganho se confirmar no simulador do jogo."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Rode um snipe contra a Liu Mei e um ataque de sustentação com cleanse e Destroy. Se retirar a Liu Mei salvar mesmo com revive do Morris, ajuste proteção e o dano de Vigor antes de colocar várias cópias."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, G2 S22",
+              "url": "https://swgt.io/controllers/allServerAnalytics/defenseTrending/load?siegeSpecialDate=SSD_70&battleType=SIEGE&battleRank=G2&naturalStars=%2A"
+            },
+            {
+              "label": "SWLens, torneio S22",
+              "url": "https://www.swlens.io/webapp/hub/tournament/defences?def_server=all"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "speedOrder",
+          "slots": [
+            2,
+            1
+          ],
+          "label": "Vigor antes da Liu Mei"
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "morris",
+          "liu-mei",
+          "vigor"
+        ],
+        "references": [
+          {
+            "counterId": "BP3A2C8T",
+            "team": "Tetra + Kunite + Misty",
+            "status": "needs_testing"
+          },
+          {
+            "counterId": "AASHRVL3",
+            "team": "Tetra + Kunite + Isillen",
+            "status": "needs_testing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-fiona-driana-lamiella",
+      "active": true,
+      "tier": "main",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "fiona",
+          "name": "Fiona",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "driana",
+          "name": "Driana",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "lamiella",
+          "name": "Lamiella",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Comece com Fiona primeiro e deixe Driana/Lamiella rápidas o suficiente para converter a abertura. Compare as duas ordens entre elas em teste com inimigos de velocidades diferentes. Priorize HP na Lamiella, Precisão para a função de controle da Fiona e bulk e ATK na Driana para que ela participe da segunda rotação e tenha recuperação na S3. Evite usar o dano da S2 pré-patch como referência para o abate.",
+      "retention": {
+        "g1": {
+          "holdRate": 28.3,
+          "attacks": 1605
+        },
+        "g2": {
+          "holdRate": 17,
+          "attacks": 5188
+        },
+        "g3": {
+          "holdRate": 11.1,
+          "attacks": 26302
+        },
+        "tournament": {
+          "holdRate": 8.8,
+          "attacks": 2143,
+          "holds": 189
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 77,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "Fiona ameaça a abertura com strip. Driana pode aplicar DEF Break em área ou usar a S3 para resetar a barra de inimigos e recuperar aliados com HP baixo. Lamiella aproveita a segunda rotação para pressionar com dano de HP. É a escolha de abertura da guilda pelo alcance entre G1 e G3, sujeita ao novo dano da Lamiella. A retenção de torneio foi de 8,8%, próxima à média geral de 9,0%."
+            },
+            {
+              "label": "Como montar",
+              "text": "Comece com Fiona primeiro e deixe Driana/Lamiella rápidas o suficiente para converter a abertura. Compare as duas ordens entre elas em teste com inimigos de velocidades diferentes. Priorize HP na Lamiella, Precisão para a função de controle da Fiona e bulk e ATK na Driana para que ela participe da segunda rotação e tenha recuperação na S3. Evite usar o dano da S2 pré-patch como referência para o abate."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Use #2 Henrik/Riley/Haegang e A5 Ashour/Racuni/Kumar. Observe se a Fiona morre pelas bombas e se Lamiella/Driana conseguem punir o turno em que o contra-ataque fica sem imunidade."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=34213&monster3=31311&monsterLeader=29715&usePublic=Y"
+            },
+            {
+              "label": "Driana, habilidades",
+              "url": "https://swarena.gg/monster/driana"
+            }
+          ]
+        },
+        {
+          "source": "anti-counter",
+          "line": 55,
+          "notes": [
+            {
+              "label": "O hábito",
+              "text": "O #2 da guilda, Henrik/Riley/Haegang, usa o strip da Fiona para a reação de Haegang, mantém imunidade e tenta retirar Fiona com bombas. O bruiser Feng Yan/Velajuel/Aaliyah também está publicado para o confronto exato. O SWGT traz 4,0/5 em duas avaliações para Henrik e 3,0/5 em três para Feng Yan. São referências de teste da guilda, com amostras pequenas."
+            },
+            {
+              "label": "A bait",
+              "text": "Comece com Fiona de HP alto, Driana rápida com Precisão e ATK suficiente para a cura da S3, Lamiella com HP, SPD e Destroy se houver atrito prolongado. Um teste é designar Fiona S2 para a variante que atrai Haegang. Ela deixa a S3 fora da primeira ação e tenta não entregar o mesmo gatilho de barra que o ataque espera. Outra cópia leva a abertura usual. Em ambas, compare Driana agindo antes da Lamiella para testar DEF Break e pressão imediata. Confira se a troca de abertura ainda pune quando os atacantes entram de Will. O Haegang também pode ganhar barra em resposta a limpezas posteriores."
+            },
+            {
+              "label": "O que validar",
+              "text": "Rode Henrik/Riley/Haegang com o tune do top 10 e repita com Feng Yan/Velajuel/Aaliyah. Siga os turnos da Riley. Se ela consegue sempre estabilizar antes do dano, volte à abertura padrão e compare a versão com e sem Destroy. O trio defensivo caiu de 28,3% em G1 para 11,1% em G3 na S22, e o dano da S2 de Lamiella mudou depois do recorte."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confrontos exatos",
+              "url": "https://swgt.io/3mdc/?monster2=34213&monster3=31311&monsterLeader=29715&usePublic=Y"
+            },
+            {
+              "label": "S2 da Fiona",
+              "url": "https://swgt.io/monsterSearch/?com2usID=29715"
+            },
+            {
+              "label": "Passiva do Haegang",
+              "url": "https://swgt.io/monsterSearch/?com2usID=23711"
+            },
+            {
+              "label": "Habilidades de Driana",
+              "url": "https://swarena.gg/monster/driana"
+            },
+            {
+              "label": "Ajuste da Lamiella",
+              "url": "https://swgt.io/controllers/balancePatch/specific?balancePatchID=94"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "speedOrder",
+          "slots": [
+            0,
+            1
+          ],
+          "label": "Fiona antes de Driana"
+        },
+        {
+          "type": "speedOrder",
+          "slots": [
+            0,
+            2
+          ],
+          "label": "Fiona antes de Lamiella"
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "fiona",
+          "driana",
+          "lamiella"
+        ],
+        "references": [
+          {
+            "counterId": "UCDE25WQ",
+            "team": "Xing Zhe + Riley + Racuni",
+            "status": "proven"
+          },
+          {
+            "counterId": "CFCUURKC",
+            "team": "Xing Zhe + Riley + Haegang",
+            "status": "needs_testing"
+          },
+          {
+            "counterId": "TRKMDW9Q",
+            "team": "Shahat / Bayek + Riley + Haegang",
+            "status": "needs_testing"
+          },
+          {
+            "counterId": "69LDVJRN",
+            "team": "Ashour / Bayek + Racuni + Kumar",
+            "status": "needs_testing"
+          },
+          {
+            "counterId": "WT8F7RQN",
+            "team": "Henrik / Geralt + Riley + Haegang",
+            "status": "needs_testing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-lamiella-molly-shahat",
+      "active": true,
+      "tier": "main",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "lamiella",
+          "name": "Lamiella",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "molly",
+          "name": "Molly",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "shahat",
+          "name": "Shahat",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Priorize HP em Lamiella e Molly, HP e Precisão em Shahat. Compare uma Molly rápida para colocar proteção cedo com uma que sobreviva melhor ao burst. Teste Violent para rotação e Destroy para um integrante se o replay mostrar empate prolongado de sustain. Refaça o teste de dano da Lamiella após o patch.",
+      "retention": {
+        "g2": {
+          "holdRate": 19.8,
+          "attacks": 1861
+        },
+        "g3": {
+          "holdRate": 15.2,
+          "attacks": 3201
+        },
+        "tournament": {
+          "holdRate": 11.7,
+          "attacks": 538,
+          "holds": 63
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 83,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "A lead de 44% HP de guilda da Lamiella reforça os três. Molly oferece cura, escudo e chance de glancing. Os DoTs ajudam Shahat a ciclar e a Lamiella dá uma segunda ameaça de dano. Teve 19,8% em G2, 15,2% em G3 e segue na escalação pública S23. É a escolha se já temos Molly bem runada."
+            },
+            {
+              "label": "Como montar",
+              "text": "Priorize HP em Lamiella e Molly, HP e Precisão em Shahat. Compare uma Molly rápida para colocar proteção cedo com uma que sobreviva melhor ao burst. Teste Violent para rotação e Destroy para um integrante se o replay mostrar empate prolongado de sustain. Refaça o teste de dano da Lamiella após o patch."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Rode A10 Conrad/ROBO-R40/Gapsoo quando houver. Use também Veromos/Moogwang/Racuni para praticar a cobertura acessível já cadastrada no ARKHÆON ZHZQEFTZ, ainda sem resultado confirmado. Anote quem cai primeiro e se a luta termina antes da segunda rotação."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=19614&monster3=28013&monsterLeader=31311&usePublic=false"
+            },
+            {
+              "label": "S23 da Rock Bottom",
+              "url": "https://sw-rockbottom.com/"
+            }
+          ]
+        },
+        {
+          "source": "anti-cleave",
+          "line": 67,
+          "notes": [
+            {
+              "label": "Cópia de HP",
+              "text": "Use a lead de 44% HP de guilda da Lamiella. Comece com Molly com HP/Shield e SPD para conseguir jogar quando o alvo sobreviver. Equipe a melhor redução de Água no alvo que Rigna e Mihyang realmente focarem e ponha a próxima melhor no segundo alvo. Molly tem redução própria e chance de glancing para os demais. Calcule o teste para aguentar sem depender de glancing."
+            },
+            {
+              "label": "Resposta da defesa",
+              "text": "Preserve HP na Lamiella para a S2 e HP/Precisão no Shahat para a pressão de DoTs e dano. Se o teste for Lushen, troque a prioridade dos três artefatos para Vento e descubra quem cai primeiro. Lamiella Água merece atenção porque Lushen tem vantagem elemental. Teste também o dano atual da S2 da Lamiella após o ajuste de novembro."
+            },
+            {
+              "label": "Amistoso",
+              "text": "Rode o double snipe de Água e o Lushen amplificado para medir o caso mais duro. O SWGT registra Conrad/ROBO-R40/Gapsoo. Nosso dossiê recomenda focar Shahat, então use esse ataque se houver box para comparar uma abertura por troca de HP. A composição exata teve 15,2% em 3.201 ataques G3 na S22. A versão de artefatos focados é proposta para teste."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=19614&monster3=28013&monsterLeader=31311&usePublic=false"
+            },
+            {
+              "label": "Passiva da Molly",
+              "url": "https://swarfarm.com/bestiary/19604-light-mermaid-molly/"
+            },
+            {
+              "label": "Ajuste da Lamiella",
+              "url": "https://swgt.io/controllers/balancePatch/specific?balancePatchID=94"
+            }
+          ]
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "lamiella",
+          "molly",
+          "shahat"
+        ],
+        "references": [
+          {
+            "counterId": "ZHZQEFTZ",
+            "team": "Veromos + Moogwang + Racuni",
+            "status": "needs_testing"
+          },
+          {
+            "counterId": "H75AV728",
+            "team": "Conrad + ROBO-R40 + Gapsoo / Woosa / Racuni",
+            "status": "needs_testing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-lamiella-7r1x-byungchul",
+      "active": true,
+      "tier": "main",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "lamiella",
+          "name": "Lamiella",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "7r1x",
+          "name": "7R1X",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "byungchul",
+          "name": "Byungchul",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Teste 7R1X antes da Lamiella e uma cópia que deixa ambos mais resistentes para a segunda rotação. Lamiella e Byungchul precisam de HP. 7R1X precisa de Precisão e bulk suficientes para contribuir sob foco. Ajuste artefato de redução de dano ao elemento do snipe que funcionar no replay.",
+      "retention": {
+        "g1": {
+          "holdRate": 25.2,
+          "attacks": 1252
+        },
+        "g2": {
+          "holdRate": 17.4,
+          "attacks": 1283
+        },
+        "g3": {
+          "holdRate": 10.8,
+          "attacks": 1142
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 89,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "Três elementais e presença nos três ranks. Lamiella combina controle com dano baseado em HP. 7R1X remove buffs e sua passiva tira HP em função dos efeitos nocivos no alvo. Byungchul sustenta a linha e pune se sobrar tempo para jogar. É a primeira alternativa quando falta Fiona para a torre aberta."
+            },
+            {
+              "label": "Como montar",
+              "text": "Teste 7R1X antes da Lamiella e uma cópia que deixa ambos mais resistentes para a segunda rotação. Lamiella e Byungchul precisam de HP. 7R1X precisa de Precisão e bulk suficientes para contribuir sob foco. Ajuste artefato de redução de dano ao elemento do snipe que funcionar no replay."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Use #7 Hyanes/Dark Homunculus/Verad, com 5,0/5 em seis avaliações no confronto exato. Rode também um snipe para medir se a defesa sobrevive à primeira rotação. O A7 tem 1,0/5 em uma avaliação contra essa variante."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=30012&monster3=28913&monsterLeader=31311&usePublic=false"
+            },
+            {
+              "label": "7R1X, habilidades",
+              "url": "https://siege.laragod.com/bestiary/30012"
+            }
+          ]
+        },
+        {
+          "source": "anti-counter",
+          "line": 43,
+          "notes": [
+            {
+              "label": "O hábito",
+              "text": "Hyanes/Verad/Dark Homunculus tem 5,0/5 em seis avaliações nesse confronto. Hyanes abre com S3 para encurtar buffs de Will ou S2 para reduzir barra e SPD quando o alvo já está exposto. Depois vêm reset e freeze."
+            },
+            {
+              "label": "A bait",
+              "text": "7R1X Swift com S2 designada e Precisão para agir antes de Hyanes, remover Will com a passiva e criar espaço para Lamiella e Byungchul acompanharem. Comece testando Lamiella com SPD/HP e dano suficiente para pressionar Hyanes ou o Homunculus assim que a fila do ataque quebrar. Artefato de redução de Água no alvo de Verad ou de Trevas no foco do Homunculus/Hyanes pode manter o sobrevivente em jogo. Para o primeiro teste eu investiria no corte de SPD e na sequência antes de trocar o resto dos artefatos."
+            },
+            {
+              "label": "O que validar",
+              "text": "Jogue contra um Hyanes Swift com a lead dele e outra cópia um pouco mais lenta, mantendo o mesmo tune no restante. Registre em qual posição o 7R1X entra e se o corte realmente trava o reset. Will sozinho é fácil de encurtar com a S3 da Hyanes. O 7R1X rápido é proposta para essa defesa exata, que já teve 25,2% em 1.252 lutas G1 e 10,8% em 1.142 G3.  ·  ·  · Recortes do guia da guilda"
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=30012&monster3=28913&monsterLeader=31311&usePublic=false"
+            },
+            {
+              "label": "Hyanes",
+              "url": "https://swgt.io/monsterSearch/?com2usID=22115"
+            },
+            {
+              "label": "7R1X",
+              "url": "https://swgt.io/monsterSearch/?com2usID=30012"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "speedOrder",
+          "slots": [
+            1,
+            0
+          ],
+          "label": "7R1X antes de Lamiella"
+        }
+      ]
+    },
+    {
+      "id": "defense-sylvia-daphnis-qilin-slasher-wind",
+      "active": true,
+      "tier": "main",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "sylvia",
+          "name": "Sylvia",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "daphnis",
+          "name": "Daphnis",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "qilin-slasher-wind",
+          "name": "Qilin Slasher Vento",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Daphnis e Qilin têm de jogar juntos na primeira rotação. Compare o tune com e sem o primeiro ataque cooperativo da Sylvia. Daphnis precisa de Precisão para a parte removível da abertura e dano para punir de verdade. Qilin precisa causar dano sobrevivendo ao contra-ataque. Teste artefato de redução de Fogo ou Vento somente no alvo de foco real do contra-ataque de treino.",
+      "retention": {
+        "g3": {
+          "holdRate": 12.4,
+          "attacks": 8714
+        },
+        "tournament": {
+          "holdRate": 11.9,
+          "attacks": 1565,
+          "holds": 186
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 95,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "Lead de SPD de guilda da Sylvia e ataques cooperativos aceleram a pressão. Daphnis ameaça o abate de alvo único e Qilin pune a abertura que deixa passar sua própria rotação. Com Sylvia, a defesa reuniu 8.714 ataques G3 e 12,4% de retenção. A linha Moore · Daphnis · Qilin Vento é outra defesa, com 8,3% em 7.064 lutas G3 e 12,8% em 2.444 G2."
+            },
+            {
+              "label": "Como montar",
+              "text": "Daphnis e Qilin têm de jogar juntos na primeira rotação. Compare o tune com e sem o primeiro ataque cooperativo da Sylvia. Daphnis precisa de Precisão para a parte removível da abertura e dano para punir de verdade. Qilin precisa causar dano sobrevivendo ao contra-ataque. Teste artefato de redução de Fogo ou Vento somente no alvo de foco real do contra-ataque de treino."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Use #4 Night Fang Fogo/Racuni/Black Tortoise Champion Vento. Registre quantas vezes a defesa mata antes de Racuni estabilizar e se Qilin continua ameaçando quando é o primeiro alvo."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=21112&monster3=32913&monsterLeader=20115&usePublic=false"
+            }
+          ]
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "sylvia",
+          "daphnis",
+          "qilin-slasher-wind"
+        ],
+        "references": [
+          {
+            "counterId": "DFPEJGQC",
+            "team": "Night Fang / Aragorn + Racuni + Campeão Tartaruga Negra / Gyomei Himejima / Windy",
+            "status": "proven"
+          },
+          {
+            "counterId": "42G3UGWX",
+            "team": "Eladriel / Briand + Leo + Chow",
+            "status": "proven"
+          },
+          {
+            "counterId": "CRLZDWJY",
+            "team": "Campeão Tartaruga Negra / Gyomei Himejima + Camilla + Kinki",
+            "status": "needs_testing"
+          },
+          {
+            "counterId": "4TMF7EBW",
+            "team": "Xiong Fei + Camilla + Campeão Tartaruga Negra / Gyomei Himejima",
+            "status": "needs_testing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-solveig-adriana-odin",
+      "active": true,
+      "tier": "main",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "solveig",
+          "name": "Solveig",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "adriana",
+          "name": "Adriana",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "odin",
+          "name": "Odin",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Adriana antes de Odin para testar o fluxo de buffs. Verifique que Odin joga antes da limpeza e consegue matar o alvo de treino. Comece com Adriana Swift, Odin com dano e velocidade compatível e Solveig apta a pressionar quem gastou duas ações no Odin. Ajuste artefato de dano do Odin pela classe de alvos que de fato oferece problema.",
+      "retention": {
+        "g2": {
+          "holdRate": 11.5,
+          "attacks": 4472
+        },
+        "g3": {
+          "holdRate": 7.3,
+          "attacks": 18155
+        },
+        "tournament": {
+          "holdRate": 9.5,
+          "attacks": 1841,
+          "holds": 175
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 101,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "Adriana abastece Odin com buffs para a ameaça de ignorar DEF. Solveig acrescenta pressão após a abertura. Odin obriga o adversário a preparar a segunda vida. Foi a defesa mais colocada do torneio, com 3,9% das colocações, e reteve 7,3% no G3 regular. A defesa segue na escalação pública S23. Eu reservaria a vaga para membros com abertura rápida e bom dano, depois das opções abertas acima."
+            },
+            {
+              "label": "Como montar",
+              "text": "Adriana antes de Odin para testar o fluxo de buffs. Verifique que Odin joga antes da limpeza e consegue matar o alvo de treino. Comece com Adriana Swift, Odin com dano e velocidade compatível e Solveig apta a pressionar quem gastou duas ações no Odin. Ajuste artefato de dano do Odin pela classe de alvos que de fato oferece problema."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Use #3 Icaru/Chilling/Hwa e #8 Mihyang/Adriana/Rigna. Se o mesmo tune ofensivo remove Odin duas vezes em sequência em todas as cópias, preserve esta defesa para rotação e priorize outra para a primeira torre."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=26811&monster3=22613&monsterLeader=28212&usePublic=false"
+            },
+            {
+              "label": "SWLens, colocações no torneio",
+              "url": "https://www.swlens.io/webapp/hub/tournament/meta"
+            }
+          ]
+        },
+        {
+          "source": "anti-cleave",
+          "line": 49,
+          "notes": [
+            {
+              "label": "Cópia contra Sonia",
+              "text": "Comece com Odin 3× Guard se o set conseguir fechar o corte de DEF e ainda ameaçar um abate. Um mix com Guard também serve se os subs fecharem melhor a conta. Teste DEF% no slot 6, substats de HP e redução de Vento no Odin. Use o corte da Sonia mais forte que vocês conseguem colocar em treino. Adriana fica rápida para abastecer Odin e Solveig segura dano para punir enquanto a segunda vida está em jogo."
+            },
+            {
+              "label": "Cópia contra Rigna",
+              "text": "Refaça o Odin com mais SPD, HP e redução de Água se esse for o ataque comum. Antecipe ou desorganize o turno do segundo sniper. O Odin de DEF alta precisa de outro teste aqui, pois a S2 da Rigna usa a diferença de SPD. Entre os dois papéis, preserve ao menos uma cópia com dano para ameaçar a volta."
+            },
+            {
+              "label": "Amistoso",
+              "text": "Rode Mihyang/Adriana/Sonia como referência da família Odin e Mihyang/Adriana/Rigna, documentado contra o trio exato com 4,0/5 em três avaliações. Meça se o primeiro tiro tira a primeira vida, se a Mihyang termina a segunda e se Solveig ou Odin pune o gasto. O Odin 3× Guard vem de relatos da família de defesas. A formação exata teve 175/1.841 no torneio S22, com todas as builds juntas."
+            }
+          ],
+          "links": [
+            {
+              "label": "Relato do Odin Guard",
+              "url": "https://www.reddit.com/r/summonerswar/comments/1koulzw/"
+            },
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=26811&monster3=22613&monsterLeader=28212&usePublic=false"
+            },
+            {
+              "label": "SWLens, torneio S22",
+              "url": "https://www.swlens.io/webapp/hub/tournament/defences?def_server=all"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "set",
+          "slot": 1,
+          "set": "Swift",
+          "label": "Adriana Swift"
+        },
+        {
+          "type": "speedOrder",
+          "slots": [
+            1,
+            2
+          ],
+          "label": "Adriana antes de Odin"
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "solveig",
+          "adriana",
+          "odin"
+        ],
+        "references": [
+          {
+            "counterId": "U8SDHFKY",
+            "team": "Coco + Riley + Hwadam",
+            "status": "needs_testing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-tarnisha-barbara-savannah",
+      "active": true,
+      "tier": "main",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "tarnisha",
+          "name": "Tarnisha",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "barbara",
+          "name": "Barbara",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "savannah",
+          "name": "Savannah",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Compare Barbara → Savannah para que a Savannah aproveite a abertura da Barbara. Tarnisha precisa acompanhar o fluxo sem abrir mão da sustentação. Barbara precisa de velocidade e Precisão para que a parte de remoção de buffs funcione. Savannah precisa de SPD e dano para aproveitar DEF Break e pressionar a barra. Faça o teste com o lead e a velocidade efetiva.",
+      "retention": {
+        "g1": {
+          "holdRate": 19.4,
+          "attacks": 1041
+        },
+        "g2": {
+          "holdRate": 11.3,
+          "attacks": 2203
+        },
+        "g3": {
+          "holdRate": 7,
+          "attacks": 3929
+        },
+        "tournament": {
+          "holdRate": 9.5,
+          "attacks": 598,
+          "holds": 57
+        }
+      },
+      "guides": [
+        {
+          "source": "guild",
+          "line": 107,
+          "notes": [
+            {
+              "label": "O que sustenta a defesa",
+              "text": "Lead de 21% SPD da Tarnisha e dois Beast Riders para converter a primeira rotação. A passiva da Tarnisha rouba um buff, reduz barra e espalha os debuffs do alvo. É a opção de corrida para quem tem as três elementais e não tem Lamiella. Retenção de 19,4% em G1, 11,3% em G2 e 7,0% em G3 justifica começar com poucas cópias."
+            },
+            {
+              "label": "Como montar",
+              "text": "Compare Barbara → Savannah para que a Savannah aproveite a abertura da Barbara. Tarnisha precisa acompanhar o fluxo sem abrir mão da sustentação. Barbara precisa de velocidade e Precisão para que a parte de remoção de buffs funcione. Savannah precisa de SPD e dano para aproveitar DEF Break e pressionar a barra. Faça o teste com o lead e a velocidade efetiva."
+            },
+            {
+              "label": "Como quebrar no amistoso",
+              "text": "Teste #8 Mihyang/Adriana/Rigna para ameaçar Savannah e A3 Tesarion/Haegang/Riley para suportar a primeira rotação. Se o mesmo ataque levar todas as cópias no mesmo ritmo, mantenha só as que passarem do limiar de velocidade ou que punirem o alvo após o primeiro turno."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=23511&monster3=23513&monsterLeader=29812&usePublic=false"
+            }
+          ]
+        },
+        {
+          "source": "anti-cleave",
+          "line": 61,
+          "notes": [
+            {
+              "label": "Cópia contra Rigna",
+              "text": "Primeira escolha com três elementais. Faça Savannah mais rápida e com HP, e comece pela redução de Água nela para testar o foco de Rigna e Mihyang. Preserve dano para pressionar barra e quebrar DEF. Barbara precisa seguir rápida o bastante para retirar buffs, e Tarnisha deve jogar a tempo de espalhar os efeitos. Se o segundo snipe mudar para Barbara, ponha redução de Água nela também."
+            },
+            {
+              "label": "Se a torre atrai Sonia",
+              "text": "Teste outra Savannah com DEF efetiva acima do corte e redução de Vento, mantendo Barbara como ameaça antes que o atacante recomece. A evidência direta de Sonia mirando Savannah vem de Tarnisha/Figaro/Savannah. Essa é uma formação diferente, útil para escolher o teste de alvo."
+            },
+            {
+              "label": "Amistoso",
+              "text": "Rode Mihyang/Adriana/Rigna e Mihyang/Draco/Rigna, ambos listados para a defesa exata sem avaliações públicas na consulta. A estratégia com Draco especifica Savannah primeiro. Use o mesmo alvo para o teste com Sonia. A referência de defesa foi 19,4% em G1, 11,3% em G2 e 7,0% em G3 na S22. Isso favorece testar poucas cópias primeiro.  ·  · Recortes do guia da guilda"
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, defesa com Barbara",
+              "url": "https://swgt.io/3mdc/?monster2=23511&monster3=23513&monsterLeader=29812&usePublic=false"
+            },
+            {
+              "label": "SWGT, defesa com Figaro",
+              "url": "https://swgt.io/3mdc/?monster2=13414&monster3=23513&monsterLeader=29812&usePublic=false"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "speedOrder",
+          "slots": [
+            1,
+            2
+          ],
+          "label": "Barbara antes de Savannah"
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "tarnisha",
+          "barbara",
+          "savannah"
+        ],
+        "references": [
+          {
+            "counterId": "DZ7R7KDS",
+            "team": "Feng Yan + Aaliyah + Velajuel",
+            "status": "needs_testing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-fiona-eshir-liesel",
+      "active": true,
+      "tier": "bench",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "fiona",
+          "name": "Fiona",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "eshir",
+          "name": "Eshir 2A",
+          "awakenLevel": 2
+        },
+        {
+          "monsterId": "liesel",
+          "name": "Liesel",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "liderou o volume G3 regular, com 28.538 ataques e 9,1% de retenção. Use o #1 e o A1 em amistoso para ver se a primeira rotação da sua cópia derruba um suporte antes da limpeza. É mais interessante na referência G1, com 21,3% em 2.934 lutas.",
+      "guides": [
+        {
+          "source": "guild",
+          "line": 115,
+          "notes": [
+            {
+              "label": "Variação do banco",
+              "text": "liderou o volume G3 regular, com 28.538 ataques e 9,1% de retenção. Use o #1 e o A1 em amistoso para ver se a primeira rotação da sua cópia derruba um suporte antes da limpeza. É mais interessante na referência G1, com 21,3% em 2.934 lutas."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=14034&monster3=14711&monsterLeader=29715"
+            }
+          ]
+        },
+        {
+          "source": "anti-counter",
+          "line": 17,
+          "notes": [
+            {
+              "label": "O hábito",
+              "text": "Os dois ataques publicados começam no Liesel. Olivia/Delphoi/Roid tem 4,8/5 em quatro avaliações. Tetra/Roid/Kunite tem 4,9/5 em sete, com Destroy no Kunite em uma estratégia. Depois de Liesel, os planos publicados seguem alvos diferentes."
+            },
+            {
+              "label": "A bait",
+              "text": "Liesel com HP e artefato de redução de Vento para enfrentar Roid e o trio todo de Vento. Teste Violent/Destroy se houver HP e SPD para sobreviver e tirar turnos do suporte com a S3. Conserve Eshir S2 com Swift em uma das cópias se isso adiantar a S3 do Liesel entre os cleanses. Em outra cópia, preserve a abertura padrão e mude só o bulk e o Destroy do Liesel para saber qual ajuste fez diferença."
+            },
+            {
+              "label": "O que validar",
+              "text": "Ponha o mesmo Roid nos dois ataques. Anote quantas limpezas foram consumidas antes de Liesel morrer e se Kunite ou Roid ficam expostos a DEF Break na volta. Compare uma cópia com redução de Fogo no alvo do Kunite caso o dano dele, em vez do Roid, esteja decidindo a luta. O trio defensivo recebeu 28.538 ataques no G3 regular S22."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confrontos exatos",
+              "url": "https://swgt.io/3mdc/?monster2=14034&monster3=14711&monsterLeader=29715"
+            },
+            {
+              "label": "S3 do Liesel",
+              "url": "https://swgt.io/monsterSearch/?com2usID=14711"
+            },
+            {
+              "label": "G3 regular S22",
+              "url": "https://swgt.io/controllers/allServerAnalytics/defenseTrending/load?siegeSpecialDate=SSD_70&battleType=SIEGE&battleRank=G3&naturalStars=%2A"
+            }
+          ]
+        }
+      ],
+      "retention": {
+        "g1": {
+          "holdRate": 21.3,
+          "attacks": 2934
+        },
+        "g3": {
+          "holdRate": 9.1,
+          "attacks": 28538
+        }
+      },
+      "collaborative": {
+        "lineup": [
+          "fiona",
+          "eshir",
+          "liesel"
+        ],
+        "references": [
+          {
+            "counterId": "LTZW9PA5",
+            "team": "Delphoi + Triana + Roid 2A",
+            "status": "needs_testing"
+          },
+          {
+            "counterId": "N7AC2EWP",
+            "team": "Olivia + Crawler 2A + Delphoi",
+            "status": "needs_testing"
+          },
+          {
+            "counterId": "WAU344F6",
+            "team": "Chasun + Delphoi + Kinki",
+            "status": "needs_testing"
+          },
+          {
+            "counterId": "QDGQEU7K",
+            "team": "Malite + Briand + Delphoi",
+            "status": "needs_testing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-fiona-rosemary-jasmine",
+      "active": true,
+      "tier": "bench",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "fiona",
+          "name": "Fiona",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "rosemary",
+          "name": "Rosemary",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "jasmine",
+          "name": "Jasmine",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "teve 260 retenções em 2.910 ataques de torneio, ou 8,9%. Vale como variação para quem já tem a dupla bem runada e vê ganho real no replay com Jasmine. É também a principal lacuna de ataque do top 10.",
+      "guides": [
+        {
+          "source": "guild",
+          "line": 116,
+          "notes": [
+            {
+              "label": "Variação do banco",
+              "text": "teve 260 retenções em 2.910 ataques de torneio, ou 8,9%. Vale como variação para quem já tem a dupla bem runada e vê ganho real no replay com Jasmine. É também a principal lacuna de ataque do top 10."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWLens, torneio S22",
+              "url": "https://www.swlens.io/webapp/hub/tournament/defences?def_server=all"
+            }
+          ]
+        }
+      ],
+      "retention": {
+        "tournament": {
+          "holdRate": 8.9,
+          "holds": 260,
+          "attacks": 2910
+        }
+      }
+    },
+    {
+      "id": "defense-sylvia-cichlid-elder-horn-fire",
+      "active": true,
+      "tier": "bait",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "sylvia",
+          "name": "Sylvia",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "cichlid",
+          "name": "Cichlid",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "elder-horn-fire",
+          "name": "Elder Horn Fogo",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Sylvia ou Cichlid sobrevive à sequência de Água e cria um turno para Elder Horn punir.",
+      "guides": [
+        {
+          "source": "anti-cleave",
+          "line": 55,
+          "notes": [
+            {
+              "label": "Cópia contra Rigna",
+              "text": "Mantenha Sylvia de lead e comece por Cichlid rápida com HP e redução de Água, e Sylvia com HP e redução de Água caso ela seja o primeiro alvo. Teste Swift Cichlid se o gargalo for a SPD. Teste uma cópia mais tanque se a Cichlid já conseguir sobreviver e jogar. Priorize Precisão S3 nela para tirar buff, quebrar DEF e aumentar recarga quando tiver o turno."
+            },
+            {
+              "label": "Resposta da defesa",
+              "text": "Elder Horn Fogo é o equivalente de Legolas Fogo. Preserve dano e SPD para ele capitalizar o turno ganho. A passiva absorve barra e pode roubar buffs, e os ataques cooperativos da Sylvia dão mais oportunidades de aplicar essa pressão. Se o adversário desviar o snipe para o Elder Horn, teste redução de Água nele também."
+            },
+            {
+              "label": "Amistoso",
+              "text": "Teste Mihyang/Adriana/Rigna mirando Cichlid e Sylvia separadamente. O plano de Sylvia/Cichlid anti-Rigna foi relatado para essa formação, com menção à MyThril no torneio. O ataque aparece no SWGT com 5,0/5 de uma avaliação, evidência de que costuma ser considerado um caminho, sem provar resultado contra a build tanque."
+            }
+          ],
+          "links": [
+            {
+              "label": "Relato da formação e das variantes",
+              "url": "https://www.reddit.com/r/summonerswar/comments/1s8zbe4/fire_legolas_siege_question/"
+            },
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=19613&monster3=35312&monsterLeader=20115&usePublic=false"
+            },
+            {
+              "label": "Elder Horn Fogo",
+              "url": "https://swgt.io/monsterSearch/?com2usID=35312"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defense-fiona-eshir-deborah",
+      "active": true,
+      "tier": "bait",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "fiona",
+          "name": "Fiona",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "eshir",
+          "name": "Eshir 2A",
+          "awakenLevel": 2
+        },
+        {
+          "monsterId": "deborah",
+          "name": "Deborah",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "A cópia tanque mantém Fiona e Deborah vivas para preparar a S3 do Eshir. Swift Eshir oferece uma abertura diferente.",
+      "guides": [
+        {
+          "source": "anti-cleave",
+          "line": 41,
+          "notes": [
+            {
+              "label": "Cópia tanque",
+              "text": "Teste Fiona → Deborah → Eshir, com Shield e redução de Vento no trio, prioridade de HP efetivo na Fiona e na Deborah e Eshir Violent com dano crítico. O trio precisa manter strip, DEF Break e dano do Eshir na primeira volta. Defina Fiona S3 se o strip for a parte que precisa acontecer de forma mais consistente."
+            },
+            {
+              "label": "Cópia rápida",
+              "text": "Outra proposta publicada é Eshir Swift com S2 designada → Fiona → Deborah. Ela tenta impedir o cleave antes do Lushen jogar. Jogadores que discutiram a build G3 discordam sobre quanto a variante tanque suporta contra um Lushen amplificado. Eu começaria pelo Eshir Swift se Fiona ou Deborah morrerem no teste com as runas da guilda."
+            },
+            {
+              "label": "Amistoso",
+              "text": "Compare Gin/Dova/Lushen, listado contra o trio exato no SWGT sem nota, com Mirinae/Dova/Lushen. Troque um set por vez e separe a vitória por velocidade da vitória depois de receber três cartas."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, defesa exata",
+              "url": "https://swgt.io/3mdc/?ss=Fiona+Deborah+Eshir&usePublic=false"
+            },
+            {
+              "label": "Discussão de builds G3",
+              "url": "https://www.reddit.com/r/summonerswar/comments/1l6ome3/hows_deborah_runed_in_g3_siege/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defense-conrad-kinki-robo-r40",
+      "active": true,
+      "tier": "bait",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "conrad",
+          "name": "Conrad",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "kinki",
+          "name": "Kinki",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "robo-r40",
+          "name": "ROBO-R40",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "A primeira martelada no Conrad.",
+      "guides": [
+        {
+          "source": "anti-counter",
+          "line": 23,
+          "notes": [
+            {
+              "label": "O hábito",
+              "text": "Imesety dá o turno e o buff de DEF para Copper matar Conrad. O SWGT lista Mihyang/Copper 2A/Imesety com 4,4/5 em 14 avaliações na consulta pelo link abaixo. O mesmo núcleo com Skogul mira Conrad também."
+            },
+            {
+              "label": "A bait",
+              "text": "Conrad com DEF efetiva acima da metade da DEF efetiva do Copper, já contando o buff de Imesety, e HP para sobreviver mesmo se o teste de DEF passar para o atacante. Com Copper em 4.000 DEF efetiva, mire acima de 2.000 DEF efetiva no Conrad para cobrir tanto Copper quanto Copper 2A. O 2A ainda ignora DEF na igualdade, de acordo com a descrição atual. Redução de Vento no Conrad serve para esse snipe. Teste Shield no ROBO-R40 e no Kinki. Há relato de usar até três sets no ROBO-R40 ou no Conrad nessa família, se o tune ficar de pé."
+            },
+            {
+              "label": "O que validar",
+              "text": "O Conrad precisa receber o tiro e jogar. Confira também ROBO-R40 S2 → Conrad S3 quando essa for a abertura da cópia. O ROBO causa dano usando HP máximo e fica com pouco HP ao voltar. A troca de proporção de HP e efeitos nocivos de Conrad usa o aliado em pior condição e ainda acelera os aliados. Faça o mesmo teste com Mihyang/Chloe/Kahli, também mirando Conrad. Contra Kahli, o bulk, Shield e a redução de Fogo são o teste relevante."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confronto exato",
+              "url": "https://swgt.io/3mdc/?monster2=25114&monster3=25411&monsterLeader=16214&usePublic=false"
+            },
+            {
+              "label": "Copper e Copper 2A",
+              "url": "https://swarfarm.com/bestiary/16503-wind-living-armor-copper/"
+            },
+            {
+              "label": "Relato de Shield",
+              "url": "https://www.reddit.com/r/summonerswar/comments/1mn32bw/weekly_advice_thread_11082025/"
+            },
+            {
+              "label": "Conrad",
+              "url": "https://swgt.io/monsterSearch/?ss=Conrad&usePublic=false"
+            },
+            {
+              "label": "ROBO-R40",
+              "url": "https://swgt.io/monsterSearch/?com2usID=25411"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defense-martina-shaina-triana",
+      "active": true,
+      "tier": "bait",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "martina",
+          "name": "Martina",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "shaina",
+          "name": "Shaina",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "triana",
+          "name": "Triana",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "A estabilização do bruiser, ou a suposição de que a Triana só cura.",
+      "guides": [
+        {
+          "source": "anti-counter",
+          "line": 35,
+          "notes": [
+            {
+              "label": "O hábito",
+              "text": "É uma defesa clássica. Tractor/Lulu/Windy tem 4,1/5 em 21 avaliações no Rosa. Water twins com um terceiro de suporte também são um plano conhecido. Teste essa opção se o trio já aparece no seu bracket e o adversário ainda responde com essas formações."
+            },
+            {
+              "label": "A bait",
+              "text": "Para a luta de atrito, há relato de Martina rápida de Destroy para apertar Tractor/Lulu/Windy. Contra os gêmeos de Água, existe relato G3 de Triana de dano crítico logo depois de Martina, o que adiciona dano no turno em que o rival esperava só cura. Use dano contra Água na Triana como ponto de partida e redução de Água nas gêmeas quando recebem o snipe. São duas cópias com objetivos diferentes."
+            },
+            {
+              "label": "O que validar",
+              "text": "Contra o trio lento, a defesa precisa reduzir o HP máximo de quem sustenta a luta antes de perder uma gêmea. Contra Sabrina/Talia/Eshir, confirme se Triana joga antes da segunda sequência de dano e se a build ainda cura o suficiente. Rode um Lushen forte nas duas, porque a troca de HP por dano pode abrir exatamente essa fraqueza."
+            }
+          ],
+          "links": [
+            {
+              "label": "Rosa, confronto exato",
+              "url": "https://rosa-midman.com/game-data/summoners-war-rta/three-monster-defenses/50"
+            },
+            {
+              "label": "Relato de Martina Destroy",
+              "url": "https://www.reddit.com/r/summonerswar/comments/uz6441/"
+            },
+            {
+              "label": "Relato de Triana de dano G3",
+              "url": "https://www.reddit.com/r/summonerswar/comments/v7nqt3/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defense-seara-jeogun-lamiella",
+      "active": true,
+      "tier": "bait",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "seara",
+          "name": "Seara",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "jeogun",
+          "name": "Jeogun",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "lamiella",
+          "name": "Lamiella",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "O plano de jogar com Dagora recebendo a bomba e os suportes livres.",
+      "guides": [
+        {
+          "source": "anti-counter",
+          "line": 49,
+          "notes": [
+            {
+              "label": "O hábito",
+              "text": "Xing Zhe/Riley/Dagora e Smicer/Dagora/Triana têm 4,7/5 em três avaliações cada. A estratégia publicada do primeiro trio usa Dagora para receber a bomba de Seara e começa matando Seara. O mesmo dossiê lista Bernard/ROBO-R40/Conrad, que tenta apagar Lamiella por troca de HP, com 4,4/5 em dez."
+            },
+            {
+              "label": "A bait",
+              "text": "Para o time lento, comece com Seara de HP com dano de bomba preservado, Jeogun rápido com Precisão, e Lamiella rápida o suficiente para provocar antes da limpeza. Compare Jeogun S3 designada para abrir Will com uma cópia de Jeogun S2 designada para arrancar um turno de quem for selado. A IA escolhe o alvo da S2. Se ela só selar Dagora e der rodada livre à Riley, prefira S3 e tune Lamiella na sequência. Redução de Vento na Seara é um teste quando Xing Zhe costuma tirá-la primeiro. Em lutas longas, teste Destroy em Lamiella para o dano direto acumular valor."
+            },
+            {
+              "label": "O que validar",
+              "text": "Confirme se quem ficou livre joga antes da cura e se o dano de Seara e Lamiella ainda mata. Contra o ataque de Conrad, teste o Jeogun Swift na corrida, porque só aumentar HP da Lamiella ainda deixa a troca de proporção funcionar. O resultado contra um desses ataques só vale para o seu confronto e sua build."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT, confrontos exatos",
+              "url": "https://swgt.io/3mdc/?monster2=23712&monster3=31311&monsterLeader=15713&usePublic=Y"
+            },
+            {
+              "label": "S2 e S3 do Jeogun",
+              "url": "https://swgt.io/monsterSearch/?com2usID=23712"
+            }
+          ]
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "seara",
+          "jeogun",
+          "lamiella"
+        ],
+        "references": [
+          {
+            "counterId": "NY33D4K8",
+            "team": "Smicer + Dagora 2A / Groggo + Triana",
+            "status": "proven"
+          },
+          {
+            "counterId": "KYAZTJ9M",
+            "team": "Ashour / Bayek + Racuni + Groggo",
+            "status": "proven"
+          }
+        ]
+      }
+    }
+  ],
+  "attacks": [
+    {
+      "id": "attack-delphoi-olivia-roid",
+      "active": true,
+      "tier": "main",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "delphoi",
+          "name": "Delphoi",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "olivia",
+          "name": "Olivia",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "roid",
+          "name": "Roid 2A",
+          "awakenLevel": 2
+        }
+      ],
+      "summary": "Fiona / Eshir / Liesel. Liesel primeiro e cleanse disponível depois da abertura.",
+      "rank": "1",
+      "guides": [
+        {
+          "source": "top-10",
+          "line": 26,
+          "notes": [
+            {
+              "label": "Build",
+              "text": "Use a lead de DEF de Vento da Delphoi. A fonte recomenda Delphoi e Olivia Violent, com 100% RES, e Roid Violent/Destroy. Priorize HP/DEF e rotação das limpezas nos suportes. Nos artefatos, teste recuperação da S3 na Delphoi, redução de Trevas na Olivia, Precisão da S1 e proteção contra o dano do Liesel no Roid. A ordem entre os suportes fica a cargo do teste."
+            },
+            {
+              "label": "Luta",
+              "text": "Liesel → Eshir → Fiona, seguindo o plano deste trio. Se a abertura comprometer as duas limpezas ou a equipe morrer antes de estabilizar, troque de ataque. O outro trio bem avaliado, Tetra/Roid/Kunite, muda a prioridade após Liesel e consome dois monstros do #5. É a alternativa se o #5 já tiver outra escalação no dia."
+            },
+            {
+              "label": "Evidência",
+              "text": "Trio exato no SWGT, 4,8/5 em 4 avaliações, estratégia de setembro. Tetra/Roid/Kunite tem 4,9/5 em 7 avaliações."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=14034&monster3=14711&monsterLeader=29715"
+            },
+            {
+              "label": "Rosa Midman",
+              "url": "https://rosa-midman.com/game-data/summoners-war-rta/three-monster-defenses/100"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "set",
+          "slot": 0,
+          "set": "Violent",
+          "label": "Delphoi Violent"
+        },
+        {
+          "type": "set",
+          "slot": 1,
+          "set": "Violent",
+          "label": "Olivia Violent"
+        },
+        {
+          "type": "set",
+          "slot": 2,
+          "set": "Violent",
+          "label": "Roid Violent"
+        },
+        {
+          "type": "set",
+          "slot": 2,
+          "set": "Destroy",
+          "label": "Roid Destroy"
+        }
+      ]
+    },
+    {
+      "id": "attack-henrik-riley-haegang",
+      "active": true,
+      "tier": "main",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "henrik",
+          "name": "Henrik",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "riley",
+          "name": "Riley",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "haegang",
+          "name": "Haegang",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Fiona / Driana / Lamiella. Receba o strip, recupere a rotação e pressione Fiona com bombas.",
+      "rank": "2",
+      "guides": [
+        {
+          "source": "top-10",
+          "line": 32,
+          "notes": [
+            {
+              "label": "Build",
+              "text": "Ponto de partida do ARKHÆON WT8F7RQN. Henrik Violent/Will, cerca de +30k HP, +700 DEF e 50% ACC. Riley Violent/Will, cerca de +30k HP, +800 DEF e 100% RES. Haegang Despair/Will, cerca de +30k HP, +700 DEF e 55% ACC. Use redução de Água nos três, Precisão S2 e dano de bomba no Henrik, recuperação S3 na Riley e Precisão S2 no Haegang."
+            },
+            {
+              "label": "Luta",
+              "text": "Haegang antes dos dois. Os prints registram Riley e Henrik com 271 SPD total exibido. Teste a ordem real e o corte depois da passiva. Tire Fiona primeiro, depois Driana. Se perder imunidade antes de estabilizar a rotação, o time pode ficar preso no controle."
+            },
+            {
+              "label": "Evidência",
+              "text": "Cloudsnuts publicou o ataque exato em outubro, 4,0/5 em 2 avaliações. O dossiê interno traz as builds. A cobertura de Sylvia/Iris/Driana aparece separadamente no ARKHÆON U73TCJ9B e tem outra abertura."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=34213&monster3=31311&monsterLeader=29715&usePublic=Y"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "speedOrder",
+          "slots": [
+            2,
+            0
+          ],
+          "label": "Haegang antes de Henrik"
+        },
+        {
+          "type": "speedOrder",
+          "slots": [
+            2,
+            1
+          ],
+          "label": "Haegang antes de Riley"
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "henrik",
+          "riley",
+          "haegang"
+        ],
+        "references": [
+          {
+            "counterId": "U73TCJ9B",
+            "team": "Sylvia + Iris + Driana",
+            "status": "proven",
+            "builds": [
+              {
+                "slot": 0,
+                "runes": "Violent / Will",
+                "hp": 30000,
+                "def": 700,
+                "acc": 50,
+                "speedTune": "271 SPD total; depois de Haegang",
+                "artifacts": "Redução de dano de Água / Precisão da S2 / Dano de bomba"
+              },
+              {
+                "slot": 1,
+                "runes": "Violent / Will",
+                "hp": 30000,
+                "def": 700,
+                "res": 100,
+                "speedTune": "271 SPD total; depois de Haegang",
+                "artifacts": "Redução de dano de Água; Recuperação da S3"
+              },
+              {
+                "slot": 2,
+                "runes": "Despair / Will",
+                "hp": 30000,
+                "def": 700,
+                "acc": 50,
+                "speedTune": "279 SPD total; abre o time",
+                "artifacts": "Redução de dano de Escuridão / Precisão da S2"
+              }
+            ]
+          },
+          {
+            "counterId": "WT8F7RQN",
+            "team": "Fiona / Ciri + Driana + Lamiella",
+            "status": "needs_testing",
+            "builds": [
+              {
+                "slot": 0,
+                "runes": "Violent / Will",
+                "hp": 30000,
+                "atk": 800,
+                "def": 700,
+                "acc": 50,
+                "speedTune": "Joga depois de Haegang",
+                "artifacts": "Redução de dano de Água / precisão da S2 / dano de bomba"
+              },
+              {
+                "slot": 1,
+                "runes": "Violent / Will",
+                "hp": 30000,
+                "def": 800,
+                "res": 100,
+                "speedTune": "Joga depois de Haegang",
+                "artifacts": "Redução de dano de Água / recuperação da S1 e S3"
+              },
+              {
+                "slot": 2,
+                "runes": "Despair / Will",
+                "hp": 30000,
+                "def": 700,
+                "acc": 55,
+                "speedTune": "Abre o trio",
+                "artifacts": "Redução de dano de Água / precisão da S2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "attack-icaru-chilling-hwa",
+      "active": true,
+      "tier": "main",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "icaru",
+          "name": "Icaru 2A",
+          "awakenLevel": 2
+        },
+        {
+          "monsterId": "chilling",
+          "name": "Chilling",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "hwa",
+          "name": "Hwa",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Solveig / Adriana / Odin ou Solveig / Cichlid / Molly. Elimine Odin duas vezes ou Cichlid primeiro, respectivamente.",
+      "rank": "3",
+      "guides": [
+        {
+          "source": "top-10",
+          "line": 38,
+          "notes": [
+            {
+              "label": "Build",
+              "text": "Swift nos três é a configuração publicada. Teste Chilling → Icaru → Hwa para roubar buffs, chamar a dupla e fechar o alvo. Confirme que Icaru realmente chama os dois aliados na sua build de Siege. Chilling precisa de dano de reserva se Hwa cair. Para os artefatos, teste dano adicional por SPD e Precisão S1 no Chilling, DEF no Icaru e dano contra Vento na Hwa quando o alvo for Odin. O golpe extra da passiva da Hwa contra Vento ajuda nesse confronto."
+            },
+            {
+              "label": "Luta",
+              "text": "Contra Odin, reserve ações para as duas vidas. Contra Cichlid, abra nela. Antes de salvar, verifique se Hwa fica protegida contra corte mesmo com a lead de SPD do Icaru afetando apenas os aliados de Água."
+            },
+            {
+              "label": "Evidência",
+              "text": "Michael publicou o mesmo trio nos dois confrontos em 29/09. Cichlid é 5,0/5 em 1 avaliação. Odin tem 0 avaliações públicas."
+            }
+          ],
+          "links": [
+            {
+              "label": "Hwa no SWGT",
+              "url": "https://swgt.io/monsterSearch/?ss=Hwa&usePublic=false"
+            },
+            {
+              "label": "Solveig/Odin",
+              "url": "https://swgt.io/3mdc/?monster2=26811&monster3=22613&monsterLeader=28212&usePublic=false"
+            },
+            {
+              "label": "Solveig/Cichlid",
+              "url": "https://swgt.io/3mdc/?monster2=19613&monster3=19614&monsterLeader=28212&usePublic=false"
+            },
+            {
+              "label": "Calculadora de SPD",
+              "url": "https://www.primmoners.com/en/tools/speed-tuning/"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "set",
+          "slot": 0,
+          "set": "Swift",
+          "label": "Icaru Swift"
+        },
+        {
+          "type": "set",
+          "slot": 1,
+          "set": "Swift",
+          "label": "Chilling Swift"
+        },
+        {
+          "type": "set",
+          "slot": 2,
+          "set": "Swift",
+          "label": "Hwa Swift"
+        },
+        {
+          "type": "speedOrder",
+          "slots": [
+            1,
+            0,
+            2
+          ],
+          "label": "Chilling → Icaru → Hwa"
+        }
+      ]
+    },
+    {
+      "id": "attack-night-fang-fire-racuni-black-tortoise-champion",
+      "active": true,
+      "tier": "main",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "night-fang-fire",
+          "name": "Night Fang Fogo",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "racuni",
+          "name": "Racuni",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "black-tortoise-champion",
+          "name": "Black Tortoise Champion Vento",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Sylvia / Daphnis / Qilin Slasher Vento. Aguente a abertura e elimine o Qilin primeiro.",
+      "rank": "4",
+      "guides": [
+        {
+          "source": "top-10",
+          "line": 44,
+          "notes": [
+            {
+              "label": "Build",
+              "text": "Referência do ARKHÆON DFPEJGQC. Night Fang (Aragorn Fogo) Revenge/Revenge/Will, cerca de +32k HP e +500 DEF. Racuni Violent/Nemesis, +30k HP e +600 DEF. Black Tortoise Champion (Gyomei Vento) Violent/Seal, +30k HP e +1,2k DEF. Mire 100% RES efetiva com a lead de 48% do Night Fang. Preserve recuperação S3 nos dois primeiros e Precisão S2 no Black Tortoise. O registro também cobre uma variação com Moore e traz redução de Água. Contra o trio de Sylvia, teste redução de Fogo no alvo real do Daphnis e de Vento em quem toma a pressão do Qilin."
+            },
+            {
+              "label": "Luta",
+              "text": "Ordem registrada Night Fang → Racuni → Black Tortoise. Qilin Vento → Daphnis → Sylvia. Preserve a limpeza do Racuni e confirme que o time atravessa a abertura mesmo quando o Daphnis acerta."
+            },
+            {
+              "label": "Evidência",
+              "text": "O registro interno documenta 1 vitória G2 contra Sylvia/Daphnis/Qilin Vento (Zenitsu Vento). O clipe vinculado confirma o trio ofensivo. O SWGT confirma a presença da defesa no G3. Desde o balanceamento de novembro, a proteção do Night Fang começa no turno dele com pelo menos 80% HP. Confira a abertura com a versão atual em treino."
+            }
+          ],
+          "links": [
+            {
+              "label": "Clipe do ARKHÆON",
+              "url": "https://youtu.be/4i-BoXLldhc"
+            },
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=21112&monster3=32913&monsterLeader=20115&usePublic=false"
+            },
+            {
+              "label": "Balanceamento de novembro",
+              "url": "https://sw-optimizer.com/balance/2026-11-25"
+            }
+          ]
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "night-fang-fire",
+          "racuni",
+          "black-tortoise-champion"
+        ],
+        "references": [
+          {
+            "counterId": "DFPEJGQC",
+            "team": "Sylvia / Moore / RYU + Daphnis + Qilin Slasher / Zenitsu Agatsuma / Savannah",
+            "status": "proven",
+            "builds": [
+              {
+                "slot": 0,
+                "runes": "Revenge / Revenge / Will",
+                "hp": 32000,
+                "def": 500,
+                "artifacts": "Redução de dano de Água / recuperação da S3"
+              },
+              {
+                "slot": 1,
+                "runes": "Violent / Nemesis",
+                "hp": 30000,
+                "def": 600,
+                "artifacts": "Redução de dano de Água / recuperação da S3"
+              },
+              {
+                "slot": 2,
+                "runes": "Violent / Seal",
+                "hp": 30000,
+                "def": 1200,
+                "artifacts": "Redução de dano de Fogo / precisão da S2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "attack-tetra-kunite-malite",
+      "active": true,
+      "tier": "main",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "tetra",
+          "name": "Tetra",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "kunite",
+          "name": "Kunite",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "malite",
+          "name": "Malite",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Fiona / Vigor 2A / Chamomile. Absorva a abertura com os gárgulas e preserve a limpeza da Tetra.",
+      "rank": "5",
+      "guides": [
+        {
+          "source": "top-10",
+          "line": 50,
+          "notes": [
+            {
+              "label": "Build",
+              "text": "No trecho G3 de holyballs, Kunite tinha +28.976 HP, +1.090 DEF e +179 SPD. O segundo gárgula tinha +26.575 HP, +1.036 DEF e +179 SPD. Use cerca de +25k HP e +1k DEF nos dois como ponto de partida a testar. Os +179 SPD observados são referência de comparação. Tetra precisa resistir e voltar à limpeza. Sets exatos e artefatos completos não documentados. Nos artefatos, teste Tetra com redução de Vento e recuperação S3, Kunite com redução de Água e Malite com redução de Trevas."
+            },
+            {
+              "label": "Luta",
+              "text": "Preserve as formas de estátua para receber a pressão e a limpeza ativa da Tetra para o DEF Break. Teste Fiona como primeiro alvo. A indicação explícita de começar por Fiona no SWGT veio do trio vizinho Kunite/Racuni/Rigel. Confirme a prioridade nesta formação."
+            },
+            {
+              "label": "Evidência",
+              "text": "SWGT registrou os dois trios separadamente em 08/12. A abertura G3 de holyballs confirma o confronto e mostra as builds dos gárgulas. O resultado da luta não foi confirmado."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=27013&monster3=14031&monsterLeader=29715&usePublic=false"
+            },
+            {
+              "label": "Trecho G3",
+              "url": "https://www.youtube.com/watch?v=I3TNeW6qSOo&t=405s"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "minimumBonus",
+          "slot": 1,
+          "stat": "hp",
+          "minimum": 25000,
+          "label": "Kunite +25.000 HP"
+        },
+        {
+          "type": "minimumBonus",
+          "slot": 1,
+          "stat": "def",
+          "minimum": 1000,
+          "label": "Kunite +1.000 DEF"
+        },
+        {
+          "type": "minimumBonus",
+          "slot": 2,
+          "stat": "hp",
+          "minimum": 25000,
+          "label": "Malite +25.000 HP"
+        },
+        {
+          "type": "minimumBonus",
+          "slot": 2,
+          "stat": "def",
+          "minimum": 1000,
+          "label": "Malite +1.000 DEF"
+        }
+      ]
+    },
+    {
+      "id": "attack-eliza-eshir-cichlid",
+      "active": true,
+      "tier": "main",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "eliza",
+          "name": "Eliza",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "eshir",
+          "name": "Eshir 2A",
+          "awakenLevel": 2
+        },
+        {
+          "monsterId": "cichlid",
+          "name": "Cichlid",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Morris / Rex / Shumar 2A. Eshir → Cichlid → Eliza. Tire Shumar com o golpe antirrevive.",
+      "rank": "6",
+      "guides": [
+        {
+          "source": "top-10",
+          "line": 56,
+          "notes": [
+            {
+              "label": "Build",
+              "text": "Lead de SPD de guilda da Eliza. Eshir no Swift mais rápido, com redução de Trevas. Cichlid precisa acompanhar o boost, remover Will e aplicar DEF Break. Eliza precisa matar com a S2. Sets e stats publicados para Cichlid e Eliza não documentados. Nos artefatos, teste Precisão S3 na Cichlid e dano contra Trevas ou dano crítico S2 na Eliza."
+            },
+            {
+              "label": "Luta",
+              "text": "Eshir S2 → Cichlid S3 no Shumar → Eliza S2 no Shumar. Se o golpe letal não estiver garantido com DEF Break ou não houver velocidade para a abertura, use outro ataque. Confira também o plano quando o DEF Break resistir."
+            },
+            {
+              "label": "Evidência",
+              "text": "4,4/5 em 5 avaliações no confronto exato e sequência publicada pelo amFern. O relato G2/G3 com Fran descreve outro trio, com ataque buffado e sem precisar do DEF Break. No próprio SWGT, essa versão ficou em 2,0/5 em 2 avaliações, por isso Cichlid entrou no pré-set."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=31412&monster3=10635&monsterLeader=21313"
+            },
+            {
+              "label": "Discussão G2/G3",
+              "url": "https://www.reddit.com/r/summonerswar/comments/1tjz383/sharing_your_siege_offense_decks_g2g3_siege/"
+            },
+            {
+              "label": "S2 da Eliza",
+              "url": "https://swarfarm.com/bestiary/30103-wind-cyborg/"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "set",
+          "slot": 1,
+          "set": "Swift",
+          "label": "Eshir Swift"
+        },
+        {
+          "type": "speedOrder",
+          "slots": [
+            1,
+            2,
+            0
+          ],
+          "label": "Eshir → Cichlid → Eliza"
+        }
+      ],
+      "trialFirst": true
+    },
+    {
+      "id": "attack-hyanes-dark-homunculus-verad",
+      "active": true,
+      "tier": "main",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "hyanes",
+          "name": "Hyanes",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "dark-homunculus",
+          "name": "Dark Homunculus (Suporte)",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "verad",
+          "name": "Verad",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Lamiella / 7R1X / Byungchul e Lamiella / Byungchul / Son Zhang Lao. Trave a primeira rotação.",
+      "rank": "7",
+      "guides": [
+        {
+          "source": "top-10",
+          "line": 62,
+          "notes": [
+            {
+              "label": "Build",
+              "text": "Hyanes abre, com Swift quando necessário, Precisão e dano adicional. Homunculus com Unbalanced Field na S3, Precisão e velocidade para acompanhar. Verad com DEF e Precisão para dano e freeze. Nos artefatos, teste Precisão S3 na Hyanes e no Homunculus e Precisão nas skills de controle do Verad. As fontes usam sets diferentes. Escolha pelo tune e pela sobrevivência."
+            },
+            {
+              "label": "Luta",
+              "text": "Hyanes S3 contra Will, S2 quando a defesa está sem imunidade. Encadeie reset do Homunculus e controle do Verad. O vídeo usa Hyanes → Homunculus → Verad. A estratégia do confronto exato também admite Verad antes do Homunculus. Valide o timing na defesa. Evite disputar contra um opener Swift que passa na frente ou uma composição que quebre seu controle e mate na sequência."
+            },
+            {
+              "label": "Evidência",
+              "text": "O trio aparece contra Lamiella/7R1X/Byungchul com 5,0/5 em seis avaliações e contra Lamiella/Byungchul/Son Zhang Lao com 5,0/5 em uma avaliação. Foi recomendado separadamente no debate G2/G3 e demonstrado por Seiishizo em WGB, que ajuda a verificar a pilotagem. Hyanes é LD4 de HoH anterior e pode faltar na box."
+            }
+          ],
+          "links": [
+            {
+              "label": "Lamiella/7R1X/Byungchul",
+              "url": "https://swgt.io/3mdc/?monster2=30012&monster3=28913&monsterLeader=31311&usePublic=false"
+            },
+            {
+              "label": "Lamiella/Son Zhang Lao",
+              "url": "https://swgt.io/3mdc/?monster2=28913&monster3=16815&monsterLeader=31311&usePublic=false"
+            },
+            {
+              "label": "Outros confrontos no SWGT",
+              "url": "https://swgt.io/monsterSearch/?ss=Hyanes&usePublic=false"
+            },
+            {
+              "label": "Seiishizo, 2:23",
+              "url": "https://www.youtube.com/watch?v=7ae2tVwbm8I&t=143s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack-mihyang-adriana-rigna",
+      "active": true,
+      "tier": "main",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "mihyang",
+          "name": "Mihyang",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "adriana",
+          "name": "Adriana",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "rigna",
+          "name": "Rigna",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Solveig / Adriana / Odin ou Tarnisha / Barbara / Savannah. Só entre com ordem e dano confirmados.",
+      "rank": "8",
+      "guides": [
+        {
+          "source": "top-10",
+          "line": 68,
+          "notes": [
+            {
+              "label": "Build",
+              "text": "Lead de SPD de guilda da Mihyang. Adriana abre no Swift. Rigna e Mihyang rápidas com dano suficiente, ambas de Swift na referência publicada para a família Odin. Tune inicial Adriana → Rigna → Mihyang. Nas duas atacantes, teste artefatos de efeito de aumento de SPD ou ATK, dano crítico S2 ou dano ao elemento do alvo. Na Adriana, priorize a sobrevivência nos artefatos para caprichar na velocidade nas runas."
+            },
+            {
+              "label": "Luta",
+              "text": "Contra Odin, teste Rigna S2 para a primeira vida e Mihyang S2 para a segunda. Contra Tarnisha/Barbara/Savannah, valide o snipe da Savannah em amistoso. Leve em conta glancing, diferença de SPD e o dano mesmo quando a S2 da Rigna ignora menos DEF do que o planejado."
+            },
+            {
+              "label": "Evidência",
+              "text": "4,0/5 em 3 avaliações contra Solveig/Adriana/Odin. Também listado contra Tarnisha/Barbara/Savannah e Fiona/Driana/Lamiella, com menos evidência. A sequência de duas vidas é de uma terceira defesa exata, Odin/Adriana/Raoq."
+            }
+          ],
+          "links": [
+            {
+              "label": "Solveig/Odin",
+              "url": "https://swgt.io/3mdc/?monster2=26811&monster3=22613&monsterLeader=28212&usePublic=false"
+            },
+            {
+              "label": "Tarnisha/Barbara",
+              "url": "https://swgt.io/3mdc/?ss=Tarnisha+Barbara+Savannah&usePublic=false"
+            },
+            {
+              "label": "Sequência na família Odin",
+              "url": "https://swgt.io/3mdc/?ss=Odin+Adriana+Raoq&usePublic=false"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "type": "set",
+          "slot": 1,
+          "set": "Swift",
+          "label": "Adriana Swift"
+        },
+        {
+          "type": "speedOrder",
+          "slots": [
+            1,
+            2,
+            0
+          ],
+          "label": "Adriana → Rigna → Mihyang"
+        }
+      ],
+      "trialFirst": true
+    },
+    {
+      "id": "attack-leo-angela-shahat",
+      "active": true,
+      "tier": "main",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "leo",
+          "name": "Leo",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "angela",
+          "name": "Angela",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "shahat",
+          "name": "Shahat",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Seara / Lamiella / Lora. O ataque básico do Leo aplica DoTs, Shahat acelera e Angela mantém o trio vivo.",
+      "rank": "9",
+      "guides": [
+        {
+          "source": "top-10",
+          "line": 74,
+          "notes": [
+            {
+              "label": "Build",
+              "text": "Sets e números da partida não documentados. Comece com a lead de DEF de Vento do Leo, que vale para os três. Dê a ele bulk e CR suficiente para aplicar DoT na S1, à Angela bulk e resistência, e ao Shahat HP e Precisão. Precisão S1 no Leo e redução de Água na Angela e no Shahat são alvos funcionais para testar."
+            },
+            {
+              "label": "Luta",
+              "text": "Use Leo para limitar a velocidade e os críticos da S1 dele para alimentar os ciclos do Shahat. A passiva da Angela limpa dois efeitos nocivos do aliado com menor proporção de HP no início do turno dela. Ajuste o timing e confira se ela limpa o alvo que recebeu a bomba. Teste Seara como primeiro abate quando ela concentrar o perigo. Confirme a rotação quando Lora remove o escudo e o alvo recebe bomba antes de a Angela agir."
+            },
+            {
+              "label": "Evidência",
+              "text": "5,0/5 em 2 avaliações contra o trio exato. O autor confirma o uso da S1 do Leo para acionar a passiva do Shahat. O bloco de builds é derivado das skills."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=31311&monster3=16114&monsterLeader=15713&usePublic=false"
+            },
+            {
+              "label": "Leo",
+              "url": "https://www.playerdojo.com/summoners-war/monsters/leo-wind-567"
+            },
+            {
+              "label": "Angela",
+              "url": "https://rosa-midman.com/game-data/summoners-war-rta/monster/angela?page=10"
+            },
+            {
+              "label": "Shahat",
+              "url": "https://www.playerdojo.com/summoners-war/monsters/shahat-wind-2174"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack-yeonhwa-drogan-dark-jultan-dark",
+      "active": true,
+      "tier": "main",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "yeonhwa",
+          "name": "Yeonhwa",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "drogan-dark",
+          "name": "Drogan 2A",
+          "awakenLevel": 2
+        },
+        {
+          "monsterId": "jultan-dark",
+          "name": "Jultan 2A",
+          "awakenLevel": 2
+        }
+      ],
+      "summary": "Fiona / Rosemary / Chamomile. Pré-set de teste para a linha defensiva mais atacada no painel do torneio.",
+      "rank": "10",
+      "guides": [
+        {
+          "source": "top-10",
+          "line": 80,
+          "notes": [
+            {
+              "label": "Build",
+              "text": "Lead da Yeonhwa dá 40% RES de guilda. A proposta de teste é HP/DEF na Yeonhwa e no Jultan, com RES e proteção dos elementos que apareçam no log. Comece por redução de Água na Yeonhwa e no Jultan, redução de Trevas no Drogan e teste Precisão S2 se ele estiver abrindo DEF Break. Os retratos do SWGT confirmam Drogan e Jultan 2A. Sets, ordem e stats da submissão não documentados."
+            },
+            {
+              "label": "Luta",
+              "text": "A proposta é sobreviver à abertura e deixar a música da Yeonhwa cobrar cada turno inimigo, com Jultan refletindo dano quando sofre críticos e Drogan ameaçando dano em área ao morrer. Teste se a música e essa combinação conseguem tirar alguém antes que a Yeonhwa caia. Sem alvo de abate documentado para este trio. O ponto de partida é controlar o dano da Rosemary enquanto se testa retirar Fiona primeiro."
+            },
+            {
+              "label": "Evidência",
+              "text": "Submissão de save.me em 10/11 contra a defesa exata, sem avaliações nem placar ofensivo. Todos os quatro ataques públicos dessa página tinham a mesma lacuna. Escolhi este para começar o teste pela disponibilidade de uma 4★ elemental e dois LD3, evitando disputar Tetra com a defesa de Vigor."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=27013&monster3=27011&monsterLeader=29715"
+            },
+            {
+              "label": "Yeonhwa no SWARFARM",
+              "url": "https://swarfarm.com/bestiary/23903-wind-string-master-yeonhwa/"
+            },
+            {
+              "label": "Drogan 2A",
+              "url": "https://swarena.gg/monster/drogan-2a"
+            },
+            {
+              "label": "Jultan 2A",
+              "url": "https://swarena.gg/monster/jultan-2a"
+            }
+          ]
+        }
+      ],
+      "trialFirst": true
+    },
+    {
+      "id": "attack-tetra-roid-kunite",
+      "active": true,
+      "tier": "extra",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "tetra",
+          "name": "Tetra",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "roid",
+          "name": "Roid 2A",
+          "awakenLevel": 2
+        },
+        {
+          "monsterId": "kunite",
+          "name": "Kunite",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Disputa o #1 contra Fiona / Eshir / Liesel.",
+      "rank": "A1",
+      "guides": [
+        {
+          "source": "extras",
+          "line": 22,
+          "notes": [
+            {
+              "label": "Plano",
+              "text": "Tetra e Roid com bulk em Violent/Will. Kunite tanque com Destroy. Foque Liesel → Fiona → Eshir, conforme as duas estratégias publicadas. Guarde a limpeza ativa da Tetra para o DEF Break que ameaça a abertura."
+            },
+            {
+              "label": "Condição de entrada",
+              "text": "O trio precisa atravessar a primeira rotação sem perder a Tetra. Como alvos de artefato, teste recuperação S3 nela, Precisão S1 no Roid e DEF no Kunite para o plano de atrito."
+            },
+            {
+              "label": "Evidência",
+              "text": "Trio exato, 4,9/5 em sete avaliações no SWGT. O #1 tem 4,8/5 em quatro e resolve a mesma defesa com duas limpezas, outra ordem após Liesel e um deck com menor disputa de cópias."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=14034&monster3=14711&monsterLeader=29715"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack-tetra-windy-kinki",
+      "active": true,
+      "tier": "extra",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "tetra",
+          "name": "Tetra",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "windy",
+          "name": "Windy",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "kinki",
+          "name": "Kinki",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Disputa o #6 contra Morris / Rex / Shumar 2A com um plano lento.",
+      "rank": "A2",
+      "guides": [
+        {
+          "source": "extras",
+          "line": 28,
+          "notes": [
+            {
+              "label": "Plano",
+              "text": "Use Tetra para limpar, Windy como escudo e Kinki para pressionar com DEF Break e dano. O plano de teste é preparar Destroy no trio e validar quem recebe o primeiro golpe de Shumar. A fonte pública pede uma luta paciente e deixa a ordem de abate e os sets em aberto."
+            },
+            {
+              "label": "Condição de entrada",
+              "text": "Teste recuperação S3 na Tetra, HP e redução de Trevas no Windy se ele receber dano direto, e Precisão S1 no Kinki. Se o rival estiver muito carregado de Destroy ou derrubar a Tetra cedo, prefira o snipe do #6 quando houver velocidade e dano."
+            },
+            {
+              "label": "Evidência",
+              "text": "4,5/5 em 11 avaliações contra o trio exato. A discussão G2/G3 descreve uso de duas variantes de bruiser com Kinki e derrotas para procs e Destroy. A taxa aproximada relatada ali abrange mais de uma composição."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=31412&monster3=10635&monsterLeader=21313"
+            },
+            {
+              "label": "Discussão G2/G3",
+              "url": "https://www.reddit.com/r/summonerswar/comments/1tjz383/sharing_your_siege_offense_decks_g2g3_siege/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack-tesarion-haegang-riley",
+      "active": true,
+      "tier": "extra",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "tesarion",
+          "name": "Tesarion",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "haegang",
+          "name": "Haegang",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "riley",
+          "name": "Riley",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Responde a Tarnisha / Barbara / Savannah quando o #8 não consegue o snipe.",
+      "rank": "A3",
+      "guides": [
+        {
+          "source": "extras",
+          "line": 34,
+          "notes": [
+            {
+              "label": "Plano",
+              "text": "Use a lead de RES do Tesarion quando a abertura pedir. Haegang e Riley mantêm o time de pé após strip e controle. Tesarion usa Oblivion para reduzir o valor da passiva da Tarnisha. Teste a primeira eliminação na Savannah, com atenção à Bárbara montada."
+            },
+            {
+              "label": "Condição de entrada",
+              "text": "Haegang precisa reagir antes de o time ficar travado. Teste artefatos de Precisão S2 no Haegang, recuperação S3 na Riley e redução de Água no Tesarion pela pressão da Bárbara. Will é um ponto de partida para testar, sobretudo se a própria defesa remover a imunidade e acionar Haegang. Valide a abertura separadamente em cada trio adversário."
+            },
+            {
+              "label": "Evidência",
+              "text": "3,9/5 em sete avaliações contra Tarnisha/Barbara/Savannah. O mesmo trio aparece contra Tarnisha/Figaro/Savannah, com 4,1/5 em 16 avaliações e estratégia publicada que mira Savannah. Também aparece contra Fiona/Driana/Lamiella com 3,0/5 em duas avaliações, atrás do Henrik no dossiê correspondente."
+            }
+          ],
+          "links": [
+            {
+              "label": "Tarnisha com Barbara",
+              "url": "https://swgt.io/3mdc/?monster2=23511&monster3=23513&monsterLeader=29812&usePublic=false"
+            },
+            {
+              "label": "Tarnisha com Figaro",
+              "url": "https://swgt.io/3mdc/?monster2=13414&monster3=23513&monsterLeader=29812&usePublic=false"
+            },
+            {
+              "label": "Fiona com Driana",
+              "url": "https://swgt.io/3mdc/?monster2=34213&monster3=31311&monsterLeader=29715&usePublic=Y"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack-mihyang-copper-wind-imesety",
+      "active": true,
+      "tier": "extra",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "mihyang",
+          "name": "Mihyang",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "copper-wind",
+          "name": "Copper 2A",
+          "awakenLevel": 2
+        },
+        {
+          "monsterId": "imesety",
+          "name": "Imesety",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Abre cobertura contra Conrad / ROBO-R40 / Kinki ou Vritra.",
+      "rank": "A4",
+      "guides": [
+        {
+          "source": "extras",
+          "line": 40,
+          "notes": [
+            {
+              "label": "Plano",
+              "text": "Use a lead de SPD de guilda da Mihyang. Imesety abre com S3 no Copper, que tenta apagar Conrad. Contra Kinki, a prioridade publicada é Conrad → ROBO-R40 → Kinki. Contra Vritra, a fonte só fixa Conrad primeiro."
+            },
+            {
+              "label": "Condição de entrada",
+              "text": "Imesety precisa ganhar a corrida. Copper 2A precisa de DEF e dano crítico para matar Conrad com o buff. A S3 ignora DEF quando a DEF efetiva do alvo fica até metade da DEF efetiva do Copper. O SWGT identifica o Copper 2A no confronto com Kinki. Swift/Will no Imesety e Rage/Will no Copper são referências da variante com Skogul. Para este trio, teste DEF e dano crítico S3 no Copper, recuperação S3 na Mihyang e bulk no Imesety."
+            },
+            {
+              "label": "Evidência",
+              "text": "4,4/5 em 14 avaliações contra Conrad/Kinki/ROBO-R40 e 5,0/5 em duas contra Conrad/ROBO-R40/Vritra. Dois confrontos exatos justificam reservar a Mihyang para A4 se Conrad for recorrente."
+            }
+          ],
+          "links": [
+            {
+              "label": "Conrad com Kinki",
+              "url": "https://swgt.io/3mdc/?monster2=25114&monster3=25411&monsterLeader=16214&usePublic=false"
+            },
+            {
+              "label": "Conrad com Vritra",
+              "url": "https://swgt.io/3mdc/?ss=Conrad+ROBO-R40+Vritra&usePublic=false"
+            },
+            {
+              "label": "Copper no SWARFARM",
+              "url": "https://swarfarm.com/bestiary/16503-wind-living-armor-copper/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack-ashour-racuni-kumar",
+      "active": true,
+      "tier": "extra",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "ashour",
+          "name": "Ashour",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "racuni",
+          "name": "Racuni",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "kumar",
+          "name": "Kumar",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Disputa o #2 contra Fiona / Driana / Lamiella e libera Haegang e Riley para A3.",
+      "rank": "A5",
+      "guides": [
+        {
+          "source": "extras",
+          "line": 46,
+          "notes": [
+            {
+              "label": "Plano",
+              "text": "Segundo turno contra Fiona/Driana/Lamiella. Ashour tenta silenciar Fiona na S2, Racuni sustenta o ciclo e Kumar ajuda a estabilizar. Alvos do registro interno em ordem são Fiona → Driana → Lamiella."
+            },
+            {
+              "label": "Build de partida",
+              "text": "ARKHÆON 69LDVJRN recomenda Ashour e Kumar Violent/Will e Racuni Violent/Nemesis. Bônus de HP de referência de +30k, +35k e +25k, respectivamente. Ashour abre no plano registrado. Confirme a ordem entre Racuni e Kumar no seu tick. Redução de Água no trio, Precisão S2 no Ashour, recuperação S3 no Racuni e dano crítico S1 no Kumar são as linhas registradas."
+            },
+            {
+              "label": "Evidência",
+              "text": "Vitória documentada no dossiê interno e ataque exato listado no SWGT sem avaliações públicas. O risco é a Lamiella pressionar três unidades de Fogo antes de a cura estabilizar."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=34213&monster3=31311&monsterLeader=29715&usePublic=Y"
+            },
+            {
+              "label": "Vídeo vinculado ao dossiê",
+              "url": "https://youtu.be/arqq0rYJBw4"
+            }
+          ]
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "ashour",
+          "racuni",
+          "kumar"
+        ],
+        "references": [
+          {
+            "counterId": "69LDVJRN",
+            "team": "Fiona / Ciri + Driana + Lamiella",
+            "status": "needs_testing",
+            "builds": [
+              {
+                "slot": 0,
+                "runes": "Violent / Will",
+                "hp": 30000,
+                "def": 800,
+                "acc": 45,
+                "speedTune": "+167 SPD no tick 5 ou +120 SPD no tick 6",
+                "artifacts": "Redução de dano de Água / dano adicional / precisão da S2"
+              },
+              {
+                "slot": 1,
+                "runes": "Violent / Nemesis",
+                "hp": 25000,
+                "def": 800,
+                "res": 100,
+                "speedTune": "+165 SPD no tick 5 ou +128 SPD no tick 6",
+                "artifacts": "Redução de dano de Água / recuperação da S3"
+              },
+              {
+                "slot": 2,
+                "runes": "Violent / Will",
+                "hp": 35000,
+                "def": 900,
+                "acc": 45,
+                "speedTune": "+169 SPD no tick 5 ou +122 SPD no tick 6",
+                "artifacts": "Redução de dano de Água / dano crítico da S1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "attack-mirinae-dova-lushen",
+      "active": true,
+      "tier": "extra",
+      "tower": "4-star",
+      "slots": [
+        {
+          "monsterId": "mirinae",
+          "name": "Mirinae",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "dova",
+          "name": "Dova",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "lushen",
+          "name": "Lushen",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Acrescenta cleave para quem tem os dois LD4 e dano.",
+      "rank": "A6",
+      "guides": [
+        {
+          "source": "extras",
+          "line": 52,
+          "notes": [
+            {
+              "label": "Plano",
+              "text": "Mirinae abre com a música, Dova dá o turno ao Lushen e Lushen usa S3. A lead de 24% SPD de guilda é da Mirinae. Ganha pontos no deck porque adiciona cleave 4★ e mantém os 30 monstros da lista principal disponíveis para outras opções."
+            },
+            {
+              "label": "Condição de entrada",
+              "text": "Use Mirinae no set mais rápido disponível, Dova sincronizado e Lushen com o dano necessário para a defesa real. Fight no Dova só entra se o tune couber. No Lushen, teste dano crítico S3 ou efeito de aumento de ATK. Em builds apertadas, cheque separadamente bases com Shield e redução de Vento."
+            },
+            {
+              "label": "Evidência",
+              "text": "Seiishizo mostrou o pré-set em Siege em agosto. No trecho, Seiishizo relata cerca de 25–27k por carta para o Lushen da conta. Refaça a conta de dano contra a defesa que você pretende atacar. O SWGT lista o trio contra Conrad/Grego/ROBO-R40 e Tarnisha/Elsharion/Miles. Esse segundo confronto é em torre aberta e a submissão tem zero avaliações."
+            }
+          ],
+          "links": [
+            {
+              "label": "Seiishizo, 0:23",
+              "url": "https://www.youtube.com/watch?v=jipkgfcYTDs&t=23s"
+            },
+            {
+              "label": "Confrontos no SWGT",
+              "url": "https://swgt.io/monsterSearch/?ss=Mirinae&usePublic=false"
+            },
+            {
+              "label": "Tarnisha/Elsharion/Miles",
+              "url": "https://swgt.io/3mdc/?monster2=19214&monster3=25311&monsterLeader=29812&usePublic=false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack-bolverk-amelia-mo-long",
+      "active": true,
+      "tier": "extra",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "bolverk",
+          "name": "Bolverk",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "amelia",
+          "name": "Amelia",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "mo-long",
+          "name": "Mo Long",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Abre cobertura contra Lamiella / Byungchul / Thebae com dano de HP.",
+      "rank": "A7",
+      "guides": [
+        {
+          "source": "extras",
+          "line": 58,
+          "notes": [
+            {
+              "label": "Plano",
+              "text": "Acumule cinco cargas no Bolverk com os buffs da Amelia e use Bolverk → Mo Long para finalizar uma ameaça. Contra Lamiella/Byungchul/Thebae, a sequência publicada mira Byungchul, reservando controle da Amelia para Thebae."
+            },
+            {
+              "label": "Build de partida",
+              "text": "Amelia Violent/Will com SPD/HP/HP, Bolverk tanque em Will/Shield e Mo Long Violent/Will, conforme o SWGT. Use a lead de HP de guilda do Bolverk. Nos artefatos, teste redução de Água ou Trevas conforme quem recebe os golpes e priorize HP no Mo Long para o dano da S3. O trio precisa sobreviver se a defesa abrir e o Mo Long precisa aguentar o próprio custo de HP."
+            },
+            {
+              "label": "Evidência",
+              "text": "Registro exato de abril com 4,0/5 em uma avaliação e estratégia completa. Contra Lamiella/7R1X/Byungchul, a única avaliação do mesmo ataque é 1,0/5. Para esse alvo, comece pelo #7 do top 10, com 5,0/5 em seis avaliações."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=28913&monster3=20415&monsterLeader=31311&usePublic=false"
+            },
+            {
+              "label": "Lamiella/7R1X/Byungchul",
+              "url": "https://swgt.io/3mdc/?monster2=30012&monster3=28913&monsterLeader=31311&usePublic=false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack-tomoe-7r1x-amber",
+      "active": true,
+      "tier": "extra",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "tomoe",
+          "name": "Tomoe",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "7r1x",
+          "name": "7R1X",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "amber",
+          "name": "Amber",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Acrescenta um ataque de debuffs contra Brita / Werner Fogo / Taranys.",
+      "rank": "A8",
+      "guides": [
+        {
+          "source": "extras",
+          "line": 64,
+          "notes": [
+            {
+              "label": "Plano",
+              "text": "Tomoe abre, 7R1X prepara os debuffs e Amber finaliza a sequência com dano baseado nos efeitos nocivos. Se a Tomoe abrir em alvo com imunidade, escolha a skill segundo os buffs visíveis. Espalhe os debuffs conforme a luta e priorize impedir que Taranys recupere o primeiro abate."
+            },
+            {
+              "label": "Condição de entrada",
+              "text": "Tune Tomoe → 7R1X → Amber, com bulk suficiente para atravessar a abertura. A referência em vídeo usa artefatos de dano adicional. Teste Precisão nas skills que colocam os debuffs e dano adicional nas unidades de multi-hit. Fuja de aberturas que matam antes da sequência e cleanses que removem os debuffs entre o 7R1X e a Amber."
+            },
+            {
+              "label": "Evidência",
+              "text": "Trio listado no SWGT contra Brita/Werner Fogo/Taranys. Placar desse confronto não documentado. O vídeo de Seiishizo sustenta o tune e os artefatos em WGB. O confronto de Siege vem do SWGT."
+            }
+          ],
+          "links": [
+            {
+              "label": "Registro no SWGT",
+              "url": "https://swgt.io/monsterSearch/?com2usID=25012"
+            },
+            {
+              "label": "Seiishizo, 1:12",
+              "url": "https://www.youtube.com/watch?v=7ae2tVwbm8I&t=72s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack-galleon-tiana-poseidon",
+      "active": true,
+      "tier": "extra",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "galleon",
+          "name": "Galleon",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "tiana",
+          "name": "Tiana",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "poseidon",
+          "name": "Poseidon",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Acrescenta cleave com strip em área, inclusive para testar contra Ashour / Byungchul / Shahat.",
+      "rank": "A9",
+      "guides": [
+        {
+          "source": "extras",
+          "line": 70,
+          "notes": [
+            {
+              "label": "Plano",
+              "text": "Lead de 24% SPD de guilda do Galleon. Tiana S3 remove buffs e acelera o time, Galleon S3 dá buff de ATK e aplica DEF Break, Poseidon S3 fecha com dano e controle de barra. Teste primeiro contra uma defesa lenta em que o erro de um DEF Break seja recuperável."
+            },
+            {
+              "label": "Condição de entrada",
+              "text": "Tiana rápida, Galleon sincronizado e com Precisão S3, Poseidon rápido o bastante para evitar corte e com dano S3. Para os artefatos, considere bulk na Tiana, Precisão S3 no Galleon e dano crítico S3 no Poseidon. Se a Tiana perder a corrida ou o Poseidon precisar que o DEF Break entre em todos, a margem é pequena."
+            },
+            {
+              "label": "Evidência",
+              "text": "O trio aparece em 293 defesas no índice público de counters do SWGT. A submissão contra Ashour/Byungchul/Shahat está sem nota. No confronto Seara/Jeogun/Lamiella, o mesmo trio aparece com 1,0/5 em uma avaliação, motivo para evitar esse alvo."
+            }
+          ],
+          "links": [
+            {
+              "label": "Índice de counters",
+              "url": "https://swgt.io/3mdcstats/ajax_topDefenseCounters.jsp?loadReport=topDefenseCounters&runReport=Y&usePublic=Y"
+            },
+            {
+              "label": "Ashour/Byungchul/Shahat",
+              "url": "https://swgt.io/3mdc/?monster2=28913&monster3=28013&monsterLeader=28012&usePublic=false"
+            },
+            {
+              "label": "Seara/Jeogun/Lamiella",
+              "url": "https://swgt.io/3mdc/?ss=Seara+Jeogun+Lamiella"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack-conrad-robo-r40-gapsoo",
+      "active": true,
+      "tier": "extra",
+      "tower": "open",
+      "slots": [
+        {
+          "monsterId": "conrad",
+          "name": "Conrad",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "robo-r40",
+          "name": "ROBO-R40",
+          "awakenLevel": 1
+        },
+        {
+          "monsterId": "gapsoo",
+          "name": "Gapsoo",
+          "awakenLevel": 1
+        }
+      ],
+      "summary": "Preenche a lacuna contra Lamiella / Molly / Shahat para quem tem Gapsoo.",
+      "rank": "A10",
+      "guides": [
+        {
+          "source": "extras",
+          "line": 76,
+          "notes": [
+            {
+              "label": "Plano",
+              "text": "ROBO-R40 S2 → Conrad S3 no Shahat → Gapsoo sustenta a sequência. A primeira eliminação é Shahat. Se ele sobreviver à abertura, procs e Destroy tornam o restante menos favorável."
+            },
+            {
+              "label": "Build de partida",
+              "text": "Dossiê ARKHÆON H75AV728. ROBO-R40 e Conrad Swift, com cerca de +27k HP e +700 DEF. Gapsoo em Violent, +30k HP e +800 DEF. Preserve ROBO antes de Conrad. Redução de Água no trio, Precisão S2 no ROBO e recuperação S3 no Gapsoo vêm do registro. O Gapsoo é um LD5 de invocação e restringe o uso à box de cada jogador."
+            },
+            {
+              "label": "Evidência",
+              "text": "4,7/5 em três avaliações para o trio exato no SWGT. A contribuição interna traz builds e pilotagem, com resultado pendente. Woosa aparece no registro como opção para testar separadamente."
+            }
+          ],
+          "links": [
+            {
+              "label": "SWGT exato",
+              "url": "https://swgt.io/3mdc/?monster2=19614&monster3=28013&monsterLeader=31311&usePublic=false"
+            }
+          ]
+        }
+      ],
+      "collaborative": {
+        "lineup": [
+          "conrad",
+          "robo-r40",
+          "gapsoo"
+        ],
+        "references": [
+          {
+            "counterId": "H75AV728",
+            "team": "Lamiella + Molly + Shahat / Bayek",
+            "status": "needs_testing",
+            "builds": [
+              {
+                "slot": 0,
+                "runes": "Swift",
+                "hp": 27000,
+                "def": 700,
+                "speedTune": "Depois do ROBO-R40 · referência observada +216 SPD",
+                "artifacts": "Redução de dano de Água / recuperação da S2 / dano de bomba"
+              },
+              {
+                "slot": 1,
+                "runes": "Swift",
+                "hp": 27000,
+                "def": 700,
+                "speedTune": "Abre o ataque · referência observada +218 SPD",
+                "artifacts": "Redução de dano de Água / precisão da S2"
+              },
+              {
+                "slot": 2,
+                "runes": "Violent + Will/Nemesis/Destroy",
+                "hp": 30000,
+                "def": 800,
+                "speedTune": "Depois do Conrad · referência observada +186 SPD",
+                "artifacts": "Redução de dano de Água / recuperação da S3"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "collaborativeSnapshotAt": "2026-12-11T02:39:34.811Z"
+}

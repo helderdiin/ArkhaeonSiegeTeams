@@ -1,0 +1,30 @@
+{
+  "label": "Siege G1/G2",
+  "status": "Lista de teste",
+  "targets": [
+    { "active": true, "monsterId": "racuni", "name": "Racuni", "min": 5, "max": 6, "priority": true },
+    { "active": true, "monsterId": "kunite", "name": "Kunite", "min": 3, "max": 4 },
+    { "active": true, "monsterId": "tetra", "name": "Tetra", "min": 4, "max": 5, "priority": true },
+    { "active": true, "monsterId": "mihyang", "name": "Mihyang", "min": 4, "max": 5, "priority": true },
+    { "active": true, "monsterId": "windy", "name": "Windy", "min": 4, "max": 5, "priority": true },
+    { "active": true, "monsterId": "malite", "name": "Malite", "min": 3, "max": 4 },
+    { "active": true, "monsterId": "eshir", "name": "Eshir 2A", "min": 3, "max": 4, "awakenLevel": 2 },
+    { "active": true, "monsterId": "conrad", "name": "Conrad", "min": 3, "max": 4 },
+    { "active": true, "monsterId": "jultan-dark", "name": "Jultan 2A", "min": 4, "max": 5, "priority": true, "awakenLevel": 2 },
+    { "active": true, "monsterId": "chacha-and-friends", "name": "Cha Cha 2A", "min": 3, "max": 4, "awakenLevel": 2 }
+  ],
+  "mentions": [
+    { "active": true, "monsterId": "tesarion", "name": "Tesarion" },
+    { "active": true, "monsterId": "khmun", "name": "Khmun" },
+    { "active": true, "monsterId": "lulu-and-friends", "name": "Lulu 2A", "awakenLevel": 2 },
+    { "active": true, "monsterId": "tractor", "name": "Tractor" },
+    { "active": true, "monsterId": "vigor", "name": "Vigor 2A", "awakenLevel": 2 },
+    { "active": true, "monsterId": "triana", "name": "Triana" },
+    { "active": true, "monsterId": "roid", "name": "Roid 2A", "awakenLevel": 2 },
+    { "active": true, "monsterId": "lushen", "name": "Lushen" },
+    { "active": true, "monsterId": "leah", "name": "Leah" },
+    { "active": true, "monsterId": "dova", "name": "Dova" },
+    { "active": true, "monsterId": "kinki", "name": "Kinki" },
+    { "active": true, "monsterId": "betta", "name": "Betta" }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "minimumRuneLevel": 12,
+  "scoring": {
+    "weakestGoalWeight": 0.25,
+    "marginWeight": 0.2,
+    "marginLimit": 0.3,
+    "secondBuildWeight": 0.25,
+    "bands": {
+      "strong": 4,
+      "developing": 3
+    }
+  },
+  "profiles": {
+    "support": {
+      "name": "Suporte resistente",
+      "reference": {
+        "name": "Racuni",
+        "baseStats": {"hp": 9885, "atk": 571, "def": 582, "spd": 105, "cr": 15, "cd": 50, "res": 40, "acc": 0}
+      },
+      "goals": [
+        {"stat": "spd", "target": 155, "weight": 0.36},
+        {"stat": "hp", "target": 24000, "weight": 0.27},
+        {"stat": "def", "target": 650, "weight": 0.17},
+        {"stat": "res", "target": 100, "weight": 0.2}
+      ]
+    },
+    "opener": {
+      "name": "Abertura rápida",
+      "reference": {
+        "name": "Clara",
+        "baseStats": {"hp": 11205, "atk": 769, "def": 461, "spd": 103, "cr": 15, "cd": 50, "res": 15, "acc": 0}
+      },
+      "goals": [
+        {"stat": "spd", "target": 200, "weight": 0.62},
+        {"stat": "acc", "target": 55, "weight": 0.2},
+        {"stat": "hp", "target": 12000, "weight": 0.13},
+        {"stat": "def", "target": 350, "weight": 0.05}
+      ]
+    },
+    "control": {
+      "name": "Controle",
+      "reference": {
+        "name": "Moore",
+        "baseStats": {"hp": 11040, "atk": 801, "def": 604, "spd": 105, "cr": 15, "cd": 50, "res": 15, "acc": 25}
+      },
+      "goals": [
+        {"stat": "spd", "target": 155, "weight": 0.35},
+        {"stat": "acc", "target": 60, "weight": 0.28},
+        {"stat": "hp", "target": 17000, "weight": 0.25},
+        {"stat": "def", "target": 450, "weight": 0.12}
+      ]
+    },
+    "damage": {
+      "name": "Dano crítico",
+      "reference": {
+        "name": "Lushen",
+        "baseStats": {"hp": 9225, "atk": 900, "def": 461, "spd": 103, "cr": 15, "cd": 50, "res": 15, "acc": 0}
+      },
+      "goals": [
+        {"stat": "atk", "target": 1800, "weight": 0.34},
+        {"stat": "cr", "target": 100, "weight": 0.25},
+        {"stat": "cd", "target": 180, "weight": 0.28},
+        {"stat": "spd", "target": 75, "weight": 0.13}
+      ]
+    },
+    "bruiser": {
+      "name": "Dano e resistência",
+      "reference": {
+        "name": "Kaki",
+        "baseStats": {"hp": 8400, "atk": 812, "def": 604, "spd": 115, "cr": 15, "cd": 50, "res": 15, "acc": 0}
+      },
+      "goals": [
+        {"stat": "atk", "target": 1450, "weight": 0.32},
+        {"stat": "spd", "target": 110, "weight": 0.28},
+        {"stat": "hp", "target": 17000, "weight": 0.25},
+        {"stat": "def", "target": 500, "weight": 0.15}
+      ]
+    }
+  },
+  "assessments": [
+    {"set": "Violent", "profile": "support", "featured": true, "combinations": [["Violent", "Will"], ["Violent", "Destroy"], ["Violent", "Endure"], ["Violent", "Energy"]]},
+    {"set": "Swift", "profile": "opener", "featured": true, "combinations": [["Swift", "Will"], ["Swift", "Focus"], ["Swift", "Nemesis"], ["Swift", "Energy"]]},
+    {"set": "Will", "profile": "support", "featured": true, "combinations": [["Violent", "Will"], ["Despair", "Will"], ["Swift", "Will"], ["Will", "Will", "Will"]]},
+    {"set": "Despair", "profile": "control", "featured": true, "combinations": [["Despair", "Will"], ["Despair", "Focus"], ["Despair", "Revenge"], ["Despair", "Energy"]]},
+    {"set": "Rage", "profile": "damage", "featured": true, "combinations": [["Rage", "Blade"], ["Rage", "Will"], ["Rage", "Fight"]]},
+    {"set": "Fatal", "profile": "damage", "featured": true, "combinations": [["Fatal", "Blade"], ["Fatal", "Will"], ["Fatal", "Fight"]]},
+    {"set": "Vampire", "profile": "bruiser", "featured": false, "combinations": [["Vampire", "Destroy"], ["Vampire", "Will"], ["Vampire", "Revenge"], ["Vampire", "Energy"]]},
+    {"set": "Destroy", "profile": "bruiser", "featured": false, "combinations": [["Vampire", "Destroy"], ["Violent", "Destroy"], ["Despair", "Destroy"], ["Destroy", "Destroy", "Destroy"]]},
+    {"set": "Revenge", "profile": "control", "featured": false, "combinations": [["Despair", "Revenge"], ["Violent", "Revenge"], ["Vampire", "Revenge"], ["Revenge", "Revenge", "Revenge"]]},
+    {"set": "Nemesis", "profile": "opener", "featured": false, "combinations": [["Swift", "Nemesis"], ["Violent", "Nemesis"], ["Despair", "Nemesis"], ["Nemesis", "Nemesis", "Nemesis"]]},
+    {"set": "Shield", "profile": "support", "featured": false, "combinations": [["Violent", "Shield"], ["Swift", "Shield"], ["Despair", "Shield"], ["Shield", "Shield", "Shield"]]},
+    {"set": "Seal", "profile": "control", "featured": false, "combinations": [["Despair", "Seal"], ["Violent", "Seal"], ["Swift", "Seal"], ["Seal", "Seal", "Seal"]]},
+    {"set": "Blade", "profile": "damage", "featured": false, "combinations": [["Rage", "Blade"], ["Fatal", "Blade"], ["Violent", "Blade"], ["Blade", "Blade", "Blade"]]},
+    {"set": "Fight", "profile": "damage", "featured": false, "combinations": [["Rage", "Fight"], ["Fatal", "Fight"], ["Swift", "Fight"], ["Fight", "Fight", "Fight"]]},
+    {"set": "Energy", "profile": "support", "featured": false, "combinations": [["Violent", "Energy"], ["Despair", "Energy"], ["Vampire", "Energy"], ["Energy", "Energy", "Energy"]]},
+    {"set": "Guard", "profile": "support", "featured": false, "combinations": [["Violent", "Guard"], ["Vampire", "Guard"], ["Despair", "Guard"], ["Guard", "Guard", "Guard"]]},
+    {"set": "Focus", "profile": "control", "featured": false, "combinations": [["Despair", "Focus"], ["Swift", "Focus"], ["Violent", "Focus"], ["Focus", "Focus", "Focus"]]},
+    {"set": "Endure", "profile": "support", "featured": false, "combinations": [["Violent", "Endure"], ["Vampire", "Endure"], ["Despair", "Endure"], ["Endure", "Endure", "Endure"]]},
+    {"set": "Determination", "profile": "support", "featured": false, "combinations": [["Violent", "Determination"], ["Vampire", "Determination"], ["Despair", "Determination"], ["Determination", "Determination", "Determination"]]},
+    {"set": "Enhance", "profile": "support", "featured": false, "combinations": [["Violent", "Enhance"], ["Vampire", "Enhance"], ["Despair", "Enhance"], ["Enhance", "Enhance", "Enhance"]]},
+    {"set": "Accuracy", "profile": "control", "featured": false, "combinations": [["Despair", "Accuracy"], ["Violent", "Accuracy"], ["Swift", "Accuracy"], ["Accuracy", "Accuracy", "Accuracy"]]},
+    {"set": "Tolerance", "profile": "support", "featured": false, "combinations": [["Violent", "Tolerance"], ["Despair", "Tolerance"], ["Vampire", "Tolerance"], ["Tolerance", "Tolerance", "Tolerance"]]}
+  ]
+}

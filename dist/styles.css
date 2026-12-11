@@ -63,8 +63,8 @@ input:focus, textarea:focus, select:focus { border-color: var(--green-dark); box
 
 .app-shell { min-height: 100vh; }
 .app-loading { width: min(100% - 48px, 1200px); min-height: calc(100vh - 76px); display: grid; align-content: center; gap: 26px; margin: 0 auto; padding: 48px 0; }
-.app-shell:not(.is-loading) .app-loading { display: none; }
-.app-shell.is-loading main, .app-shell.is-loading footer { display: none; }
+.app-shell:not(.is-loading) .app-loading, .app-shell.is-account-view .app-loading { display: none; }
+.app-shell.is-loading:not(.is-account-view) main, .app-shell.is-loading:not(.is-account-view) footer { display: none; }
 .app-loading-copy { display: flex; align-items: center; gap: 18px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 12px 34px rgba(4,13,15,.2); }
 .app-loading-copy > div { min-width: 0; flex: 1; }
 .app-loading-copy h1 { margin: 0; color: var(--text); font: 600 24px/1.15 "Space Grotesk", sans-serif; letter-spacing: -.025em; }
@@ -1158,4 +1158,211 @@ main { width: min(1180px, calc(100% - 48px)); }
   .card-actions { width: 100%; flex-wrap: wrap; }
   .edit-button, .share-button { min-width: calc(50% - 4px); }
   .strategy-edit-history { padding: 13px 14px; }
+}
+
+/* Private account import */
+.is-account-view :is(.sync-chip, .collaboration-mode-chip, #footerStorageLabel) { display: none; }
+.account-nav { min-height: 38px; padding: 0 13px; font-size: 12px; text-decoration: none; white-space: nowrap; }
+.account-nav[aria-current="page"] { color: #e5f0eb; background: #2b484e; border-color: #83a69d; }
+.account-nav:focus-visible, .swex-import-button:focus-visible { outline: 2px solid #e49473; outline-offset: 3px; }
+.swex-account { max-width: 720px; min-height: calc(100vh - 148px); margin-inline: auto; padding: 32px 0 64px; }
+.swex-account-back { margin-left: -13px; text-decoration: none; }
+.swex-account h1 { margin: 16px 0 8px; font: 600 42px/1.1 "Space Grotesk", sans-serif; letter-spacing: -.03em; }
+.swex-account h1:focus { outline: none; }
+.swex-account-intro { margin: 0; color: #bdc9c9; font-size: 15px; line-height: 1.55; }
+.swex-panel { margin-top: 24px; overflow: hidden; border: 1px solid #456168; border-radius: 14px; background: #192b2f; }
+.swex-panel-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 24px; }
+.swex-file-icon { width: 44px; height: 44px; display: grid; place-items: center; align-self: start; border: 1px solid #466168; border-radius: 9px; background: #223b40; color: #a6d0c3; }
+.swex-panel-copy h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.35; }
+.swex-panel-copy p { margin: 0; color: #bdc9c9; font-size: 14px; line-height: 1.5; }
+.swex-import-button { white-space: nowrap; }
+.swex-import-error { margin: 0 24px 24px; padding: 11px 13px; border: 1px solid #9e655c; border-radius: 8px; background: #382a2b; color: #ffd3ca; font-size: 14px; line-height: 1.5; }
+.swex-profile-summary { padding: 20px 24px 24px; border-top: 1px solid #365158; }
+.swex-profile-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.swex-profile-heading h3 { margin: 0; overflow-wrap: anywhere; font-size: 18px; }
+.swex-profile-heading time { color: #bdc9c9; font-size: 13px; }
+.swex-profile-totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+.swex-profile-totals > div + div { padding-left: 16px; border-left: 1px solid #456168; }
+.swex-profile-totals dt { color: #bdc9c9; font-size: 13px; }
+.swex-profile-totals dd { margin: 3px 0 0; font: 600 23px/1.2 "Space Grotesk", sans-serif; }
+.swex-privacy { display: flex; gap: 8px; align-items: center; margin: 0; padding: 14px 24px; border-top: 1px solid #365158; background: #152529; color: #bdc9c9; font-size: 13px; line-height: 1.5; }
+.swex-privacy svg { width: 16px; height: 16px; flex: 0 0 16px; color: #a6d0c3; }
+
+/* Login with a nickname or a local SWEX export */
+.login-divider { display: flex; align-items: center; gap: 12px; margin-block: 20px; color: #bdc9c9; font-size: 13px; font-weight: 700; }
+.login-divider::before, .login-divider::after { content: ""; flex: 1; border-top: 1px solid #456168; }
+.login-import-button { width: 100%; }
+.login-card .button:focus-visible { outline: 2px solid #e49473; outline-offset: 3px; }
+.login-card .helper { color: #bdc9c9; line-height: 1.5; }
+.login-error { margin: 14px 0 0; padding: 10px 12px; border: 1px solid #9e655c; border-radius: 8px; background: #382a2b; color: #ffd3ca; font-size: 13px; line-height: 1.5; }
+
+/* Inventory-based Siege rune assessment */
+.swex-rune-review { margin-top: 36px; scroll-margin-top: 96px; }
+.rune-review-heading h2 { margin: 0 0 6px; font: 600 25px/1.15 "Space Grotesk", sans-serif; }
+.rune-review-heading p, .rune-review-status { margin: 0; color: #bdc9c9; font-size: 13px; line-height: 1.5; }
+.rune-review-status { margin: 12px 0; }
+.rune-review-list { overflow: hidden; border: 1px solid #456168; border-radius: 14px; background: #192b2f; }
+.rune-review-set + .rune-review-set { border-top: 1px solid #365158; }
+.rune-review-set > summary { display: flex; align-items: center; gap: 12px; padding: 12px 16px; min-height: 64px; cursor: pointer; }
+.rune-review-set > summary:hover { background: #223b40; }
+.rune-review-set > summary::before { content: ""; flex: 0 0 7px; width: 7px; height: 7px; border-right: 2px solid #bdc9c9; border-bottom: 2px solid #bdc9c9; transform: rotate(-45deg); }
+.rune-review-set[open] > summary::before { transform: rotate(45deg); }
+.rune-review-set summary:focus-visible, .rune-review-more summary:focus-visible, .rune-review-method summary:focus-visible { outline: 2px solid #e49473; outline-offset: -3px; border-radius: 8px; }
+.rune-review-title { min-width: 0; flex: 1; display: grid; gap: 3px; }
+.rune-review-title strong { font-size: 16px; overflow-wrap: anywhere; }
+.rune-review-title small { color: #bdc9c9; font-size: 12px; }
+.rune-grade { min-width: 96px; display: grid; gap: 2px; justify-items: center; padding: 5px 8px; border: 1px solid; border-radius: 8px; font-size: 11px; }
+.rune-grade strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+.rune-grade strong small { font-size: 11px; }
+.rune-grade.strong { border-color: #537e72; color: #b5dace; background: #233a35; }
+.rune-grade.developing { border-color: #8a6d48; color: #f0cb98; background: #392f27; }
+.rune-grade.limited { border-color: #9e655c; color: #ffd3ca; background: #382a2b; }
+.rune-grade.empty { border-color: #456168; color: #bdc9c9; background: #223238; }
+.rune-review-body { padding: 14px 17px 16px; border-top: 1px solid #365158; background: #152529; }
+.rune-review-body p { margin: 0 0 8px; color: #bdc9c9; font-size: 13px; line-height: 1.45; }
+.rune-review-body .rune-role { color: #e5f0eb; font-weight: 700; }
+.rune-goals { width: 100%; margin: 12px 0; border-collapse: collapse; color: #e5f0eb; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rune-goals :is(th, td) { padding: 8px 6px; border-bottom: 1px solid #365158; text-align: right; white-space: nowrap; }
+.rune-goals th:first-child { text-align: left; }
+.rune-goals thead th { color: #bdc9c9; }
+.rune-goals .goal-met { color: #b5dace; font-weight: 700; }
+.rune-evidence-list summary, .rune-review-method summary, .rune-review-more summary { min-height: 44px; padding: 11px 6px; cursor: pointer; color: #e5f0eb; font-size: 13px; font-weight: 700; }
+.rune-evidence { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.rune-evidence span { padding: 3px 6px; border: 1px solid #456168; border-radius: 5px; }
+.rune-evidence small { color: #bdc9c9; }
+.rune-review-more summary > span { margin-left: 4px; color: #bdc9c9; }
+.rune-review-method ul, .rune-review-method p { margin: 5px 0 10px; color: #bdc9c9; font-size: 13px; line-height: 1.55; }
+.rune-review-method ul { padding-left: 20px; }
+.rune-review-method li + li { margin-top: 5px; }
+.rune-review-method a { color: #b5dace; }
+
+/* Guild compositions matched to the local account */
+.swex-account-sections { display: flex; flex-wrap: wrap; gap: 5px 8px; margin-top: 16px; }
+.swex-account-sections button { min-height: 44px; padding: 0 11px; border: 1px solid #456168; border-radius: 8px; background: #192b2f; color: #e5f0eb; font-size: 13px; font-weight: 700; }
+.swex-account-sections button:hover { background: #223b40; }
+.swex-account-sections button:focus-visible, .swex-analysis-grid h2:focus-visible { outline: 2px solid #e49473; outline-offset: 2px; }
+.swex-guild-comps { margin-top: 36px; scroll-margin-top: 96px; }
+.guild-tower-group { border: 1px solid #456168; border-radius: 12px; background: #192b2f; overflow: hidden; }
+.guild-tower-group + .guild-tower-group { margin-top: 12px; }
+.guild-tower-group h3 { margin: 0; padding: 9px 14px; color: #bdc9c9; background: #152529; font-size: 12px; }
+.guild-comp-entry { border-top: 1px solid #365158; }
+.guild-comp-entry > summary { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 10px 14px; cursor: pointer; }
+.guild-comp-entry > summary::after { content: ""; width: 6px; height: 6px; flex: none; margin: -3px 3px 0 2px; border: solid #bdc9c9; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.guild-comp-entry[open] > summary::after { margin-top: 3px; transform: rotate(225deg); }
+.guild-comp-entry > summary:hover, .guild-more > summary:hover { background: #223b40; }
+.guild-comp-entry summary:focus-visible, .guild-more > summary:focus-visible { outline: 2px solid #e49473; outline-offset: -3px; border-radius: 8px; }
+.guild-comp-entry summary > span:first-child { flex: 1; display: grid; gap: 3px; min-width: 0; }
+.guild-comp-entry summary strong { font-size: 14px; line-height: 1.3; }
+.guild-comp-entry summary small, .guild-comp-muted { color: #bdc9c9; font-size: 12px; }
+.guild-comp-tag { flex: 0 0 auto; max-width: 43%; padding: 4px 7px; border: 1px solid #576c69; border-radius: 6px; color: #d6e4e1; font-size: 11px; text-align: center; }
+.guild-comp-tag.saved { background: #293b49; color: #c3e0fa; border-color: #557c92; }
+.guild-comp-tag.available { background: #233a35; color: #b5dace; border-color: #537e72; }
+.guild-comp-tag.pending { color: #f0cb98; border-color: #8a6d48; }
+.guild-comp-body { padding: 12px 14px; background: #152529; color: #e5f0eb; font-size: 13px; line-height: 1.5; }
+.guild-comp-body p { margin: 8px 0; overflow-wrap: anywhere; }
+.guild-comp-roster, .guild-build-checks { margin: 0 0 10px; padding: 0; list-style: none; }
+.guild-comp-unit { display: flex; align-items: center; gap: 9px; padding: 6px 0; border-bottom: 1px solid #365158; }
+.guild-comp-unit .dupe-portrait { width: 34px; height: 34px; object-fit: cover; border: 1px solid #587078; border-radius: 6px; }
+.guild-comp-unit .monster-element-badge { width: 12px; height: 12px; right: 1px; top: 1px; }
+.guild-comp-unit p { margin: 1px 0; color: #bdc9c9; font-size: 12px; }
+.guild-comp-body h5 { margin: 12px 0 5px; font-size: 13px; }
+.guild-build-checks li + li { margin-top: 4px; }
+.guild-collaborative-list, .guild-reference-builds { margin: 0; padding: 0; list-style: none; overflow-wrap: anywhere; }
+.guild-collaborative-list > li { padding: 8px 0; border-top: 1px solid #365158; }
+.guild-reference-builds { display: grid; gap: 8px; margin-top: 8px; }
+.guild-reference-builds > li { padding: 6px 9px; border-left: 2px solid #456168; background: #192b2f; }
+.guild-comp-body details > summary, .guild-more > summary { min-height: 44px; padding: 10px 14px; cursor: pointer; color: #e5f0eb; font-size: 13px; font-weight: 700; }
+.guild-comp-body details > summary { padding-inline: 3px; }
+.guild-more { border-top: 1px solid #365158; }
+.guild-source-links { padding-left: 16px; }
+.guild-source-links:empty { display: none; }
+.guild-source-links a { color: #b5dace; }
+
+/* Siege dupe recommendations */
+.swex-dupes { margin-top: 36px; scroll-margin-top: 96px; }
+.swex-dupe-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 14px; }
+.swex-dupe-heading h2 { margin: 0 0 5px; font: 600 25px/1.15 "Space Grotesk", sans-serif; }
+.swex-dupe-heading p, .dupe-notice, .dupe-method { margin: 0; color: #bdc9c9; font-size: 13px; line-height: 1.5; }
+.swex-dupe-heading .dupe-indicator { color: #d6e4e1; font-weight: 700; }
+.dupe-indicator:empty, #swexDupeListLabel:empty { display: none; }
+.dupe-panel { border: 1px solid #456168; border-radius: 14px; background: #192b2f; }
+.dupe-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; font-variant-numeric: tabular-nums; }
+.dupe-table :is(th, td) { padding: 9px 14px; border-bottom: 1px solid #365158; }
+.dupe-table :is(th, td):first-child { padding-left: 20px; }
+.dupe-table :is(th, td):last-child { padding-right: 20px; }
+.dupe-table :is(th, td):nth-child(n + 2):nth-child(-n + 4) { text-align: center; white-space: nowrap; }
+.dupe-table thead th { color: #bdc9c9; font-size: 12px; font-weight: 700; }
+.dupe-character-content { display: flex; align-items: center; gap: 12px; }
+.dupe-character-copy { display: grid; gap: 3px; line-height: 1.2; }
+.dupe-character-copy small, .dupe-mentions dt small { color: #bdc9c9; font-size: 11px; font-weight: 500; }
+.dupe-character-copy .dupe-priority { color: #f0d7b2; }
+.dupe-character .dupe-portrait { width: 38px; height: 38px; border: 1px solid #587078; border-radius: 7px; background: #223b40; object-fit: cover; }
+.dupe-character .monster-element-badge { width: 13px; height: 13px; top: 1px; right: 1px; }
+.dupe-count { color: #f0eee6; font-size: 16px; font-weight: 700; }
+.dupe-skill-cell { color: #bdc9c9; font-variant-numeric: tabular-nums; }
+.dupe-skill-cell small, .dupe-mention-skill, .dupe-skill-inline { color: #bdc9c9; font-size: 11px; font-weight: 500; }
+.dupe-skill-cell small, .dupe-mention-skill { display: block; margin-top: 2px; }
+.dupe-skill-inline { display: none; }
+.skill-confirmed { color: #b5dace; font-weight: 700; }
+.dupe-target { color: #bdc9c9; }
+.dupe-state { display: inline-block; min-width: 61px; padding: 4px 8px; border: 1px solid; border-radius: 999px; text-align: center; font-size: 12px; font-weight: 700; }
+.dupe-state.below { border-color: #8a6d48; background: #392f27; color: #f0cb98; }
+.dupe-state.ideal { border-color: #537e72; background: #233a35; color: #b5dace; }
+.dupe-state.above { border-color: #4f7180; background: #223a44; color: #b9d9e7; }
+.dupe-method { padding: 12px 20px; }
+.dupe-mentions { border-top: 1px solid #365158; }
+.dupe-mentions summary { padding: 13px 20px; cursor: pointer; color: #e5f0eb; font-size: 14px; font-weight: 700; }
+.dupe-mentions summary:focus-visible { outline: 2px solid #e49473; outline-offset: -3px; border-radius: 8px; }
+.dupe-mentions summary small { margin-left: 7px; color: #bdc9c9; font-size: 12px; font-weight: 500; }
+.dupe-mentions dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; margin: 0; padding: 0 20px 16px; }
+.dupe-mentions dl div { display: flex; justify-content: space-between; gap: 4px; padding: 8px 0; border-top: 1px solid #365158; font-size: 13px; }
+.dupe-mentions dt small { display: block; margin-top: 3px; }
+.dupe-mentions dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 1024px) {
+  .is-account-view :is(.topbar, footer) { padding-inline: max(32px, calc((100vw - 1400px) / 2)); }
+  .is-account-view main { width: min(1400px, calc(100% - 64px)); }
+  .swex-account { max-width: none; padding-top: 24px; }
+  .swex-panel:has(.swex-profile-summary:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .swex-panel-header { grid-column: 1; grid-row: 1; padding: 18px 22px; }
+  .swex-profile-summary { grid-column: 2; grid-row: 1; padding: 16px 22px; border-top: 0; border-left: 1px solid #365158; }
+  .swex-profile-totals { margin-top: 9px; }
+  .swex-import-error, .swex-privacy { grid-column: 1 / -1; }
+  .swex-privacy { padding: 10px 22px; }
+  .swex-analysis-grid:has(> section:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; gap: 28px; margin-top: 28px; }
+  .swex-analysis-grid > section { min-width: 0; margin-top: 0; }
+  .dupe-table :is(th, td) { padding-inline: 8px; }
+  .dupe-table :is(th, td):first-child { padding-left: 15px; }
+  .dupe-table :is(th, td):last-child { padding-right: 15px; }
+}
+
+@media (max-width: 700px) {
+  .collaboration-mode-chip { display: none; }
+}
+
+@media (max-width: 540px) {
+  .account-nav { min-height: 44px; padding-inline: 10px; }
+  .swex-account { padding-top: 20px; }
+  .swex-account h1 { font-size: 34px; }
+  .swex-panel-header { grid-template-columns: auto minmax(0, 1fr); padding: 16px; gap: 12px; }
+  .swex-import-button { grid-column: 1 / -1; }
+  .swex-import-error { margin: 0 16px 16px; }
+  .swex-profile-summary, .swex-privacy { padding-inline: 16px; }
+  .swex-profile-totals > div + div { padding-left: 8px; }
+  .swex-dupes { margin-top: 28px; }
+  .swex-dupe-heading { align-items: start; }
+  .dupe-table :is(th, td) { padding: 8px 5px; }
+  .dupe-table :is(th, td):first-child { padding-left: 10px; }
+  .dupe-table :is(th, td):last-child { padding-right: 10px; }
+  .dupe-character-content { gap: 7px; }
+  .dupe-character .dupe-portrait { width: 32px; height: 32px; }
+  .dupe-table .dupe-skill-cell { display: none; }
+  .dupe-skill-inline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 5px; }
+  .dupe-state { min-width: 54px; padding-inline: 5px; }
+  .dupe-method, .dupe-mentions summary, .dupe-mentions dl { padding-inline: 12px; }
+  .dupe-mentions dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+}
+
+@media (max-width: 360px) {
+  .brand > span { display: none; }
 }

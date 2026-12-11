@@ -1,0 +1,125 @@
+import { readStoredSwexProfile, readSwexFile, swexProfileKey } from "./swex-profile.js?v=nick";
+import { createSiegeDupeView } from "./swex-dupes.js?v=active";
+import { createSwexRuneReview } from "./swex-rune-review.js?v=policy";
+import { createGuildCompositionViews } from "./swex-guild-compositions.js";
+
+const formatNumber = new Intl.NumberFormat("pt-BR");
+const formatDate = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });
+
+export function createSwexAccountView(view, presentation, onImport) {
+  const find = (id) => view.querySelector(`#${id}`);
+  const fileInput = find("swexProfileFile");
+  const importButton = find("swexImportButton");
+  const summary = find("swexProfileSummary");
+  const sectionsNav = find("swexAccountSections");
+  const errorNotice = find("swexImportError");
+  const status = find("swexImportStatus");
+  const dupes = createSiegeDupeView(find("swexDupes"), presentation);
+  const runeReview = createSwexRuneReview(find("swexRuneReview"), presentation.escapeHtml);
+  const guildComps = createGuildCompositionViews({ defenses: find("swexGuildDefenses"), attacks: find("swexGuildAttacks") }, presentation);
+  let player = "";
+  let storageKey = "";
+  let profile = null;
+  let pendingImport = null;
+
+  function showError(message = "") {
+    errorNotice.hidden = !message;
+    errorNotice.textContent = message;
+  }
+
+  function render() {
+    dupes.setProfile(profile);
+    runeReview.setProfile(profile);
+    guildComps.setProfile(profile);
+    importButton.disabled = Boolean(pendingImport);
+    importButton.textContent = pendingImport ? "Importando…" : profile ? "Substituir JSON" : "Importar JSON";
+    summary.hidden = !profile;
+    sectionsNav.hidden = !profile;
+    if (!profile) {
+      summary.querySelectorAll("h3, time, dd").forEach((node) => { node.textContent = ""; });
+      find("swexImportedAt").removeAttribute("datetime");
+      return;
+    }
+
+    find("swexWizardName").textContent = profile.wizard.name;
+    const importedAt = find("swexImportedAt");
+    importedAt.dateTime = profile.importedAt;
+    importedAt.textContent = `Importado em ${formatDate.format(new Date(profile.importedAt))}`;
+    find("swexUnitCount").textContent = formatNumber.format(Object.keys(profile.monstersById).length);
+    find("swexRuneCount").textContent = formatNumber.format(Object.keys(profile.runesById).length);
+    find("swexArtifactCount").textContent = formatNumber.format(Object.keys(profile.artifactsById).length);
+  }
+
+  function restoreProfile() {
+    profile = null;
+    showError();
+    try {
+      profile = readStoredSwexProfile(player);
+    } catch {
+      showError("Não foi possível abrir o perfil salvo. Importe um JSON do SWEX para carregá-lo novamente.");
+    }
+    render();
+  }
+
+  importButton.addEventListener("click", () => fileInput.click());
+  sectionsNav.addEventListener("click", ({ target }) => {
+    const button = target.closest("[data-account-section]");
+    if (!button) return;
+    const section = find(button.dataset.accountSection);
+    section.querySelector("h2").focus({ preventScroll: true });
+    section.scrollIntoView({ block: "start" });
+  });
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files[0];
+    fileInput.value = "";
+    if (!file || !storageKey || pendingImport) return;
+
+    const operation = {};
+    pendingImport = operation;
+    showError();
+    status.textContent = "Lendo o arquivo neste navegador.";
+    render();
+
+    try {
+      const imported = await readSwexFile(file);
+      if (pendingImport !== operation) return;
+      await onImport(imported);
+    } catch (error) {
+      if (pendingImport === operation) {
+        status.textContent = "";
+        showError(error.message);
+      }
+    } finally {
+      if (pendingImport === operation) {
+        pendingImport = null;
+        render();
+      }
+    }
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (storageKey && !pendingImport && (event.key === storageKey || event.key === null)) restoreProfile();
+  });
+
+  return {
+    setCatalog(catalog) {
+      return Promise.all([dupes.setCatalog(catalog), guildComps.setCatalog(catalog)]);
+    },
+    setPlayer(nextPlayer, imported = null) {
+      const nextKey = swexProfileKey(nextPlayer);
+      if (nextKey === storageKey && !imported) return;
+
+      player = nextPlayer;
+      storageKey = nextKey;
+      pendingImport = null;
+      status.textContent = imported ? `Perfil importado. Jogando como ${nextPlayer}.` : "";
+      if (imported) {
+        profile = imported;
+        showError();
+        render();
+      } else {
+        restoreProfile();
+      }
+    },
+  };
+}
