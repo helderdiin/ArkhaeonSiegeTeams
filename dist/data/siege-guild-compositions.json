@@ -114,6 +114,63 @@
             "status": "needs_testing"
           }
         ]
+      },
+      "runeFit": {
+        "lineup": [
+          "fiona",
+          "rosemary",
+          "chamomile"
+        ],
+        "plans": [
+          {
+            "id": "speed",
+            "active": true,
+            "type": "speed",
+            "name": "Fiona abre de Swift",
+            "roles": [
+              "swift",
+              "crit",
+              "sustain"
+            ],
+            "speedOrder": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "id": "rotation-2",
+            "active": true,
+            "type": "rotation",
+            "name": "Fiona Violent com dano na sequência",
+            "roles": [
+              {
+                "profile": "strip",
+                "sets": [
+                  [
+                    "Violent",
+                    "Will"
+                  ],
+                  [
+                    "Violent",
+                    "Destroy"
+                  ]
+                ]
+              },
+              "crit",
+              "sustain"
+            ],
+            "speedOrder": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -219,6 +276,36 @@
             "counterId": "EA36JMWZ",
             "team": "Platy + Shihwa + Elucia 2A / Iona / Betta",
             "status": "recommended"
+          }
+        ]
+      },
+      "runeFit": {
+        "lineup": [
+          "morris",
+          "orion",
+          "trevor"
+        ],
+        "plans": [
+          {
+            "id": "speed",
+            "active": true,
+            "type": "speed",
+            "name": "Orion Swift, Trevor segue",
+            "roles": [
+              "sustain",
+              "swift",
+              "violent-crit"
+            ],
+            "speedOrder": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                0
+              ]
+            ]
           }
         ]
       }
@@ -336,7 +423,67 @@
           ],
           "label": "Fiona antes de Vigor na variante padrão"
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "fiona",
+          "vigor",
+          "chamomile"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Dois Shield para receber Lushen",
+            "roles": [
+              "shield-tank",
+              "hp-pressure",
+              "shield-tank"
+            ],
+            "speedOrder": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "speed-2",
+            "active": true,
+            "type": "speed",
+            "name": "Vigor Swift para tentar abrir contra Lushen",
+            "roles": [
+              "strip",
+              "swift-support",
+              "sustain"
+            ],
+            "speedOrder": [
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "rotation-3",
+            "active": true,
+            "type": "rotation",
+            "name": "Fiona abre, Vigor 2A pressiona",
+            "roles": [
+              "strip",
+              "hp-pressure",
+              "sustain"
+            ],
+            "speedOrder": [
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "defense-mihyang-cichlid-hraesvelg",
@@ -431,6 +578,57 @@
             "counterId": "N8VC7SSE",
             "team": "Mihyang + Chilling + Chloe",
             "status": "needs_testing"
+          }
+        ]
+      },
+      "runeFit": {
+        "lineup": [
+          "mihyang",
+          "cichlid",
+          "hraesvelg"
+        ],
+        "plans": [
+          {
+            "id": "speed",
+            "active": true,
+            "type": "speed",
+            "name": "Cichlid abre para duas ameaças de dano",
+            "roles": [
+              "crit",
+              "swift",
+              "crit"
+            ],
+            "speedOrder": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "id": "rotation-2",
+            "active": true,
+            "type": "rotation",
+            "name": "Cichlid de controle abre para as duas ameaças",
+            "roles": [
+              "crit",
+              "strip",
+              "crit"
+            ],
+            "speedOrder": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ]
           }
         ]
       }
@@ -631,6 +829,45 @@
             "status": "needs_testing"
           }
         ]
+      },
+      "runeFit": {
+        "lineup": [
+          "morris",
+          "rex",
+          "shumar-dark"
+        ],
+        "plans": [
+          {
+            "id": "rotation",
+            "active": true,
+            "type": "rotation",
+            "name": "Variante de rotação com Destroy",
+            "roles": [
+              "sustain-destroy",
+              "control-destroy",
+              {
+                "profile": "violent-crit",
+                "sets": [
+                  [
+                    "Violent",
+                    "Destroy"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "tank-2",
+            "active": true,
+            "type": "tank",
+            "name": "Shumar tanque para receber o snipe",
+            "roles": [
+              "sustain",
+              "strip",
+              "shumar-trap"
+            ]
+          }
+        ]
       }
     },
     {
@@ -731,6 +968,49 @@
             "counterId": "AASHRVL3",
             "team": "Tetra + Kunite + Isillen",
             "status": "needs_testing"
+          }
+        ]
+      },
+      "runeFit": {
+        "lineup": [
+          "morris",
+          "liu-mei",
+          "vigor"
+        ],
+        "plans": [
+          {
+            "id": "rotation",
+            "active": true,
+            "type": "rotation",
+            "name": "Vigor abre para Liu Mei, Morris sustenta",
+            "roles": [
+              "sustain",
+              "pressure",
+              "hp-pressure"
+            ],
+            "speedOrder": [
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "speed-2",
+            "active": true,
+            "type": "speed",
+            "name": "Vigor Swift abre para Liu Mei",
+            "roles": [
+              "sustain",
+              "pressure",
+              "swift-support"
+            ],
+            "speedOrder": [
+              [
+                2,
+                1
+              ]
+            ]
           }
         ]
       }
@@ -898,6 +1178,69 @@
             "status": "needs_testing"
           }
         ]
+      },
+      "runeFit": {
+        "lineup": [
+          "fiona",
+          "driana",
+          "lamiella"
+        ],
+        "plans": [
+          {
+            "id": "speed",
+            "active": true,
+            "type": "speed",
+            "name": "Fiona Swift abre para Driana e Lamiella",
+            "roles": [
+              "swift",
+              "pressure",
+              "hp-pressure"
+            ],
+            "speedOrder": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "id": "rotation-2",
+            "active": true,
+            "type": "rotation",
+            "name": "Fiona Violent abre e o trio roda",
+            "roles": [
+              {
+                "profile": "strip",
+                "sets": [
+                  [
+                    "Violent",
+                    "Will"
+                  ],
+                  [
+                    "Violent",
+                    "Destroy"
+                  ]
+                ]
+              },
+              "pressure",
+              "hp-pressure"
+            ],
+            "speedOrder": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -1018,6 +1361,26 @@
             "status": "needs_testing"
           }
         ]
+      },
+      "runeFit": {
+        "lineup": [
+          "lamiella",
+          "molly",
+          "shahat"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Molly protege, Lamiella e Shahat pressionam com HP",
+            "roles": [
+              "hp-pressure",
+              "sustain",
+              "hp-pressure"
+            ]
+          }
+        ]
       }
     },
     {
@@ -1128,7 +1491,33 @@
           ],
           "label": "7R1X antes de Lamiella"
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "lamiella",
+          "7r1x",
+          "byungchul"
+        ],
+        "plans": [
+          {
+            "id": "speed",
+            "active": true,
+            "type": "speed",
+            "name": "7R1X Swift abre para Lamiella",
+            "roles": [
+              "hp-pressure",
+              "swift",
+              "hp-pressure"
+            ],
+            "speedOrder": [
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "defense-sylvia-daphnis-qilin-slasher-wind",
@@ -1216,6 +1605,32 @@
             "counterId": "4TMF7EBW",
             "team": "Xiong Fei + Camilla + Campeão Tartaruga Negra / Gyomei Himejima",
             "status": "needs_testing"
+          }
+        ]
+      },
+      "runeFit": {
+        "lineup": [
+          "sylvia",
+          "daphnis",
+          "qilin-slasher-wind"
+        ],
+        "plans": [
+          {
+            "id": "speed",
+            "active": true,
+            "type": "speed",
+            "name": "Daphnis e Qilin pressionam na primeira rotação",
+            "roles": [
+              "sustain",
+              "swift",
+              "crit"
+            ],
+            "speedOrder": [
+              [
+                1,
+                2
+              ]
+            ]
           }
         ]
       }
@@ -1349,6 +1764,49 @@
             "status": "needs_testing"
           }
         ]
+      },
+      "runeFit": {
+        "lineup": [
+          "solveig",
+          "adriana",
+          "odin"
+        ],
+        "plans": [
+          {
+            "id": "speed",
+            "active": true,
+            "type": "speed",
+            "name": "Adriana Swift prepara o dano de Odin",
+            "roles": [
+              "pressure",
+              "swift-support",
+              "crit"
+            ],
+            "speedOrder": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "id": "tank-2",
+            "active": true,
+            "type": "tank",
+            "name": "Odin Guard para testar contra Sonia",
+            "roles": [
+              "pressure",
+              "swift-support",
+              "guard-odin"
+            ],
+            "speedOrder": [
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -1470,6 +1928,56 @@
             "status": "needs_testing"
           }
         ]
+      },
+      "runeFit": {
+        "lineup": [
+          "tarnisha",
+          "barbara",
+          "savannah"
+        ],
+        "plans": [
+          {
+            "id": "speed",
+            "active": true,
+            "type": "speed",
+            "name": "Barbara abre para a Savannah",
+            "roles": [
+              "sustain",
+              "swift",
+              "pressure"
+            ],
+            "speedOrder": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "id": "tank-2",
+            "active": true,
+            "type": "tank",
+            "name": "Savannah veloz com HP para receber Rigna",
+            "roles": [
+              "sustain",
+              "strip",
+              {
+                "profile": "hp-pressure",
+                "goals": {
+                  "spd": 155,
+                  "hp": 26000,
+                  "acc": 50
+                }
+              }
+            ],
+            "speedOrder": [
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -1583,6 +2091,33 @@
             "status": "needs_testing"
           }
         ]
+      },
+      "runeFit": {
+        "lineup": [
+          "fiona",
+          "eshir",
+          "liesel"
+        ],
+        "plans": [
+          {
+            "id": "speed",
+            "active": true,
+            "type": "speed",
+            "name": "Eshir Swift abre para Fiona e Liesel",
+            "roles": [
+              "strip",
+              "swift-support",
+              "crit"
+            ],
+            "speedOrder": [
+              [
+                1,
+                0,
+                2
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -1632,6 +2167,32 @@
           "holds": 260,
           "attacks": 2910
         }
+      },
+      "runeFit": {
+        "lineup": [
+          "fiona",
+          "rosemary",
+          "jasmine"
+        ],
+        "plans": [
+          {
+            "id": "rotation",
+            "active": true,
+            "type": "rotation",
+            "name": "Fiona de controle abre para Rosemary",
+            "roles": [
+              "strip",
+              "crit",
+              "hp-pressure"
+            ],
+            "speedOrder": [
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -1690,7 +2251,50 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "sylvia",
+          "cichlid",
+          "elder-horn-fire"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Sylvia e Cichlid com HP para receber Rigna",
+            "roles": [
+              "sustain",
+              "strip",
+              "crit"
+            ],
+            "speedOrder": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "id": "speed-2",
+            "active": true,
+            "type": "speed",
+            "name": "Cichlid Swift abre para Elder Horn",
+            "roles": [
+              "sustain",
+              "swift",
+              "crit"
+            ],
+            "speedOrder": [
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "defense-fiona-eshir-deborah",
@@ -1744,7 +2348,52 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "fiona",
+          "eshir",
+          "deborah"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Shield e HP para receber Lushen",
+            "roles": [
+              "shield-tank",
+              "violent-hp-crit",
+              "shield-tank"
+            ],
+            "speedOrder": [
+              [
+                0,
+                2,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "speed-2",
+            "active": true,
+            "type": "speed",
+            "name": "Eshir Swift abre para Fiona e Deborah",
+            "roles": [
+              "strip",
+              "swift-support",
+              "hp-pressure"
+            ],
+            "speedOrder": [
+              [
+                1,
+                0,
+                2
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "defense-conrad-kinki-robo-r40",
@@ -1810,7 +2459,40 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "conrad",
+          "kinki",
+          "robo-r40"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Conrad de DEF para receber Copper",
+            "roles": [
+              {
+                "profile": "sustain",
+                "goals": {
+                  "def": 950,
+                  "hp": 22000,
+                  "spd": 120
+                }
+              },
+              "pressure",
+              "strip"
+            ],
+            "speedOrder": [
+              [
+                2,
+                0
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "defense-martina-shaina-triana",
@@ -1868,7 +2550,27 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "martina",
+          "shaina",
+          "triana"
+        ],
+        "plans": [
+          {
+            "id": "rotation",
+            "active": true,
+            "type": "rotation",
+            "name": "Martina Destroy e Triana sustentam as gêmeas",
+            "roles": [
+              "martina-destroy",
+              "violent-crit",
+              "sustain"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "defense-seara-jeogun-lamiella",
@@ -1939,6 +2641,36 @@
             "counterId": "KYAZTJ9M",
             "team": "Ashour / Bayek + Racuni + Groggo",
             "status": "proven"
+          }
+        ]
+      },
+      "runeFit": {
+        "lineup": [
+          "seara",
+          "jeogun",
+          "lamiella"
+        ],
+        "plans": [
+          {
+            "id": "speed",
+            "active": true,
+            "type": "speed",
+            "name": "Jeogun Swift abre espaço para Seara e Lamiella",
+            "roles": [
+              "pressure",
+              "swift",
+              "hp-pressure"
+            ],
+            "speedOrder": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ]
           }
         ]
       }
@@ -2024,7 +2756,29 @@
           "set": "Destroy",
           "label": "Roid Destroy"
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "delphoi",
+          "olivia",
+          "roid"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Duas limpezas e Roid de Destroy",
+            "matchup": "Fiona · Eshir 2A · Liesel",
+            "condition": "Comece no Liesel e reserve uma limpeza para depois da abertura.",
+            "roles": [
+              "res-cleanse",
+              "res-cleanse",
+              "sustain-destroy"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "attack-henrik-riley-haegang",
@@ -2171,6 +2925,120 @@
             ]
           }
         ]
+      },
+      "runeFit": {
+        "lineup": [
+          "henrik",
+          "riley",
+          "haegang"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Haegang abre para a rotação e as bombas",
+            "matchup": "Sylvia · Iris · Driana",
+            "condition": "Confira a resposta ao strip e preserve a imunidade até o Henrik jogar.",
+            "roles": [
+              "bomb",
+              {
+                "profile": "res-cleanse",
+                "goals": {
+                  "hp": 30000,
+                  "def": 700,
+                  "res": 100,
+                  "spd": 155
+                },
+                "sets": [
+                  [
+                    "Violent",
+                    "Will"
+                  ]
+                ]
+              },
+              {
+                "profile": "bomb",
+                "goals": {
+                  "hp": 30000,
+                  "def": 700,
+                  "acc": 50,
+                  "spd": 170
+                },
+                "sets": [
+                  [
+                    "Despair",
+                    "Will"
+                  ]
+                ]
+              }
+            ],
+            "speedOrder": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "referenceId": "U73TCJ9B"
+          },
+          {
+            "id": "tank-2",
+            "active": true,
+            "type": "tank",
+            "name": "Segundo turno com bombas no alvo principal",
+            "matchup": "Fiona · Driana · Lamiella",
+            "condition": "Receba o strip e teste o corte do Haegang antes de focar Fiona.",
+            "roles": [
+              "bomb",
+              {
+                "profile": "res-cleanse",
+                "goals": {
+                  "hp": 30000,
+                  "def": 800,
+                  "res": 100,
+                  "spd": 155
+                },
+                "sets": [
+                  [
+                    "Violent",
+                    "Will"
+                  ]
+                ]
+              },
+              {
+                "profile": "bomb",
+                "goals": {
+                  "hp": 30000,
+                  "def": 700,
+                  "acc": 55,
+                  "spd": 165
+                },
+                "sets": [
+                  [
+                    "Despair",
+                    "Will"
+                  ]
+                ]
+              }
+            ],
+            "speedOrder": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "trialFirst": true,
+            "referenceId": "WT8F7RQN"
+          }
+        ]
       }
     },
     {
@@ -2263,7 +3131,58 @@
           ],
           "label": "Chilling → Icaru → Hwa"
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "icaru",
+          "chilling",
+          "hwa"
+        ],
+        "plans": [
+          {
+            "id": "snipe",
+            "active": true,
+            "type": "snipe",
+            "name": "Três Swift para chamar o ataque em conjunto",
+            "matchup": "Solveig · Adriana · Odin ou Solveig · Cichlid · Molly",
+            "condition": "Confirme que o Icaru chama os dois aliados e que a Hwa joga sem ser cortada.",
+            "roles": [
+              {
+                "profile": "swift-def",
+                "minimums": {
+                  "def": 1900
+                }
+              },
+              {
+                "profile": "fast-setup",
+                "sets": [
+                  [
+                    "Swift",
+                    "Will"
+                  ],
+                  [
+                    "Swift",
+                    "Focus"
+                  ],
+                  [
+                    "Swift",
+                    "Fight"
+                  ]
+                ]
+              },
+              "swift-burst"
+            ],
+            "speedOrder": [
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "trialFirst": true
+          }
+        ]
+      }
     },
     {
       "id": "attack-night-fang-fire-racuni-black-tortoise-champion",
@@ -2359,6 +3278,76 @@
             ]
           }
         ]
+      },
+      "runeFit": {
+        "lineup": [
+          "night-fang-fire",
+          "racuni",
+          "black-tortoise-champion"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Absorver a abertura e devolver a pressão",
+            "matchup": "Sylvia · Daphnis · Qilin Slasher Vento",
+            "condition": "Foque o Qilin e confira se a limpeza do Racuni fica disponível depois de Daphnis.",
+            "roles": [
+              {
+                "profile": "anti-burst",
+                "goals": {
+                  "hp": 32000,
+                  "def": 500,
+                  "spd": 135
+                },
+                "sets": [
+                  [
+                    "Revenge",
+                    "Revenge",
+                    "Will"
+                  ]
+                ]
+              },
+              {
+                "profile": "sustain",
+                "goals": {
+                  "hp": 30000,
+                  "def": 600,
+                  "spd": 130
+                },
+                "sets": [
+                  [
+                    "Violent",
+                    "Nemesis"
+                  ]
+                ]
+              },
+              {
+                "profile": "hp-def",
+                "goals": {
+                  "hp": 30000,
+                  "def": 1200,
+                  "spd": 115
+                },
+                "sets": [
+                  [
+                    "Violent",
+                    "Seal"
+                  ]
+                ]
+              }
+            ],
+            "speedOrder": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "referenceId": "DFPEJGQC"
+          }
+        ]
       }
     },
     {
@@ -2444,7 +3433,41 @@
           "minimum": 1000,
           "label": "Malite +1.000 DEF"
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "tetra",
+          "kunite",
+          "malite"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Gárgulas com HP e DEF, Tetra com limpeza",
+            "matchup": "Fiona · Vigor 2A · Chamomile",
+            "condition": "Preserve a limpeza da Tetra para o DEF Break. Compare quem vale focar primeiro no replay.",
+            "roles": [
+              "res-cleanse",
+              {
+                "profile": "hp-def",
+                "minimums": {
+                  "hp": 25000,
+                  "def": 1000
+                }
+              },
+              {
+                "profile": "hp-def",
+                "minimums": {
+                  "hp": 25000,
+                  "def": 1000
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "attack-eliza-eshir-cichlid",
@@ -2521,7 +3544,37 @@
           "label": "Eshir → Cichlid → Eliza"
         }
       ],
-      "trialFirst": true
+      "trialFirst": true,
+      "runeFit": {
+        "lineup": [
+          "eliza",
+          "eshir",
+          "cichlid"
+        ],
+        "plans": [
+          {
+            "id": "snipe",
+            "active": true,
+            "type": "snipe",
+            "name": "Eshir abre para Cichlid e Eliza",
+            "matchup": "Morris · Rex · Shumar 2A",
+            "condition": "Teste se a Eliza mata o Shumar com o golpe antirrevive e se o snipe ainda serve quando o DEF Break falha.",
+            "roles": [
+              "swift-burst",
+              "swift-boost",
+              "fast-setup"
+            ],
+            "speedOrder": [
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "trialFirst": true
+          }
+        ]
+      }
     },
     {
       "id": "attack-hyanes-dark-homunculus-verad",
@@ -2584,7 +3637,56 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "hyanes",
+          "dark-homunculus",
+          "verad"
+        ],
+        "plans": [
+          {
+            "id": "control",
+            "active": true,
+            "type": "control",
+            "name": "Hyanes inicia, Homunculus reseta, Verad controla",
+            "matchup": "Lamiella · 7R1X · Byungchul ou Lamiella · Byungchul · Son Zhang Lao",
+            "condition": "Confirme Unbalanced Field na S3 do Homunculus e escolha a abertura da Hyanes conforme o Will.",
+            "roles": [
+              "swift",
+              "fast-setup",
+              "control-def"
+            ],
+            "speedOrder": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "id": "control-2",
+            "active": true,
+            "type": "control",
+            "name": "Hyanes abre e Verad joga antes do reset",
+            "matchup": "Lamiella · 7R1X · Byungchul",
+            "condition": "Confirme Unbalanced Field na S3 do Homunculus e a janela de controle antes do reset.",
+            "roles": [
+              "swift",
+              "fast-setup",
+              "control-def"
+            ],
+            "speedOrder": [
+              [
+                0,
+                2,
+                1
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "attack-mihyang-adriana-rigna",
@@ -2661,7 +3763,37 @@
           "label": "Adriana → Rigna → Mihyang"
         }
       ],
-      "trialFirst": true
+      "trialFirst": true,
+      "runeFit": {
+        "lineup": [
+          "mihyang",
+          "adriana",
+          "rigna"
+        ],
+        "plans": [
+          {
+            "id": "snipe",
+            "active": true,
+            "type": "snipe",
+            "name": "Adriana abre dois atacantes Swift",
+            "matchup": "Solveig · Adriana · Odin ou Tarnisha · Barbara · Savannah",
+            "condition": "Teste os dois abates contra Odin ou o snipe da Savannah antes de gastar espada.",
+            "roles": [
+              "swift-burst",
+              "swift-boost",
+              "swift-burst"
+            ],
+            "speedOrder": [
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "trialFirst": true
+          }
+        ]
+      }
     },
     {
       "id": "attack-leo-angela-shahat",
@@ -2724,7 +3856,50 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "leo",
+          "angela",
+          "shahat"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Leo limita SPD e o trio gira com HP",
+            "matchup": "Seara · Lamiella · Lora",
+            "condition": "Confirme se a Angela limpa o alvo que recebeu a bomba e se os críticos do Leo alimentam o ciclo.",
+            "roles": [
+              {
+                "profile": "anti-burst",
+                "goals": {
+                  "hp": 26000,
+                  "def": 750,
+                  "cr": 80
+                },
+                "sets": [
+                  [
+                    "Vampire",
+                    "Will"
+                  ],
+                  [
+                    "Violent",
+                    "Will"
+                  ],
+                  [
+                    "Vampire",
+                    "Blade"
+                  ]
+                ]
+              },
+              "res-cleanse",
+              "hp-pressure"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "attack-yeonhwa-drogan-dark-jultan-dark",
@@ -2788,7 +3963,30 @@
           ]
         }
       ],
-      "trialFirst": true
+      "trialFirst": true,
+      "runeFit": {
+        "lineup": [
+          "yeonhwa",
+          "drogan-dark",
+          "jultan-dark"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Sobreviver com HP e resistência",
+            "matchup": "Fiona · Rosemary · Chamomile",
+            "condition": "Teste se os três atravessam a abertura e se música, reflexo e ameaça do Drogan geram um abate.",
+            "roles": [
+              "anti-burst",
+              "hp-pressure",
+              "anti-burst"
+            ],
+            "trialFirst": true
+          }
+        ]
+      }
     },
     {
       "id": "attack-tetra-roid-kunite",
@@ -2839,7 +4037,63 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "tetra",
+          "roid",
+          "kunite"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Tetra e Roid violentos com Kunite de Destroy",
+            "matchup": "Fiona · Eshir 2A · Liesel",
+            "condition": "Foque Liesel, guarde a limpeza da Tetra e compare Fiona como segundo alvo.",
+            "roles": [
+              {
+                "profile": "sustain",
+                "sets": [
+                  [
+                    "Violent",
+                    "Will"
+                  ]
+                ]
+              },
+              {
+                "profile": "hp-pressure",
+                "sets": [
+                  [
+                    "Violent",
+                    "Will"
+                  ]
+                ]
+              },
+              {
+                "profile": "hp-def",
+                "sets": [
+                  [
+                    "Violent",
+                    "Destroy"
+                  ],
+                  [
+                    "Guard",
+                    "Destroy",
+                    "Will"
+                  ],
+                  [
+                    "Energy",
+                    "Guard",
+                    "Destroy"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "attack-tetra-windy-kinki",
@@ -2894,7 +4148,42 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "tetra",
+          "windy",
+          "kinki"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Limpar e desgastar com Destroy",
+            "matchup": "Morris · Rex · Shumar 2A",
+            "condition": "Veja quem recebe o primeiro golpe do Shumar e se a Tetra volta a jogar em tempo.",
+            "roles": [
+              "sustain-destroy",
+              "sustain-destroy",
+              {
+                "profile": "pressure",
+                "sets": [
+                  [
+                    "Violent",
+                    "Destroy"
+                  ],
+                  [
+                    "Vampire",
+                    "Destroy"
+                  ]
+                ]
+              }
+            ],
+            "trialFirst": true
+          }
+        ]
+      }
     },
     {
       "id": "attack-tesarion-haegang-riley",
@@ -2953,7 +4242,57 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "tesarion",
+          "haegang",
+          "riley"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Segundo turno com Oblivion e duas respostas",
+            "matchup": "Tarnisha · Barbara · Savannah",
+            "condition": "Use Oblivion para reduzir o valor da passiva da Tarnisha e teste a Savannah como primeiro abate.",
+            "roles": [
+              {
+                "profile": "pressure",
+                "sets": [
+                  [
+                    "Violent",
+                    "Will"
+                  ]
+                ]
+              },
+              {
+                "profile": "strip",
+                "sets": [
+                  [
+                    "Despair",
+                    "Will"
+                  ],
+                  [
+                    "Violent",
+                    "Will"
+                  ]
+                ]
+              },
+              {
+                "profile": "sustain",
+                "sets": [
+                  [
+                    "Violent",
+                    "Will"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "attack-mihyang-copper-wind-imesety",
@@ -3012,7 +4351,38 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "mihyang",
+          "copper-wind",
+          "imesety"
+        ],
+        "plans": [
+          {
+            "id": "snipe",
+            "active": true,
+            "type": "snipe",
+            "name": "Imesety dá o turno para Copper",
+            "matchup": "Conrad · ROBO-R40 · Kinki ou Conrad · ROBO-R40 · Vritra",
+            "condition": "Com o buff do Imesety, confira se a DEF do Copper atende à condição de ignorar DEF e se a S3 mata Conrad.",
+            "roles": [
+              "sustain",
+              "def-snipe",
+              {
+                "profile": "swift-boost",
+                "sets": [
+                  [
+                    "Swift",
+                    "Will"
+                  ]
+                ]
+              }
+            ],
+            "trialFirst": true
+          }
+        ]
+      }
     },
     {
       "id": "attack-ashour-racuni-kumar",
@@ -3110,6 +4480,70 @@
             ]
           }
         ]
+      },
+      "runeFit": {
+        "lineup": [
+          "ashour",
+          "racuni",
+          "kumar"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Ashour primeiro, Racuni e Kumar sustentam",
+            "matchup": "Fiona · Driana · Lamiella",
+            "condition": "Teste o silêncio da S2 no primeiro alvo e a ordem de Racuni e Kumar no seu tick.",
+            "roles": [
+              {
+                "profile": "bomb",
+                "goals": {
+                  "hp": 30000,
+                  "def": 800,
+                  "acc": 45,
+                  "spd": 160
+                }
+              },
+              {
+                "profile": "res-cleanse",
+                "goals": {
+                  "hp": 25000,
+                  "def": 800,
+                  "res": 100,
+                  "spd": 145
+                },
+                "sets": [
+                  [
+                    "Violent",
+                    "Nemesis"
+                  ]
+                ]
+              },
+              {
+                "profile": "bomb",
+                "goals": {
+                  "hp": 35000,
+                  "def": 900,
+                  "acc": 45,
+                  "spd": 145
+                }
+              }
+            ],
+            "speedOrder": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "trialFirst": true,
+            "referenceId": "69LDVJRN"
+          }
+        ]
       }
     },
     {
@@ -3169,7 +4603,61 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "mirinae",
+          "dova",
+          "lushen"
+        ],
+        "plans": [
+          {
+            "id": "cleave",
+            "active": true,
+            "type": "cleave",
+            "name": "Mirinae e Dova preparam as cartas",
+            "matchup": "Defesas 4★ que cedam o primeiro turno e sobrevivam mal às cartas",
+            "condition": "Dova entrega o turno ao Lushen. Teste separadamente o dano contra Shield, anticrítico ou redução de Vento.",
+            "roles": [
+              "swift-boost",
+              {
+                "profile": "fast-setup",
+                "goals": {
+                  "spd": 170,
+                  "hp": 13500
+                },
+                "sets": [
+                  [
+                    "Swift",
+                    "Will"
+                  ],
+                  [
+                    "Swift",
+                    "Fight"
+                  ],
+                  [
+                    "Swift",
+                    "Energy"
+                  ],
+                  [
+                    "Fight",
+                    "Fight",
+                    "Fight"
+                  ]
+                ]
+              },
+              "cleave-damage"
+            ],
+            "speedOrder": [
+              [
+                0,
+                1
+              ]
+            ],
+            "trialFirst": true
+          }
+        ]
+      }
     },
     {
       "id": "attack-bolverk-amelia-mo-long",
@@ -3224,7 +4712,76 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "bolverk",
+          "amelia",
+          "mo-long"
+        ],
+        "plans": [
+          {
+            "id": "tank",
+            "active": true,
+            "type": "tank",
+            "name": "Buffs para Bolverk e finalização de Mo Long",
+            "matchup": "Lamiella · Byungchul · Thebae",
+            "condition": "Junte cinco cargas no Bolverk, mire Byungchul e confira se Mo Long suporta o custo de HP.",
+            "roles": [
+              {
+                "profile": "anti-burst",
+                "goals": {
+                  "hp": 30000,
+                  "def": 750,
+                  "spd": 110
+                },
+                "sets": [
+                  [
+                    "Will",
+                    "Shield",
+                    "Guard"
+                  ],
+                  [
+                    "Will",
+                    "Shield",
+                    "Energy"
+                  ]
+                ]
+              },
+              {
+                "profile": "sustain",
+                "sets": [
+                  [
+                    "Violent",
+                    "Will"
+                  ]
+                ]
+              },
+              {
+                "profile": "hp-pressure",
+                "goals": {
+                  "hp": 30000,
+                  "def": 700,
+                  "spd": 110
+                },
+                "sets": [
+                  [
+                    "Violent",
+                    "Will"
+                  ]
+                ]
+              }
+            ],
+            "speedOrder": [
+              [
+                1,
+                0,
+                2
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "attack-tomoe-7r1x-amber",
@@ -3279,7 +4836,36 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "tomoe",
+          "7r1x",
+          "amber"
+        ],
+        "plans": [
+          {
+            "id": "control",
+            "active": true,
+            "type": "control",
+            "name": "Tomoe e 7R1X preparam a Amber",
+            "matchup": "Brita · Werner Fogo · Taranys",
+            "condition": "Teste a sequência contra imunidade e evite que a limpeza tire os debuffs antes da Amber.",
+            "roles": [
+              "swift",
+              "fast-setup",
+              "strip"
+            ],
+            "speedOrder": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "attack-galleon-tiana-poseidon",
@@ -3338,7 +4924,63 @@
             }
           ]
         }
-      ]
+      ],
+      "runeFit": {
+        "lineup": [
+          "galleon",
+          "tiana",
+          "poseidon"
+        ],
+        "plans": [
+          {
+            "id": "cleave",
+            "active": true,
+            "type": "cleave",
+            "name": "Tiana abre para Galleon e Poseidon",
+            "matchup": "Defesa lenta, como Ashour · Byungchul · Shahat em amistoso",
+            "condition": "Confira se Poseidon joga antes de corte e se o ataque se recupera quando parte do DEF Break falha.",
+            "roles": [
+              "fast-setup",
+              "swift-boost",
+              {
+                "profile": "cleave-damage",
+                "goals": {
+                  "atk": 1650,
+                  "cr": 85,
+                  "cd": 170,
+                  "spd": 135
+                },
+                "sets": [
+                  [
+                    "Rage",
+                    "Blade"
+                  ],
+                  [
+                    "Rage",
+                    "Will"
+                  ],
+                  [
+                    "Swift",
+                    "Blade"
+                  ],
+                  [
+                    "Swift",
+                    "Will"
+                  ]
+                ]
+              }
+            ],
+            "speedOrder": [
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "trialFirst": true
+          }
+        ]
+      }
     },
     {
       "id": "attack-conrad-robo-r40-gapsoo",
@@ -3427,6 +5069,58 @@
                 "artifacts": "Redução de dano de Água / recuperação da S3"
               }
             ]
+          }
+        ]
+      },
+      "runeFit": {
+        "lineup": [
+          "conrad",
+          "robo-r40",
+          "gapsoo"
+        ],
+        "plans": [
+          {
+            "id": "snipe",
+            "active": true,
+            "type": "snipe",
+            "name": "ROBO-R40 antes de Conrad, Gapsoo sustenta",
+            "matchup": "Lamiella · Molly · Shahat",
+            "condition": "Teste a troca de HP no Shahat e confira se o time garante o primeiro abate.",
+            "roles": [
+              {
+                "profile": "swift-boost",
+                "goals": {
+                  "hp": 27000,
+                  "def": 700,
+                  "spd": 216
+                }
+              },
+              {
+                "profile": "swift-boost",
+                "goals": {
+                  "hp": 27000,
+                  "def": 700,
+                  "spd": 218
+                }
+              },
+              {
+                "profile": "sustain",
+                "goals": {
+                  "hp": 30000,
+                  "def": 800,
+                  "spd": 186
+                }
+              }
+            ],
+            "speedOrder": [
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "trialFirst": true,
+            "referenceId": "H75AV728"
           }
         ]
       }

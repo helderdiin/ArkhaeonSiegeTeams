@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=0.35-guild-comps" />
+    <link rel="stylesheet" href="./styles.css?v=0.35-team-fit" />
   </head>
   <body>
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -209,22 +209,32 @@
           <div class="swex-analysis-grid">
             <section class="swex-guild-comps" id="swexGuildDefenses" aria-labelledby="guildDefensesTitle" hidden>
               <header class="rune-review-heading"><h2 id="guildDefensesTitle" tabindex="-1">Defesas indicadas</h2>
-                <p>Confira a box e os conflitos com as defesas salvas.</p></header>
+                <p>Veja quais trios têm as cópias e as runas para montar.</p></header>
               <p class="rune-review-status" data-guild-status role="status"></p>
+              <div class="guild-fit-panel" data-guild-fit-panel hidden>
+                <h3>Para montar nesta conta</h3>
+                <p class="rune-review-status" data-guild-fit-status role="status"></p>
+                <div class="guild-fit-list" data-guild-fit></div>
+              </div>
               <div data-guild-results></div>
             </section>
 
             <section class="swex-guild-comps" id="swexGuildAttacks" aria-labelledby="guildAttacksTitle" hidden>
               <header class="rune-review-heading"><h2 id="guildAttacksTitle" tabindex="-1">Pré-sets de ataque</h2>
-                <p>Veja quais trios do guia você consegue preparar.</p></header>
+                <p>Veja quais trios suas runas conseguem montar e contra quem usar.</p></header>
               <p class="rune-review-status" data-guild-status role="status"></p>
+              <div class="guild-fit-panel" data-guild-fit-panel hidden>
+                <h3>Para salvar nesta conta</h3>
+                <p class="rune-review-status" data-guild-fit-status role="status"></p>
+                <div class="guild-fit-list" data-guild-fit></div>
+              </div>
               <div data-guild-results></div>
             </section>
 
             <section class="swex-rune-review" id="swexRuneReview" aria-labelledby="swexRuneReviewTitle" hidden>
               <header class="rune-review-heading">
                 <h2 id="swexRuneReviewTitle" tabindex="-1">Força dos sets de runas</h2>
-                <p>Veja quais builds o seu inventário consegue montar para o Siege.</p>
+                <p>Compare suas builds pela régua provisória da guilda para G2.</p>
               </header>
               <p class="rune-review-status" id="swexRuneReviewStatus" role="status" hidden></p>
               <div id="swexRuneReviewResults"></div>
@@ -382,6 +392,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase-config.js"></script>
     <script src="./supabase-store.js?v=0.35"></script>
-    <script type="module" src="./app.js?v=0.35-guild-comps"></script>
+    <script type="module" src="./app.js?v=0.35-team-fit"></script>
   </body>
 </html>

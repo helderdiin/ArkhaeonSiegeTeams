@@ -119,8 +119,7 @@ function addSetBonus(stats, base, set, count = 1) {
 export function inspectRuneLoadout(unit, runeIds, runesById) {
   const runes = [...new Set(runeIds)].map((id) => runesById[id]).filter(Boolean);
   const equipped = new Set(runes.map((rune) => rune.slot_no).filter((slot) => slotOrder.includes(slot))).size;
-  const raw = unit.baseStats ?? {};
-  const base = [raw.con * 15, raw.atk, raw.def, raw.spd, raw.critical_rate, raw.critical_damage, raw.resist, raw.accuracy];
+  const base = unitRuneBase(unit);
   if (equipped !== slotOrder.length || runes.length !== equipped || !base.every(Number.isFinite)) return { equipped, stats: null, sets: [], uncertainSet: false };
 
   const counts = new Map();
@@ -144,6 +143,11 @@ export function inspectRuneLoadout(unit, runeIds, runesById) {
     return [key, { total: value, bonus: value - base[index] }];
   }));
   return { equipped, stats, sets, uncertainSet };
+}
+
+function unitRuneBase(unit) {
+  const raw = unit.baseStats ?? {};
+  return [raw.con * 15, raw.atk, raw.def, raw.spd, raw.critical_rate, raw.critical_damage, raw.resist, raw.accuracy];
 }
 
 function assess(stats, goals, scoring) {
@@ -208,7 +212,7 @@ function keepCandidate(buckets, candidate) {
   if (bucket.length > beamWidth) bucket.pop();
 }
 
-function findBuild(role, combination, excluded = new Set()) {
+function searchBuilds(role, combination, excluded, limit = 1, maxSpeed = Infinity) {
   const counts = new Map();
   const initial = Array(statKeys.length).fill(0);
   for (const set of combination) {
@@ -229,6 +233,7 @@ function findBuild(role, combination, excluded = new Set()) {
           const remaining = [...state.remaining];
           remaining[index]--;
           const stats = state.stats.map((value, stat) => value + entry.stats[stat]);
+          if (displayedStat("spd", role.base[3] + stats[3]) > maxSpeed) continue;
           const { rank } = assess(stats, role.goals, role.scoring);
           keepCandidate(buckets, {
             stats, remaining, rank,
@@ -238,15 +243,19 @@ function findBuild(role, combination, excluded = new Set()) {
       });
     }
     states = [...buckets.values()].flat();
-    if (!states.length) return null;
+    if (!states.length) return [];
   }
+  return states.sort((a, b) => b.rank - a.rank).slice(0, limit).map((state) => describeBuild(role, state, combination));
+}
 
-  const chosen = states.reduce((best, current) => current.rank > best.rank ? current : best);
+function describeBuild(role, chosen, combination) {
   const bonuses = chosen.stats.map((value, index) => displayedStat(statKeys[index], value + (index < 4 ? 0 : role.base[index])));
   const roundedGoals = role.goals.map((goal) => ({ ...goal, base: 0 }));
   const { quality } = assess(bonuses, roundedGoals, role.scoring);
   return {
     quality,
+    sets: combination.map(({ name }) => name),
+    speed: role.base[3] + bonuses[3],
     stats: Object.fromEntries(statKeys.map((key, index) => [key, bonuses[index]])),
     runes: chosen.used.map(({ id, rune, stats }) => ({
       id, slot: rune.slot_no, set: setsById.get(rune.set_id)?.name ?? "Intangible",
@@ -255,14 +264,52 @@ function findBuild(role, combination, excluded = new Set()) {
   };
 }
 
-export function assessRuneSets(runesById, policy) {
-  const { scoring, profiles, assessments, minimumRuneLevel } = compilePolicy(policy);
-  const eligible = Object.entries(runesById).flatMap(([id, rune]) => (
+function findBuild(role, combination, excluded = new Set()) {
+  return searchBuilds(role, combination, excluded)[0] ?? null;
+}
+
+function eligibleRunes(runesById, minimumRuneLevel) {
+  return Object.entries(runesById).flatMap(([id, rune]) => (
     /^\d+$/.test(id) && rune && Number.isInteger(rune.upgrade_curr) && rune.upgrade_curr >= minimumRuneLevel
       && slotOrder.includes(rune.slot_no) && runeEffects[rune.main?.[0]]
       && Number.isFinite(rune.main[1]) && (setsById.has(rune.set_id) || rune.set_id === wildcard)
       ? [{ id, rune }] : []
   ));
+}
+
+export function createTeamRuneSearch(runesById, minimumRuneLevel) {
+  const eligible = eligibleRunes(runesById, minimumRuneLevel);
+  const prepared = new Map();
+  const scoring = { weakestGoalWeight: 0.45, marginWeight: 0.1, marginLimit: 0.25 };
+
+  return function search(unit, role, excluded, maxSpeed) {
+    const base = unitRuneBase(unit);
+    if (!base.every(Number.isFinite)) return [];
+    const key = `${role.key}:${base.join(":")}`;
+    if (!prepared.has(key)) {
+      prepared.set(key, prepareRole({ base, goals: role.goals, scoring }, eligible));
+    }
+    const options = role.combinations.flatMap((names) => searchBuilds(
+      prepared.get(key), names.map((name) => setsByName.get(name)), excluded, 3, maxSpeed,
+    ));
+    const seen = new Set();
+    return options.sort((a, b) => b.quality - a.quality).filter(({ runes, stats }) => {
+      if (role.goals.some(({ stat, floor }) => stats[stat] < floor)) return false;
+      const ids = runes.map(({ id }) => id).join(":");
+      if (seen.has(ids)) return false;
+      seen.add(ids);
+      return true;
+    }).slice(0, 6);
+  };
+}
+
+export function isRuneCombination(names) {
+  return Array.isArray(names) && names.reduce((total, name) => total + (setsByName.get(name)?.pieces ?? NaN), 0) === slotOrder.length;
+}
+
+export function assessRuneSets(runesById, policy) {
+  const { scoring, profiles, assessments, minimumRuneLevel } = compilePolicy(policy);
+  const eligible = eligibleRunes(runesById, minimumRuneLevel);
   const inventory = new Map();
   for (const { rune } of eligible) inventory.set(rune.set_id, (inventory.get(rune.set_id) ?? 0) + 1);
   const roles = new Map();

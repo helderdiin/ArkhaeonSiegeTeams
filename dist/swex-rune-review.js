@@ -12,7 +12,7 @@ function showStat(key, value) {
 function label(entry, bands) {
   if (!entry.best) return ["empty", "Sem build"];
   if (entry.score >= bands.strong) return ["strong", "Forte"];
-  if (entry.score >= bands.developing) return ["developing", "Em ajuste"];
+  if (entry.score >= bands.developing) return ["developing", "Mediano"];
   return ["limited", "Limitado"];
 }
 
@@ -78,7 +78,7 @@ export function createSwexRuneReview(section, escapeHtml) {
     const weight = scoring.secondBuildWeight;
     const margin = scoring.marginWeight
       ? ` A margem acima das metas de HP, ATK, DEF, SPD ou CD vale ${percent.format(scoring.marginWeight)} da nota da build e é limitada a ${percent.format(scoring.marginLimit)} por atributo.` : "";
-    scoreMethod.textContent = `As metas por função são provisórias. A meta menos atendida vale ${percent.format(scoring.weakestGoalWeight)} do componente de cumprimento.${margin}`;
+    scoreMethod.textContent = `Usamos metas internas provisórias para G2. A meta menos atendida vale ${percent.format(scoring.weakestGoalWeight)} do componente de cumprimento.${margin}`;
     depthMethod.textContent = `A primeira build vale ${percent.format(1 - weight)} da nota do set. A segunda usa outras seis runas da mesma combinação e vale ${percent.format(weight)}. Cada set é avaliado de forma independente.`;
     searchMethod.textContent = `A busca é aproximada e usa a primeira combinação de referência que fecha. Considera runas +${minimumRuneLevel} ou melhores, equipadas ou no inventário, com os grinds já aplicados e até uma Intangible por build. As peças podem precisar ser realocadas.`;
     method.hidden = false;
@@ -106,7 +106,7 @@ export function createSwexRuneReview(section, escapeHtml) {
       section.setAttribute("aria-busy", "true");
       report("Procurando builds com as suas runas…");
       try {
-        const task = new Worker(new URL("./rune-assessment-worker.js?v=policy", import.meta.url), { type: "module" });
+        const task = new Worker(new URL("./rune-assessment-worker.js?v=g2", import.meta.url), { type: "module" });
         worker = task;
         task.addEventListener("error", () => { if (worker === task) fail(); });
         task.addEventListener("message", ({ data }) => {

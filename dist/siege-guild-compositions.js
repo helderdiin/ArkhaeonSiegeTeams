@@ -101,7 +101,8 @@ export function compareGuildCompositions(profile, knowledge) {
       const otherDeck = selected && defense ? deckByUnit.get(selected.unit.id) : undefined;
       return { name: slot.name, portrait: slot.portrait, available: available.length, eligible: eligible.length, maxed: maxed.length,
         level: selected?.unit.unit_level, stars: selected?.unit.class, gear: selected?.gear,
-        conflictingDeck: otherDeck && otherDeck !== exact ? deckNumbers.get(otherDeck) : null };
+        conflictingDeck: otherDeck && otherDeck !== exact ? deckNumbers.get(otherDeck) : null,
+        fitUnits: defense ? maxed.filter((unit) => exact ? exact.unitIds.includes(unit.id) : !deckByUnit.has(unit.id)) : maxed };
     });
     const owned = cards.filter((slot) => slot.eligible).length;
     const built = cards.filter((slot) => slot.level === 40 && slot.stars === 6).length;

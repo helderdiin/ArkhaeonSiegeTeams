@@ -1,4 +1,4 @@
-import { assessRuneSets } from "./rune-assessment.js?v=policy";
+import { assessRuneSets } from "./rune-assessment.js?v=g2";
 
 self.addEventListener("message", async ({ data }) => {
   try {

@@ -1,7 +1,7 @@
 import { readStoredSwexProfile, readSwexFile, swexProfileKey } from "./swex-profile.js?v=nick";
 import { createSiegeDupeView } from "./swex-dupes.js?v=active";
-import { createSwexRuneReview } from "./swex-rune-review.js?v=policy";
-import { createGuildCompositionViews } from "./swex-guild-compositions.js";
+import { createSwexRuneReview } from "./swex-rune-review.js?v=g2";
+import { createGuildCompositionViews } from "./swex-guild-compositions.js?v=team-fit";
 
 const formatNumber = new Intl.NumberFormat("pt-BR");
 const formatDate = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });

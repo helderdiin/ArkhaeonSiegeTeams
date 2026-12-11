@@ -1242,6 +1242,17 @@ main { width: min(1180px, calc(100% - 48px)); }
 .swex-account-sections button:hover { background: #223b40; }
 .swex-account-sections button:focus-visible, .swex-analysis-grid h2:focus-visible { outline: 2px solid #e49473; outline-offset: 2px; }
 .swex-guild-comps { margin-top: 36px; scroll-margin-top: 96px; }
+.guild-fit-panel { margin: 0 0 12px; }
+.guild-fit-panel h3 { margin: 12px 0 4px; font-size: 15px; color: #e5f0eb; }
+.guild-fit-list:not(:empty) { border: 1px solid #537e72; border-radius: 12px; overflow: hidden; background: #192b2f; }
+.guild-fit-list > .guild-comp-entry:first-child { border-top: 0; }
+.guild-fit-list .guild-comp-body h4 { margin: 0 0 8px; font-size: 14px; }
+.guild-fit-builds, .guild-fit-runes ul { margin: 0; padding: 0; list-style: none; }
+.guild-fit-builds > li { padding: 8px 0 2px; border-top: 1px solid #365158; }
+.guild-fit-builds .guild-fit-runes summary { min-height: 36px; padding-block: 6px; font-size: 12px; color: #b5dace; }
+.guild-fit-runes li { padding: 3px; overflow-wrap: anywhere; }
+.guild-fit-runes li small { color: #bdc9c9; }
+.guild-full-guide > summary { min-height: 44px; padding: 12px 2px; cursor: pointer; color: #b5dace; font-size: 13px; font-weight: 700; }
 .guild-tower-group { border: 1px solid #456168; border-radius: 12px; background: #192b2f; overflow: hidden; }
 .guild-tower-group + .guild-tower-group { margin-top: 12px; }
 .guild-tower-group h3 { margin: 0; padding: 9px 14px; color: #bdc9c9; background: #152529; font-size: 12px; }
