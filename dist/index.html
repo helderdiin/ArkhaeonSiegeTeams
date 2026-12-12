@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=0.35-cloud-inventory" />
+    <link rel="stylesheet" href="./styles.css?v=0.35-artifacts" />
   </head>
   <body>
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -226,6 +226,7 @@
             <button type="button" data-account-section="swexGuildDefenses">Defesas</button>
             <button type="button" data-account-section="swexGuildAttacks">Ataques</button>
             <button type="button" data-account-section="swexRuneReview">Sets de runas</button>
+            <button type="button" data-account-section="swexArtifactReview">Artefatos</button>
             <button type="button" data-account-section="swexDupes">Dupes</button>
           </nav>
 
@@ -297,6 +298,40 @@
                   <dl id="swexDupeMentions"></dl>
                 </details>
               </div>
+            </section>
+
+            <section class="swex-artifact-review" id="swexArtifactReview" aria-labelledby="swexArtifactTitle" hidden>
+              <header class="rune-review-heading">
+                <h2 id="swexArtifactTitle" tabindex="-1">Artefatos</h2>
+                <p>Compare a qualidade dos rolls e o encaixe por função.</p>
+              </header>
+              <p class="rune-review-status" data-artifact-status role="status"></p>
+              <div class="artifact-review-panel" data-artifact-panel>
+                <div class="artifact-filters">
+                  <label>Buscar peça <input type="search" data-artifact-search placeholder="ID, stat ou monstro"></label>
+                  <label>Categoria <select data-artifact-restriction><option value="">Todas</option></select></label>
+                  <label>Função <select data-artifact-role></select></label>
+                  <label>Ordenar por <select data-artifact-order><option value="fit">Encaixe</option><option value="rolls">Rolls</option></select></label>
+                </div>
+                <p class="artifact-count" data-artifact-count role="status"></p>
+                <div class="artifact-inventory-list" data-artifact-list></div>
+                <button class="button ghost artifact-more" type="button" data-artifact-more hidden></button>
+              </div>
+              <details class="rune-review-method artifact-saved" data-artifact-saved hidden>
+                <summary>Artefatos nos pré-sets salvos</summary>
+                <label>Escolha o pré-set <select data-artifact-deck></select></label>
+                <div data-artifact-saved-build></div>
+              </details>
+              <details class="rune-review-method" data-artifact-method hidden>
+                <summary>Como calculamos as notas</summary>
+                <ul>
+                  <li><strong>Rolls</strong> compara a soma das linhas com a referência de oito rolls máximos. A nota é para peças +15 com todos os efeitos reconhecidos.</li>
+                  <li><strong>Encaixe</strong> dá mais peso aos efeitos úteis para a função e considera o stat principal. Nas builds, variantes com metas de matchup ganham prioridades próprias.</li>
+                  <li data-artifact-bands></li>
+                </ul>
+                <p>A régua é provisória para G2. Os efeitos de artefato e as metas de matchup precisam ser conferidos em combate.</p>
+                <p><a href="https://www.swlens.io/guides/arti-lens">Arti Lens</a> · <a href="https://www.gacha.gg/summoners-war/mechanics">Referência de rolls</a></p>
+              </details>
             </section>
           </div>
         </section>
@@ -417,6 +452,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase-config.js"></script>
     <script src="./supabase-store.js?v=0.35"></script>
-    <script type="module" src="./app.js?v=0.35-cloud-inventory"></script>
+    <script type="module" src="./app.js?v=0.35-artifacts"></script>
   </body>
 </html>

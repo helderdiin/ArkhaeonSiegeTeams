@@ -6,6 +6,7 @@ import { detectEquivalentMonsterGroups } from "../lib/monster-equivalence.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const catalogPath = resolve(root, "dist/data/monsters.json");
+const artifactTypesPath = resolve(root, "dist/data/artifact-monster-types.json");
 const imageDirectory = resolve(root, "dist/assets/monsters");
 const apiRoot = "https://swarfarm.com/api/v2/monsters/";
 const imageRoot = "https://swarfarm.com/static/herders/images/monsters/";
@@ -128,6 +129,14 @@ const output = {
   monsters: deduplicated,
 };
 await writeFile(catalogPath, `${JSON.stringify(output, null, 2)}\n`);
+
+const archetypes = new Map([["Attack", 1], ["Defense", 2], ["HP", 3], ["Support", 4]]);
+const artifactTypes = Object.fromEntries([...Map.groupBy(remote, (monster) => monster.com2us_id)]
+  .flatMap(([id, forms]) => {
+    const types = new Set(forms.map(({ archetype }) => archetypes.get(archetype)).filter(Boolean));
+    return id && types.size === 1 ? [[id, [...types][0]]] : [];
+  }));
+await writeFile(artifactTypesPath, `${JSON.stringify(artifactTypes)}\n`);
 
 console.log(JSON.stringify({
   remoteRecords: remote.length,

@@ -1,5 +1,7 @@
-import { compareGuildCompositions, prepareGuildCompositions } from "./siege-guild-compositions.js?v=team-fit";
+import { compareGuildCompositions, prepareGuildCompositions } from "./siege-guild-compositions.js?v=artifacts";
 import { describeRuneForLookup, statLabels } from "./rune-assessment.js?v=rune-lookup";
+import { describeArtifact } from "./artifact-assessment.js?v=artifacts";
+import { createArtifactPresentation, equippedArtifactPair } from "./swex-artifact-review.js?v=artifacts";
 
 const number = new Intl.NumberFormat("pt-BR");
 const statusText = { met: "Confere", missed: "Difere", unknown: "A conferir" };
@@ -10,6 +12,7 @@ const bonusStats = new Set(["hp", "atk", "def", "spd"]);
 const formatStat = (key, value) => bonusStats.has(key) ? `+${number.format(value)}` : `${number.format(value)}%`;
 
 export function createGuildCompositionViews(sections, { escapeHtml, renderPortrait }) {
+  const artifactUI = createArtifactPresentation(escapeHtml);
   let profile = null;
   let knowledge = null;
   let loading = false;
@@ -29,6 +32,17 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
       <p>${cardStatus(card)}${card.conflictingDeck ? ` · Usado na defesa ${card.conflictingDeck}` : ""}</p>
       ${gear ? `<p>${source} · ${gear.equipped}/6 runas · ${gear.artifacts}/2 artefatos${gear.stats ? ` · ${gear.stats.spd.total} SPD${gear.sets.length ? ` · ${gear.sets.join(" + ")}` : ""}` : ""}</p>` : ""}
     </div></li>`;
+  }
+
+  function recordedArtifacts(cards) {
+    const slots = cards.filter(({ gear }) => gear).map(({ name, gear }) => ({
+      name, artifactIds: equippedArtifactPair(gear.artifactIds, profile.artifactsById),
+    }));
+    const count = slots.flatMap(({ artifactIds }) => artifactIds).filter(Boolean).length;
+    if (!count) return "";
+    return `<details class="guild-fit-artifacts"><summary>Artefatos equipados · ${count}/${slots.length * 2}</summary>
+      ${artifactUI.loadouts(slots, (id) => artifactUI.card(describeArtifact(profile.artifactsById[id]), id))}
+    </details>`;
   }
 
   function guideNotes(entry) {
@@ -83,7 +97,24 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
     </li>`;
   }
 
-  function fitDetails(entry, fit, defense) {
+  function suggestedArtifacts(entry, fit, slots, defense, data) {
+    if (data.artifactError) return '<p class="guild-comp-muted">A análise de artefatos está indisponível.</p>';
+    const builds = slots.map((slot) => {
+      const { role, targets, pieces, focus } = fit.builds[slot].artifacts;
+      return { name: entry.cards[slot].name, role: data.artifactRoles[role], targets, artifactIds: pieces, focus };
+    });
+    const count = builds.flatMap(({ artifactIds }) => artifactIds).filter(Boolean).length;
+    const gaps = builds.flatMap(({ targets }) => targets).filter((line) => line.value < line.target).length;
+    return `<details class="guild-fit-artifacts"><summary>Artefatos sugeridos · ${count}/${slots.length * 2}${gaps ? ` · ${gaps} abaixo da meta` : ""}</summary>
+      ${fit.artifactThreat ? `<p class="guild-comp-muted">Contra ${escapeHtml(fit.artifactThreat)} · Metas provisórias. Valide a sobrevivência em amistoso.</p>` : ""}
+      ${artifactUI.loadouts(builds, (piece, focus) => artifactUI.card(describeArtifact(profile.artifactsById[piece.id]), piece.id, {
+        scores: piece, policy: { bands: data.artifactBands }, focus,
+      }))}
+      <p class="guild-comp-muted">${defense ? "Peças reservadas em outras defesas ficam fora desta build." : "Você pode reaproveitar peças entre pré-sets de ataque."}</p>
+    </details>`;
+  }
+
+  function fitDetails(entry, fit, defense, data) {
     const [chain] = fit.speedOrder;
     const orderedList = fit.speedOrder.length === 1 && chain.length === fit.builds.length;
     const slots = orderedList ? chain : fit.builds.map((_, slot) => slot);
@@ -112,8 +143,9 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
           <ol>${build.runes.map(runeLookupRow).join("")}</ol>
         </details>`;
         }).join("")}
-        <p class="guild-comp-muted">Valide em amistoso com leads e artefatos.${defense ? "" : " Você pode reaproveitar runas entre pré-sets de ataque."}</p>
-      </details>`;
+        <p class="guild-comp-muted">Stats de runas. Confira a build completa em amistoso.${defense ? "" : " Você pode reaproveitar runas entre pré-sets de ataque."}</p>
+      </details>
+      ${suggestedArtifacts(entry, fit, slots, defense, data)}`;
   }
 
   function retentionText(entry) {
@@ -122,7 +154,7 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
     return retention.length ? `<p class="guild-comp-muted">Retenção ${escapeHtml(knowledge.retentionSeason)} · ${retention.join(" · ")}</p>` : "";
   }
 
-  function recommendationRow(entry, fit, defense) {
+  function recommendationRow(entry, fit, defense, data) {
     const trial = !defense && (fit.trialFirst || entry.trialFirst);
     const state = entry.savedDeck ? `Ajustar defesa ${entry.savedDeck}` : trial ? "Amistoso primeiro" : "";
     const metadata = [labels[entry.tower], fit.matchup ? `Contra ${fit.matchup}` : fitTypes[fit.type]];
@@ -135,7 +167,7 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
           <small>${metadata.map(escapeHtml).join(" · ")}${state ? ` · <span class="${trial ? "guild-fit-trial" : "guild-fit-saved"}">${state}</span>` : ""}</small></span>
       </summary>
       <div class="guild-comp-body">
-        ${fitDetails(entry, fit, defense)}
+        ${fitDetails(entry, fit, defense, data)}
         ${notes ? `<details class="guild-fit-context"><summary>Guia do trio</summary>${notes}</details>` : ""}
       </div>
     </details>`;
@@ -152,6 +184,7 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
         <span class="guild-comp-tag ${category}">${status}</span></summary>
       <div class="guild-comp-body">
         <ul class="guild-comp-roster">${entry.cards.map(slotDetails).join("")}</ul>
+        ${recordedArtifacts(entry.cards)}
         ${entry.summary ? `<p>${escapeHtml(entry.summary)}</p>` : ""}
         ${retentionText(entry)}
         ${entry.checks.length ? `<h5>Conferência da build registrada</h5><ul class="guild-build-checks">${entry.checks.map((check) => `<li><strong>${statusText[check.state]}</strong> · ${escapeHtml(check.label)} (${escapeHtml(check.detail)})</li>`).join("")}</ul><p class="guild-comp-muted">Valide a ordem em combate com leads e artefatos.</p>` : ""}
@@ -196,9 +229,9 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
       if (!entries?.length) return;
       const byId = new Map(entries.map((entry) => [entry.id, entry]));
       fitList.setAttribute("aria-busy", "true");
-      fitStatus.textContent = "Montando os trios com as runas do export…";
+      fitStatus.textContent = "Montando os trios com o inventário do export…";
       try {
-        const task = new Worker(new URL("./siege-team-fit-worker.js?v=team-fit", import.meta.url), { type: "module" });
+        const task = new Worker(new URL("./siege-team-fit-worker.js?v=artifacts", import.meta.url), { type: "module" });
         worker = task;
         task.addEventListener("error", () => { if (worker === task) fail(); });
         task.addEventListener("message", ({ data }) => {
@@ -213,17 +246,19 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
           }
           fitCount.textContent = `${data.picks.length} ${data.picks.length === 1 ? "sugestão" : "sugestões"}`;
           fitStatus.textContent = "";
-          fitList.innerHTML = data.picks.map(({ id, fit }) => recommendationRow(byId.get(id), fit, defense)).join("");
+          fitList.innerHTML = data.picks.map(({ id, fit }) => recommendationRow(byId.get(id), fit, defense, data)).join("");
         });
         task.postMessage({
           kind,
           entries: entries.map(({ id, tier, savedDeck, trialFirst, cards, runeFit, slots, collaborative }) => ({
             id, tier, savedDeck, runeFit, trialFirst,
-            cards: cards.map(({ fitUnits }) => ({ fitUnits: fitUnits.map(({ id, baseStats }) => ({ id, baseStats })) })),
+            cards: cards.map(({ fitUnits }) => ({ fitUnits: fitUnits.map(({ id, baseStats, masterId, attribute, class: stars, artifactIds }) =>
+              ({ id, baseStats, masterId, attribute, class: stars, artifactIds })) })),
             slots: slots.map(({ monsterId }) => ({ monsterId })),
             collaborative: collaborative.map(({ counterId, status }) => ({ counterId, status })),
           })),
           runes: profile.runesById,
+          inventory: profile.artifactsById,
           decks: defense ? profile.siegeDefenses ?? [] : [],
         });
       } catch {

@@ -1,4 +1,4 @@
-import { sanitizeSwexInventory } from "./swex-profile.js?v=cloud-inventory";
+import { sanitizeSwexInventory } from "./swex-profile.js?v=deck-presets";
 
 const messages = {
   account_not_linked: "Peça à liderança para vincular este ID à sua conta de sincronização.",

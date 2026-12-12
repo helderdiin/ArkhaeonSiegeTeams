@@ -18,7 +18,7 @@ function compileRole(spec, settings, provisionalFloor, key) {
   const goals = targets.map(([stat, target]) => ({
     stat, target, floor: Math.max(Math.ceil(target * provisionalFloor), minimums[stat] ?? 0), weight: 1 / targets.length,
   }));
-  return { key: typeof spec === "string" ? profileId : key, goals, combinations };
+  return { key: typeof spec === "string" ? profileId : key, profileId, goals, combinations };
 }
 
 function compilePlans(entry, settings) {
@@ -56,7 +56,7 @@ function compilePlans(entry, settings) {
 function gradeSlot(build, role, unitId) {
   const checks = role.goals.map(({ stat, floor, target }) => ({ stat, floor, target, actual: build.stats[stat] }));
   const coverage = checks.reduce((sum, { actual, target }) => sum + Math.min(1, actual / target), 0) / checks.length;
-  return { ...build, unitId, checks, coverage };
+  return { ...build, unitId, checks, coverage, artifactRole: role.profileId };
 }
 
 function teamQuality(builds) {
@@ -84,7 +84,7 @@ function matchPlan(plan, units, blocked, search, minimumCoverage) {
   }
   const best = states.find(({ builds }) => builds.reduce((sum, slot) => sum + slot.coverage, 0) / builds.length >= minimumCoverage);
   return best ? {
-    type: plan.type, name: plan.name, speedOrder: plan.speedOrder ?? [], builds: best.builds, quality: best.quality,
+    planId: plan.id, type: plan.type, name: plan.name, speedOrder: plan.speedOrder ?? [], builds: best.builds, quality: best.quality,
     matchup: plan.matchup, condition: plan.condition, trialFirst: plan.trialFirst === true, referenceId: plan.referenceId,
   } : null;
 }

@@ -82,7 +82,8 @@ export function compareGuildCompositions(profile, knowledge) {
     const equipment = deck?.equipment.find(({ unitId }) => unitId === unit.id);
     const runeIds = equipment?.runeIds ?? unit.runeIds ?? [];
     const artifactIds = equipment?.artifactIds ?? unit.artifactIds ?? [];
-    return { ...inspectRuneLoadout(unit, runeIds, profile.runesById), artifacts: artifactIds.filter((id) => profile.artifactsById[id]).length,
+    const knownArtifactIds = artifactIds.filter((id) => profile.artifactsById[id]);
+    return { ...inspectRuneLoadout(unit, runeIds, profile.runesById), artifacts: knownArtifactIds.length, artifactIds: knownArtifactIds,
       fromDeck: equipment ? deckNumbers.get(deck) : null };
   };
 

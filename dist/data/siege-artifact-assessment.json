@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "minimumLevel": 15,
+  "rollBudget": 8,
+  "fitTarget": 5.8,
+  "targetWeight": 1.4,
+  "targetBonus": 1.8,
+  "bands": { "strong": 4, "developing": 3 },
+  "defaultRole": "bruiser",
+  "roles": {
+    "tank": {
+      "label": "Tanque",
+      "main": { "HP": 0.45, "DEF": 0.35 },
+      "weights": { "201": 0.65, "203": 0.25, "205": 0.55, "206": 0.45, "213": 0.55, "214": 1, "215": 0.2, "226": 0.45, "305": 0.75, "306": 0.75, "307": 0.75, "308": 0.75, "309": 0.75 }
+    },
+    "support": {
+      "label": "Suporte",
+      "main": { "HP": 0.45, "DEF": 0.3 },
+      "weights": { "202": 0.35, "203": 0.3, "206": 0.65, "213": 0.45, "214": 0.85, "305": 0.65, "306": 0.65, "307": 0.65, "308": 0.65, "309": 0.65, "404": 0.55, "405": 0.7, "406": 0.85 }
+    },
+    "control": {
+      "label": "Controle",
+      "main": { "HP": 0.35, "DEF": 0.25 },
+      "weights": { "202": 0.3, "203": 0.3, "206": 0.7, "214": 0.55, "218": 0.45, "219": 0.4, "220": 0.35, "221": 0.65, "305": 0.5, "306": 0.5, "307": 0.5, "308": 0.5, "309": 0.5, "407": 0.6, "408": 0.85, "409": 0.85 }
+    },
+    "damage": {
+      "label": "Dano crítico",
+      "main": { "ATK": 0.45, "HP": 0.15 },
+      "weights": { "200": 0.35, "204": 0.55, "215": 0.25, "218": 0.45, "219": 0.7, "220": 0.2, "221": 0.6, "222": 0.85, "223": 0.55, "224": 0.55, "226": 0.45, "300": 0.7, "301": 0.7, "302": 0.7, "303": 0.7, "304": 0.7, "400": 0.45, "401": 0.75, "402": 0.9, "410": 0.9, "411": 0.85 }
+    },
+    "bruiser": {
+      "label": "Bruiser",
+      "main": { "HP": 0.4, "DEF": 0.25, "ATK": 0.15 },
+      "weights": { "206": 0.45, "214": 0.8, "215": 0.55, "218": 0.8, "219": 0.5, "220": 0.4, "221": 0.65, "225": 0.4, "305": 0.6, "306": 0.6, "307": 0.6, "308": 0.6, "309": 0.6, "407": 0.45, "408": 0.5, "409": 0.5 }
+    },
+    "bomb": {
+      "label": "Bombas",
+      "main": { "ATK": 0.5, "HP": 0.25, "DEF": 0.15 },
+      "weights": { "204": 0.65, "206": 0.45, "210": 1.4, "214": 0.55, "226": 0.6, "305": 0.55, "306": 0.55, "307": 0.55, "308": 0.55, "309": 0.55, "407": 0.4, "408": 0.75, "409": 0.75 }
+    }
+  },
+  "runeRoles": {
+    "swift": "control", "swift-support": "support", "strip": "control", "sustain": "support",
+    "control-destroy": "control", "sustain-destroy": "bruiser", "shield-tank": "tank", "hp-pressure": "bruiser",
+    "pressure": "bruiser", "crit": "damage", "violent-crit": "damage", "violent-hp-crit": "damage",
+    "shumar-trap": "damage", "guard-odin": "damage", "martina-destroy": "bruiser",
+    "res-cleanse": "support", "hp-def": "tank", "swift-boost": "support", "fast-setup": "control",
+    "swift-def": "control", "swift-burst": "damage", "cleave-damage": "damage", "def-snipe": "damage",
+    "control-def": "control", "anti-burst": "tank", "bomb": "bomb"
+  },
+  "plans": {
+    "defense-fiona-vigor-chamomile": {
+      "tank": {
+        "threat": "Lushen",
+        "targets": { "307": 12, "214": 6 },
+        "slots": { "1": { "weights": { "408": 0.1, "409": 0.8 } } }
+      }
+    },
+    "defense-mihyang-cichlid-hraesvelg": {
+      "speed": { "slots": { "1": { "weights": { "409": 1.25 } } } },
+      "rotation-2": { "slots": { "1": { "weights": { "409": 1.25 } } } }
+    },
+    "defense-morris-rex-shumar-dark": {
+      "tank-2": { "slots": { "2": { "weights": { "306": 1.35, "214": 1.1, "401": 1.15 } } } }
+    },
+    "defense-solveig-adriana-odin": {
+      "tank-2": { "slots": { "2": { "main": { "DEF": 0.65 }, "weights": { "307": 1.35, "214": 1.1 } } } }
+    },
+    "defense-fiona-eshir-deborah": {
+      "tank": {
+        "threat": "Lushen",
+        "targets": { "307": 12, "214": 6 },
+        "slots": { "1": { "main": { "HP": 0.55, "ATK": 0.1 }, "weights": { "218": 1.05, "410": 1.15 } } }
+      }
+    },
+    "attack-delphoi-olivia-roid": {
+      "tank": { "slots": { "0": { "weights": { "404": 0, "405": 0, "406": 1.15 } } } }
+    },
+    "attack-henrik-riley-haegang": {
+      "tank": {
+        "slots": {
+          "0": { "weights": { "306": 1.2, "408": 1.15 } },
+          "1": { "weights": { "306": 1.2, "405": 0, "406": 1.2 } },
+          "2": { "role": "control", "weights": { "309": 1.2, "408": 1.15 } }
+        }
+      },
+      "tank-2": {
+        "slots": {
+          "0": { "weights": { "306": 1.2, "408": 1.15 } },
+          "1": { "weights": { "306": 1.2, "404": 1, "405": 0, "406": 1.2 } },
+          "2": { "role": "control", "weights": { "306": 1.2, "408": 1.15 } }
+        }
+      }
+    },
+    "attack-night-fang-fire-racuni-black-tortoise-champion": {
+      "tank": {
+        "slots": {
+          "0": { "weights": { "306": 1.2, "406": 1.1 } },
+          "1": { "weights": { "306": 1.2, "406": 1.2 } },
+          "2": { "weights": { "305": 1.2, "408": 1.15 } }
+        }
+      }
+    },
+    "attack-ashour-racuni-kumar": {
+      "tank": {
+        "slots": {
+          "0": { "role": "control", "weights": { "306": 1.2, "408": 1.15 } },
+          "1": { "weights": { "306": 1.2, "406": 1.2 } },
+          "2": { "role": "bruiser", "weights": { "306": 1.2, "400": 1.15 } }
+        }
+      }
+    },
+    "attack-mirinae-dova-lushen": {
+      "cleave": { "slots": { "2": { "weights": { "400": 0.15, "401": 0.35, "410": 1.4, "411": 0.45 } } } }
+    }
+  }
+}

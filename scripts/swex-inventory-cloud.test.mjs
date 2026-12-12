@@ -81,6 +81,59 @@ function createFixture() {
 
 const gzip = (payload) => gzipSync(JSON.stringify(payload));
 
+test("preserva itens e pré-sets registrados no backup, incluindo equipamento por cópia do monstro", async () => {
+  const artifact = { rid: 25, type: 1, attribute: 2, level: 15, pri_effect: [1, 1500, 0, 0, 0], sec_effects: [[120, 12, 0, 0, 0]] };
+  const relic = { rid: 33, type: 2, upgrade_curr: 7, durability: 30, pri_effect: [1, 100], sec_effect: [14, 8, 0] };
+  const unit = (id) => ({ unit_id: id, unit_master_id: 111, artifacts: id === 12 ? [artifact] : [], relics: [relic] });
+  const equip = { unit_id: 12, rune_id_list: [567, 0], artifact_id_list: [25, 34] };
+  const raw = {
+    wizard_info: { wizard_id: 12345, wizard_name: "Jogador" },
+    unit_list: [unit(12), unit(13)],
+    artifacts: [{ ...artifact, rid: 26 }], relics: [relic],
+    guildsiege_defense_deck_unit_list: { 45: { deck_id: 45, unit_id_list: [12, 13, 0] } },
+    guildsiege_defense_deck_equip_list: { 45: { deck_id: 45, equip: [equip] } },
+    deck_list: [
+      { deck_type: 2, deck_seq: 1, unit_id_list: [13, 0, 12], leader_unit_id: 12, equip: [equip], session_key: "drop" },
+      { deck_type: 1, deck_seq: 1, unit_id_list: [13], leader_unit_id: 0 },
+      { deck_type: 2, deck_seq: 2, unit_id_list: [12], leader_unit_id: 12, equip: [] },
+    ],
+    deck_recent_list: [{ deck_type: 2, deck_seq: 9, unit_id_list: [12] }],
+  };
+  const normalized = normalizeSwexProfile(raw);
+  const linked = { unitId: 12, runeIds: [567, null], artifactIds: [25, 34] };
+  assert.deepEqual(normalized.deckPresets, [
+    { deckType: 2, sequence: 1, unitIds: [13, null, 12], leaderUnitId: 12, equipment: [linked] },
+    { deckType: 1, sequence: 1, unitIds: [13], leaderUnitId: null },
+    { deckType: 2, sequence: 2, unitIds: [12], leaderUnitId: 12, equipment: [] },
+  ]);
+  assert.deepEqual(normalized.siegeDefenses, [{ deckId: 45, unitIds: [12, 13, null], equipment: [linked] }]);
+  assert.deepEqual(normalized.monstersById[12].artifactIds, [25]);
+  assert.deepEqual(normalized.monstersById[12].relicIds, [33]);
+  assert.deepEqual(normalized.monstersById[13].relicIds, [33]);
+
+  // Simulate input bypassing the browser's allowlist to exercise the Edge Function's validation too.
+  normalized.deckPresets[0].equipment[0].session_key = "drop";
+  const store = createFixture();
+  const saved = await store.call({ body: gzip(normalized) });
+  assert.equal((await saved.json()).result, "saved");
+  const response = await store.call({ wizardId: 12345 });
+  const restored = JSON.parse(gunzipSync(Buffer.from(await response.arrayBuffer())));
+  assert.deepEqual(restored.artifactsById[25].substats, artifact.sec_effects);
+  assert.ok(restored.artifactsById[26]);
+  assert.deepEqual(restored.relicsById[33].secondary, relic.sec_effect);
+  assert.deepEqual(restored.monstersById[13].relicIds, [33]);
+  assert.deepEqual(restored.deckPresets[0].equipment[0], linked);
+  assert.equal(restored.deckPresets.length, 3);
+  assert.doesNotMatch(JSON.stringify(restored), /session_key|drop/);
+});
+
+test("distingue export sem lista de pré-sets de export com lista vazia", () => {
+  const raw = { wizard_info: { wizard_id: 12345, wizard_name: "Jogador" }, unit_list: [] };
+  assert.equal(Object.hasOwn(sanitizeSwexInventory(profile), "deckPresets"), false);
+  assert.equal(Object.hasOwn(normalizeSwexProfile(raw), "deckPresets"), false);
+  assert.deepEqual(sanitizeSwexInventory(normalizeSwexProfile({ ...raw, deck_list: {} })).deckPresets, []);
+});
+
 test("normaliza a data de captura e filtra chaves de sessão até em objetos internos", () => {
   const raw = { wizard_info: { wizard_id: 12345, wizard_name: "Jogador", session_key: "private" }, unit_list: [],
     tvalue: Date.parse(newer) / 1000, session_key: "private" };

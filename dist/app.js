@@ -1,5 +1,5 @@
-import { createSwexAccountView } from "./swex-account.js?v=cloud-inventory";
-import { readStoredSwexProfile, readSwexFile, storeSwexProfile, swexProfileKey } from "./swex-profile.js?v=cloud-inventory";
+import { createSwexAccountView } from "./swex-account.js?v=artifacts";
+import { readStoredSwexProfile, readSwexFile, storeSwexProfile, swexProfileKey } from "./swex-profile.js?v=deck-presets";
 
 const STORAGE_KEYS = {
   user: "oxytocin-siege-user",

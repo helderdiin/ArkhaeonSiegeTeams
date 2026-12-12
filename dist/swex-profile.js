@@ -112,18 +112,46 @@ function readRtaAssignments(rows, itemIdField, extraFields = []) {
   });
 }
 
+const itemIds = (list) => asRows(list).map(gameId);
+const isList = (list) => Array.isArray(list) || isRecord(list);
+
+function readDeckEquipment(loadout) {
+  return records(loadout).flatMap((row) => {
+    const unitId = gameId(row.unit_id ?? row.unitId);
+    if (!unitId) return [];
+    const relicIds = row.relic_id_list ?? row.relicIds;
+    return [{
+      unitId,
+      runeIds: itemIds(row.rune_id_list ?? row.runeIds),
+      artifactIds: itemIds(row.artifact_id_list ?? row.artifactIds),
+      ...(isList(relicIds) ? { relicIds: itemIds(relicIds) } : {}),
+    }];
+  });
+}
+
+function readDeckPresets(decks) {
+  if (!isList(decks)) return undefined;
+  return records(decks).flatMap((deck) => {
+    const deckType = gameId(deck.deck_type ?? deck.deckType);
+    const sequence = deck.deck_seq ?? deck.sequence;
+    if (!deckType || !Number.isSafeInteger(sequence) || sequence < 0) return [];
+    const equipment = deck.equip ?? deck.equipment;
+    return [{
+      deckType, sequence,
+      leaderUnitId: gameId(deck.leader_unit_id ?? deck.leaderUnitId),
+      unitIds: itemIds(deck.unit_id_list ?? deck.unitIds),
+      ...(isList(equipment) ? { equipment: readDeckEquipment(equipment) } : {}),
+    }];
+  });
+}
+
 function readSiegeDefenses(compositions, loadouts) {
   const byDeckId = new Map(records(loadouts).map((deck) => [gameId(deck.deck_id), deck.equip]));
   return records(compositions).flatMap((deck) => {
     const deckId = gameId(deck.deck_id);
     if (!deckId) return [];
 
-    const equipment = records(byDeckId.get(deckId)).flatMap((row) => {
-      const unitId = gameId(row.unit_id);
-      if (!unitId) return [];
-      return [{ unitId, runeIds: asRows(row.rune_id_list).map(gameId), artifactIds: asRows(row.artifact_id_list).map(gameId) }];
-    });
-    return [{ deckId, unitIds: asRows(deck.unit_id_list).map(gameId), equipment }];
+    return [{ deckId, unitIds: itemIds(deck.unit_id_list), equipment: readDeckEquipment(byDeckId.get(deckId)) }];
   });
 }
 
@@ -150,7 +178,7 @@ export function sanitizeSwexInventory(profile) {
   const readTable = (table, read) => Object.fromEntries(Object.entries(table ?? {}).flatMap(([key, item]) =>
     gameId(key) && isRecord(item) ? [[key, read(item)]] : []));
   const readNumbers = (list, fields) => records(list).map((item) => numbers(item, fields));
-  const itemIds = (list) => asRows(list).map(gameId);
+  const deckPresets = readDeckPresets(profile.deckPresets);
   const importedAt = Date.parse(profile.importedAt);
   return {
     schemaVersion: SWEX_PROFILE_VERSION,
@@ -182,12 +210,10 @@ export function sanitizeSwexInventory(profile) {
       if (!deckId) return [];
       return [{
         deckId, unitIds: itemIds(deck.unitIds),
-        equipment: records(deck.equipment).flatMap((equipment) => {
-          const unitId = gameId(equipment.unitId);
-          return unitId ? [{ unitId, runeIds: itemIds(equipment.runeIds), artifactIds: itemIds(equipment.artifactIds) }] : [];
-        }),
+        equipment: readDeckEquipment(deck.equipment),
       }];
     }),
+    ...(deckPresets !== undefined ? { deckPresets } : {}),
     runeLocks: readNumbers(profile.runeLocks, runeLockFields),
     runeCrafts: readNumbers(profile.runeCrafts, runeCraftFields),
     artifactCrafts: readNumbers(profile.artifactCrafts, artifactCraftFields),
@@ -210,6 +236,7 @@ export function normalizeSwexProfile(source) {
   const runesById = Object.create(null);
   const artifactsById = Object.create(null);
   const relicsById = Object.create(null);
+  const deckPresets = readDeckPresets(source.deck_list);
   indexItems(runesById, source.runes, "rune_id", readRune);
   indexItems(artifactsById, source.artifacts, "rid", readArtifact);
   indexItems(relicsById, source.relics, "rid", readRelic);
@@ -246,6 +273,7 @@ export function normalizeSwexProfile(source) {
       artifactAssignments: readRtaAssignments(source.world_arena_artifact_equip_list, "artifact_id", ["slot", "artifact_type"]),
     },
     siegeDefenses: readSiegeDefenses(source.guildsiege_defense_deck_unit_list, source.guildsiege_defense_deck_equip_list),
+    ...(deckPresets !== undefined ? { deckPresets } : {}),
     runeLocks: records(source.rune_lock_list).map((row) => numbers(row, runeLockFields)),
     runeCrafts: records(source.rune_craft_item_list).map((row) => numbers(row, runeCraftFields)),
     artifactCrafts: records(source.artifact_crafts).map((row) => numbers(row, artifactCraftFields)),

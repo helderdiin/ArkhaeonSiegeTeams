@@ -1,8 +1,9 @@
-import { readStoredSwexProfile, readSwexFile, swexProfileKey } from "./swex-profile.js?v=cloud-inventory";
-import { createInventoryCloudView } from "./swex-inventory-cloud.js?v=cloud-inventory";
+import { readStoredSwexProfile, readSwexFile, swexProfileKey } from "./swex-profile.js?v=deck-presets";
+import { createInventoryCloudView } from "./swex-inventory-cloud.js?v=deck-presets";
 import { createSiegeDupeView } from "./swex-dupes.js?v=active";
 import { createSwexRuneReview } from "./swex-rune-review.js?v=g2";
-import { createGuildCompositionViews } from "./swex-guild-compositions.js?v=rune-lookup";
+import { createGuildCompositionViews } from "./swex-guild-compositions.js?v=artifacts";
+import { createSwexArtifactReview } from "./swex-artifact-review.js?v=artifacts";
 
 const formatNumber = new Intl.NumberFormat("pt-BR");
 const formatDate = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });
@@ -17,6 +18,7 @@ export function createSwexAccountView(view, presentation, onImport) {
   const status = find("swexImportStatus");
   const dupes = createSiegeDupeView(find("swexDupes"), presentation);
   const runeReview = createSwexRuneReview(find("swexRuneReview"), presentation.escapeHtml);
+  const artifactReview = createSwexArtifactReview(find("swexArtifactReview"), presentation.escapeHtml);
   const guildComps = createGuildCompositionViews({ defenses: find("swexGuildDefenses"), attacks: find("swexGuildAttacks") }, presentation);
   const inventoryCloud = createInventoryCloudView(find("swexInventoryCloud"), (restored) => onImport(restored, { restored: true }));
   let player = "";
@@ -33,6 +35,7 @@ export function createSwexAccountView(view, presentation, onImport) {
     inventoryCloud.setProfile(profile);
     dupes.setProfile(profile);
     runeReview.setProfile(profile);
+    artifactReview.setProfile(profile);
     guildComps.setProfile(profile);
     importButton.disabled = Boolean(pendingImport);
     importButton.textContent = pendingImport ? "Importando…" : profile ? "Substituir JSON" : "Importar JSON";
@@ -107,6 +110,7 @@ export function createSwexAccountView(view, presentation, onImport) {
   return {
     signOutInventory: inventoryCloud.signOut,
     setCatalog(catalog) {
+      artifactReview.setCatalog(catalog);
       return Promise.all([dupes.setCatalog(catalog), guildComps.setCatalog(catalog)]);
     },
     setPlayer(nextPlayer, imported = null, { restored = false } = {}) {
