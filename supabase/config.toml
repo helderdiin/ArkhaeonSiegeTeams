@@ -1,0 +1,5 @@
+project_id = "arkhaeon-siege-teams"
+
+[functions.guild-swex-inventory]
+# The function validates the bearer token with Supabase Auth before accessing the private bucket.
+verify_jwt = false

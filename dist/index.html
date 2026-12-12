@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=0.35-rune-lookup" />
+    <link rel="stylesheet" href="./styles.css?v=0.35-cloud-inventory" />
   </head>
   <body>
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -194,10 +194,33 @@
             </div>
             <p class="swex-privacy" id="swexPrivacy">
               <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
-              Os dados importados ficam salvos apenas neste navegador.
+              O JSON original é lido neste navegador.
             </p>
             <p class="sr-only" id="swexImportStatus" role="status"></p>
           </div>
+
+          <details class="swex-inventory-cloud" id="swexInventoryCloud" hidden>
+            <summary>Sincronizar inventário <small data-inventory-summary></small></summary>
+            <div class="swex-inventory-cloud-body">
+              <p class="swex-inventory-id" data-inventory-game-id></p>
+              <form class="swex-inventory-login">
+                <p>Use o login fornecido pela liderança. A administração pode consultar o último inventário de cada conta vinculada.</p>
+                <label>E-mail <input name="email" type="email" autocomplete="username" required /></label>
+                <label>Senha <input name="password" type="password" autocomplete="current-password" required /></label>
+                <button type="submit" class="button button-primary">Entrar e sincronizar</button>
+              </form>
+              <div data-inventory-controls hidden>
+                <p>Novos imports atualizam seu inventário na nuvem.</p>
+                <label>Conta do jogo <select aria-label="Conta do jogo"></select></label>
+                <div class="swex-inventory-actions">
+                  <button type="button" class="button button-secondary" data-inventory-restore>Carregar da nuvem</button>
+                  <button type="button" class="button button-secondary" data-inventory-save>Salvar inventário atual</button>
+                  <button type="button" class="button button-ghost" data-inventory-sign-out>Sair da sincronização</button>
+                </div>
+              </div>
+              <p class="swex-inventory-feedback" data-inventory-feedback role="status"></p>
+            </div>
+          </details>
 
           <nav class="swex-account-sections" id="swexAccountSections" aria-label="Seções de Minha conta" hidden>
             <button type="button" data-account-section="swexGuildDefenses">Defesas</button>
@@ -394,6 +417,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase-config.js"></script>
     <script src="./supabase-store.js?v=0.35"></script>
-    <script type="module" src="./app.js?v=0.35-rune-lookup"></script>
+    <script type="module" src="./app.js?v=0.35-cloud-inventory"></script>
   </body>
 </html>

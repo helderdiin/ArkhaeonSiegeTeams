@@ -1,4 +1,5 @@
-import { readStoredSwexProfile, readSwexFile, swexProfileKey } from "./swex-profile.js?v=nick";
+import { readStoredSwexProfile, readSwexFile, swexProfileKey } from "./swex-profile.js?v=cloud-inventory";
+import { createInventoryCloudView } from "./swex-inventory-cloud.js?v=cloud-inventory";
 import { createSiegeDupeView } from "./swex-dupes.js?v=active";
 import { createSwexRuneReview } from "./swex-rune-review.js?v=g2";
 import { createGuildCompositionViews } from "./swex-guild-compositions.js?v=rune-lookup";
@@ -17,6 +18,7 @@ export function createSwexAccountView(view, presentation, onImport) {
   const dupes = createSiegeDupeView(find("swexDupes"), presentation);
   const runeReview = createSwexRuneReview(find("swexRuneReview"), presentation.escapeHtml);
   const guildComps = createGuildCompositionViews({ defenses: find("swexGuildDefenses"), attacks: find("swexGuildAttacks") }, presentation);
+  const inventoryCloud = createInventoryCloudView(find("swexInventoryCloud"), (restored) => onImport(restored, { restored: true }));
   let player = "";
   let storageKey = "";
   let profile = null;
@@ -28,6 +30,7 @@ export function createSwexAccountView(view, presentation, onImport) {
   }
 
   function render() {
+    inventoryCloud.setProfile(profile);
     dupes.setProfile(profile);
     runeReview.setProfile(profile);
     guildComps.setProfile(profile);
@@ -102,10 +105,11 @@ export function createSwexAccountView(view, presentation, onImport) {
   });
 
   return {
+    signOutInventory: inventoryCloud.signOut,
     setCatalog(catalog) {
       return Promise.all([dupes.setCatalog(catalog), guildComps.setCatalog(catalog)]);
     },
-    setPlayer(nextPlayer, imported = null) {
+    setPlayer(nextPlayer, imported = null, { restored = false } = {}) {
       const nextKey = swexProfileKey(nextPlayer);
       if (nextKey === storageKey && !imported) return;
 
@@ -117,6 +121,7 @@ export function createSwexAccountView(view, presentation, onImport) {
         profile = imported;
         showError();
         render();
+        if (!restored) inventoryCloud.syncImport(imported);
       } else {
         restoreProfile();
       }

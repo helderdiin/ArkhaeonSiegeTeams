@@ -80,9 +80,9 @@ function indexItems(table, items, idField, readItem) {
 function readRune(row) {
   return {
     ...numbers(row, ["slot_no", "set_id", "class", "rank", "upgrade_curr", "upgrade_limit", "extra", "base_value"]),
-    main: tuple(row.pri_eff),
-    innate: tuple(row.prefix_eff),
-    substats: tuples(row.sec_eff),
+    main: tuple(row.pri_eff ?? row.main),
+    innate: tuple(row.prefix_eff ?? row.innate),
+    substats: tuples(row.sec_eff ?? row.substats),
   };
 }
 
@@ -90,8 +90,8 @@ function readArtifact(row) {
   return {
     ...numbers(row, ["type", "attribute", "unit_style", "slot", "level", "rank", "natural_rank", "extra"]),
     locked: typeof row.locked === "boolean" ? row.locked : numbers(row, ["locked"]).locked,
-    main: tuple(row.pri_effect),
-    substats: tuples(row.sec_effects),
+    main: tuple(row.pri_effect ?? row.main),
+    substats: tuples(row.sec_effects ?? row.substats),
   };
 }
 
@@ -99,8 +99,8 @@ function readRelic(row) {
   return {
     ...numbers(row, ["type", "upgrade_curr", "durability", "extra"]),
     locked: typeof row.locked === "boolean" ? row.locked : numbers(row, ["locked"]).locked,
-    main: tuple(row.pri_effect),
-    secondary: tuple(row.sec_effect),
+    main: tuple(row.pri_effect ?? row.main),
+    secondary: tuple(row.sec_effect ?? row.secondary),
   };
 }
 
@@ -125,6 +125,75 @@ function readSiegeDefenses(compositions, loadouts) {
     });
     return [{ deckId, unitIds: asRows(deck.unit_id_list).map(gameId), equipment }];
   });
+}
+
+const unitFields = ["unit_level", "class", "attribute", "building_id", "homunculus"];
+const baseStatFields = ["con", "atk", "def", "spd", "critical_rate", "critical_damage", "resist", "accuracy"];
+const skillFields = ["skill_id", "level"];
+const runeLockFields = ["rune_id", "lock_type"];
+const runeCraftFields = ["craft_item_id", "craft_type", "craft_type_id", "amount"];
+const artifactCraftFields = ["rid", "master_id", "type", "quantity"];
+
+function captureTime(value) {
+  const time = typeof value === "string" ? Date.parse(value) : Number.isFinite(value) ? value * 1000 : NaN;
+  if (time >= Date.UTC(2015, 0, 1) && time <= Date.now() + 600_000) return new Date(time).toISOString();
+}
+
+// Revalidate the normalized shape before cloud storage. This also works with older local inventories.
+export function sanitizeSwexInventory(profile) {
+  const wizardId = gameId(profile?.wizard?.id);
+  const wizardName = typeof profile?.wizard?.name === "string" ? profile.wizard.name.trim() : "";
+  if (profile?.schemaVersion !== SWEX_PROFILE_VERSION || !wizardId || !wizardName || [...wizardName].length > 32
+      || !isRecord(profile.monstersById) || !isRecord(profile.runesById) || !isRecord(profile.artifactsById)) {
+    throw new Error("Inventário inválido.");
+  }
+  const readTable = (table, read) => Object.fromEntries(Object.entries(table ?? {}).flatMap(([key, item]) =>
+    gameId(key) && isRecord(item) ? [[key, read(item)]] : []));
+  const readNumbers = (list, fields) => records(list).map((item) => numbers(item, fields));
+  const itemIds = (list) => asRows(list).map(gameId);
+  const importedAt = Date.parse(profile.importedAt);
+  return {
+    schemaVersion: SWEX_PROFILE_VERSION,
+    importedAt: Number.isFinite(importedAt) ? new Date(importedAt).toISOString() : new Date().toISOString(),
+    capturedAt: captureTime(profile.capturedAt),
+    wizard: { id: wizardId, name: wizardName, ...numbers(profile.wizard, ["wizard_level"]) },
+    monstersById: readTable(profile.monstersById, (unit) => {
+      const masterId = gameId(unit.masterId);
+      if (!masterId) throw new Error("Monstro inválido no inventário.");
+      return {
+        masterId,
+        ...numbers(unit, unitFields),
+        baseStats: numbers(isRecord(unit.baseStats) ? unit.baseStats : {}, baseStatFields),
+        skills: tuples(unit.skills),
+        runeIds: itemIds(unit.runeIds),
+        artifactIds: itemIds(unit.artifactIds),
+        relicIds: itemIds(unit.relicIds),
+      };
+    }),
+    runesById: readTable(profile.runesById, readRune),
+    artifactsById: readTable(profile.artifactsById, readArtifact),
+    relicsById: readTable(profile.relicsById, readRelic),
+    rta: {
+      runeAssignments: readNumbers(profile.rta?.runeAssignments, ["unitId", "itemId"]),
+      artifactAssignments: readNumbers(profile.rta?.artifactAssignments, ["unitId", "itemId", "slot", "artifact_type"]),
+    },
+    siegeDefenses: records(profile.siegeDefenses).flatMap((deck) => {
+      const deckId = gameId(deck.deckId);
+      if (!deckId) return [];
+      return [{
+        deckId, unitIds: itemIds(deck.unitIds),
+        equipment: records(deck.equipment).flatMap((equipment) => {
+          const unitId = gameId(equipment.unitId);
+          return unitId ? [{ unitId, runeIds: itemIds(equipment.runeIds), artifactIds: itemIds(equipment.artifactIds) }] : [];
+        }),
+      }];
+    }),
+    runeLocks: readNumbers(profile.runeLocks, runeLockFields),
+    runeCrafts: readNumbers(profile.runeCrafts, runeCraftFields),
+    artifactCrafts: readNumbers(profile.artifactCrafts, artifactCraftFields),
+    wizardSkills: readNumbers(profile.wizardSkills, skillFields),
+    guildSkills: readNumbers(profile.guildSkills, skillFields),
+  };
 }
 
 export function normalizeSwexProfile(source) {
@@ -153,8 +222,8 @@ export function normalizeSwexProfile(source) {
     }
     monstersById[unitId] = {
       masterId,
-      ...numbers(unit, ["unit_level", "class", "attribute", "building_id", "homunculus"]),
-      baseStats: numbers(unit, ["con", "atk", "def", "spd", "critical_rate", "critical_damage", "resist", "accuracy"]),
+      ...numbers(unit, unitFields),
+      baseStats: numbers(unit, baseStatFields),
       skills: tuples(unit.skills),
       runeIds: indexItems(runesById, unit.runes, "rune_id", readRune),
       artifactIds: indexItems(artifactsById, unit.artifacts, "rid", readArtifact),
@@ -166,6 +235,7 @@ export function normalizeSwexProfile(source) {
   return {
     schemaVersion: SWEX_PROFILE_VERSION,
     importedAt: new Date().toISOString(),
+    capturedAt: captureTime(source.tvalue),
     wizard: { id: wizardId, name: wizardName, ...numbers(wizard, ["wizard_level"]) },
     monstersById,
     runesById,
@@ -176,10 +246,10 @@ export function normalizeSwexProfile(source) {
       artifactAssignments: readRtaAssignments(source.world_arena_artifact_equip_list, "artifact_id", ["slot", "artifact_type"]),
     },
     siegeDefenses: readSiegeDefenses(source.guildsiege_defense_deck_unit_list, source.guildsiege_defense_deck_equip_list),
-    runeLocks: records(source.rune_lock_list).map((row) => numbers(row, ["rune_id", "lock_type"])),
-    runeCrafts: records(source.rune_craft_item_list).map((row) => numbers(row, ["craft_item_id", "craft_type", "craft_type_id", "amount"])),
-    artifactCrafts: records(source.artifact_crafts).map((row) => numbers(row, ["rid", "master_id", "type", "quantity"])),
-    wizardSkills: records(source.wizard_skill_list).map((row) => numbers(row, ["skill_id", "level"])),
-    guildSkills: records(source.guild?.guild_skills).map((row) => numbers(row, ["skill_id", "level"])),
+    runeLocks: records(source.rune_lock_list).map((row) => numbers(row, runeLockFields)),
+    runeCrafts: records(source.rune_craft_item_list).map((row) => numbers(row, runeCraftFields)),
+    artifactCrafts: records(source.artifact_crafts).map((row) => numbers(row, artifactCraftFields)),
+    wizardSkills: records(source.wizard_skill_list).map((row) => numbers(row, skillFields)),
+    guildSkills: records(source.guild?.guild_skills).map((row) => numbers(row, skillFields)),
   };
 }

@@ -36,6 +36,24 @@ Abra `http://localhost:4173`.
 
 Enquanto a configuração do Supabase não estiver preenchida, os dados continuam somente no `localStorage` do navegador.
 
+## Sincronizar inventário da guilda
+
+Em **Minha conta → Sincronizar inventário**, o membro entra com o login fornecido pela liderança. O primeiro login pode enviar o inventário local já importado. Os próximos imports atualizam a cópia vinculada ao mesmo ID do Summoners War. Em outro dispositivo, **Carregar da nuvem** abre a última cópia. A importação local também funciona sem um login de sincronização.
+
+### Vincular um membro
+
+1. Peça ao membro o número indicado como **ID no jogo** em **Sincronizar inventário**, após importar o SWEX. Confira o ID e a conta antes de vincular.
+2. Em **Authentication → Users** no painel do Supabase, use **Add user → Create new user** com o e-mail do membro e uma senha exclusiva. Marque a confirmação automática quando já tiver validado o endereço. Entregue a credencial por um canal privado. Esse fluxo usa o login por senha e dispensa o envio de e-mails pelo Supabase.
+3. No **Table Editor → guild_swex_accounts**, crie uma linha com `wizard_id` igual ao ID do jogo, `owner_id` igual ao UUID do usuário em Authentication e `label` com o nick da conta. O mesmo login pode receber mais de uma conta de jogo, cada uma em sua própria linha.
+
+O login da sincronização é separado da sessão anônima usada pelos counters. Revogue o acesso ao inventário marcando `active` como falso. Cadastre um novo vínculo ou transfira o `owner_id` pelo painel só depois de validar a titularidade.
+
+### Recuperar um inventário como administrador
+
+Abra **Storage → guild-swex-inventory** no painel do projeto. Baixe o objeto `<wizard_id>.json.gz` correspondente à conta e extraia seu conteúdo localmente, por exemplo com `gzip -dc <arquivo>.json.gz > inventario.json`. Para consultar tamanho, hash e datas de uma conta, abra os detalhes do objeto no painel. O JSON é o inventário normalizado pelo ARKHÆON e inclui os dados usados nas avaliações.
+
+A função `guild-swex-inventory` guarda um objeto por conta, filtra os campos novamente do lado do servidor e pula a regravação quando o hash é idêntico. Se o export informa sua data de captura, um arquivo mais antigo é rejeitado. A cópia usa gzip, com até 2 MiB comprimidos e 12 MiB descomprimidos. O bucket permite acesso administrativo no painel, e a função valida o login confirmado e o vínculo a cada operação de membro.
+
 ## Régua de avaliação de runas
 
 Edite [siege-rune-assessment.json](dist/data/siege-rune-assessment.json) e recarregue **Minha conta** para experimentar outra régua com o inventário importado.

@@ -1237,6 +1237,19 @@ main { width: min(1180px, calc(100% - 48px)); }
 .rune-review-method a { color: #b5dace; }
 
 /* Guild compositions matched to the local account */
+.swex-inventory-cloud { margin-top: 12px; border: 1px solid #365158; border-radius: 10px; background: #192b2f; }
+.swex-inventory-cloud > summary { min-height: 44px; padding: 12px 15px; cursor: pointer; color: #e5f0eb; font-size: 14px; font-weight: 700; }
+.swex-inventory-cloud > summary small { display: inline-block; margin-left: 6px; color: #b5dace; font-size: 12px; font-weight: 400; }
+.swex-inventory-cloud-body { padding: 0 15px 14px; color: #bdc9c9; font-size: 13px; }
+.swex-inventory-cloud-body p { margin: 4px 0 10px; }
+.swex-inventory-login:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.swex-inventory-login > p { flex-basis: 100%; }
+.swex-inventory-cloud label:not([hidden]) { display: grid; gap: 4px; width: min(100%, 250px); }
+.swex-inventory-cloud :is(input, select) { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #58747a; border-radius: 7px; background: #152529; color: #e5f0eb; font: inherit; }
+.swex-inventory-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.swex-inventory-cloud .swex-inventory-feedback { margin: 10px 0 0; color: #e5f0eb; }
+.swex-inventory-cloud :is(.swex-inventory-feedback, .swex-inventory-id):empty { display: none; }
+.swex-inventory-cloud :is(summary, input, select, button):focus-visible { outline: 2px solid #e49473; outline-offset: 2px; }
 .swex-account-sections { display: flex; flex-wrap: wrap; gap: 5px 8px; margin-top: 16px; }
 .swex-account-sections button { min-height: 44px; padding: 0 11px; border: 1px solid #456168; border-radius: 8px; background: #192b2f; color: #e5f0eb; font-size: 13px; font-weight: 700; }
 .swex-account-sections button:hover { background: #223b40; }

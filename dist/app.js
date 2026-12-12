@@ -1,5 +1,5 @@
-import { createSwexAccountView } from "./swex-account.js?v=rune-lookup";
-import { readStoredSwexProfile, readSwexFile, storeSwexProfile, swexProfileKey } from "./swex-profile.js?v=nick";
+import { createSwexAccountView } from "./swex-account.js?v=cloud-inventory";
+import { readStoredSwexProfile, readSwexFile, storeSwexProfile, swexProfileKey } from "./swex-profile.js?v=cloud-inventory";
 
 const STORAGE_KEYS = {
   user: "oxytocin-siege-user",
@@ -870,12 +870,12 @@ function storedPlayerName(player) {
   }
 }
 
-async function adoptImportedAccount(profile) {
+async function adoptImportedAccount(profile, { restored = false } = {}) {
   const player = validatedPlayerName(profile.wizard.name);
   const logout = $("#logoutButton");
   logout.disabled = true;
   try {
-    storeSwexProfile(profile);
+    if (!restored) storeSwexProfile(profile);
     if (cloudEnabled && player !== currentUser) {
       try {
         await initializationPromise;
@@ -886,7 +886,7 @@ async function adoptImportedAccount(profile) {
       }
     }
     rememberPlayer(player);
-    swexAccount.setPlayer(player, profile);
+    swexAccount.setPlayer(player, profile, { restored });
     setCurrentUserUi();
     render();
   } finally {
@@ -2092,6 +2092,7 @@ loginFile.addEventListener("change", () => {
 });
 
 $("#logoutButton").addEventListener("click", () => {
+  void swexAccount.signOutInventory();
   localStorage.removeItem(STORAGE_KEYS.user);
   currentUser = "";
   currentUserId = null;
