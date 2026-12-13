@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Confirmar inventário · ARKHÆON Siege Teams</title>
+    <link rel="stylesheet" href="/styles.css?v=0.35-tartarus" />
+  </head>
+  <body>
+    <main class="login-screen">
+      <div class="login-card">
+        <img class="brand-mark" src="/assets/branding/arkhaeon-guilda.png" width="60" height="60" alt="ARKHÆON" />
+        <h1>Sincronizar inventário</h1>
+        <p class="login-copy" id="confirmationMessage">Volte a Minha conta, abra Sincronizar inventário e entre com o e-mail e a senha.</p>
+        <a class="button button-primary" href="/#minha-conta">Voltar a Minha conta</a>
+      </div>
+    </main>
+    <script>
+      const message = document.getElementById("confirmationMessage");
+      const defaultMessage = message.textContent;
+      function showConfirmationResult() {
+        const { pathname, search, hash } = window.location;
+        const query = new URLSearchParams(search);
+        const fragment = new URLSearchParams(hash.slice(1));
+        if (search || hash) window.history.replaceState(null, "", pathname);
+        const hasError = [query, fragment].some((params) => params.has("error") || params.has("error_code"));
+        message.textContent = hasError
+          ? "O link de confirmação expirou ou está inválido. Em Minha conta, tente entrar em Sincronizar inventário e selecione Reenviar confirmação."
+          : defaultMessage;
+      }
+      window.addEventListener("hashchange", showConfirmationResult);
+      showConfirmationResult();
+    </script>
+  </body>
+</html>

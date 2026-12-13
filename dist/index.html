@@ -208,6 +208,7 @@
                 <label>E-mail <input name="email" type="email" autocomplete="username" required /></label>
                 <label>Senha <input name="password" type="password" autocomplete="current-password" required /></label>
                 <button type="submit" class="button button-primary">Entrar e sincronizar</button>
+                <button type="button" class="button button-secondary" data-inventory-resend hidden>Reenviar confirmação</button>
               </form>
               <div data-inventory-controls hidden>
                 <p>Novos imports atualizam seu inventário na nuvem.</p>
@@ -468,6 +469,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase-config.js"></script>
     <script src="./supabase-store.js?v=0.35"></script>
-    <script type="module" src="./app.js?v=0.35-tartarus"></script>
+    <script type="module" src="./app.js?v=0.35-sync-confirmation"></script>
   </body>
 </html>

@@ -10,6 +10,14 @@ const messages = {
 };
 const dateTime = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });
 const authStorageKey = "arkhaeon-inventory-auth";
+const confirmationUrl = "https://arkhaeon-siege-teams.vercel.app/confirmar-inventario";
+const authMessages = {
+  email_not_confirmed: "Seu e-mail ainda precisa de confirmação. Use Reenviar confirmação para pedir um novo link.",
+  invalid_credentials: "Confira o e-mail e a senha fornecidos pela liderança.",
+  email_address_not_authorized: "O envio de confirmação para este endereço está indisponível. Peça ajuda à liderança.",
+  over_email_send_rate_limit: "Aguarde um pouco antes de pedir outro e-mail.",
+  over_request_rate_limit: "Muitas tentativas. Aguarde um pouco e tente novamente.",
+};
 
 export function createInventoryCloudView(panel, onRestore) {
   const config = window.OXYTOCIN_SUPABASE;
@@ -22,6 +30,7 @@ export function createInventoryCloudView(panel, onRestore) {
   });
   const endpoint = `${config.url}/functions/v1/guild-swex-inventory`;
   const login = panel.querySelector("form");
+  const resendConfirmation = panel.querySelector("[data-inventory-resend]");
   const controls = panel.querySelector("[data-inventory-controls]");
   const accountPicker = panel.querySelector("select");
   const pickerLabel = accountPicker.closest("label");
@@ -38,6 +47,7 @@ export function createInventoryCloudView(panel, onRestore) {
   let waiting = null;
   let revision = 0;
   let authReady = false;
+  let unconfirmedEmail = "";
 
   const accountFor = (id) => accounts.find((entry) => String(entry.wizardId) === String(id));
   const localAccount = () => accountFor(profile?.wizard.id);
@@ -49,6 +59,7 @@ export function createInventoryCloudView(panel, onRestore) {
     controls.hidden = !currentUser;
     pickerLabel.hidden = accounts.length < 2;
     for (const input of login.elements) input.disabled = pending;
+    resendConfirmation.hidden = !(unconfirmedEmail && unconfirmedEmail === login.elements.email.value.trim());
     accountPicker.disabled = pending;
     save.disabled = pending || !profile;
     restore.disabled = pending || !account?.uploadedAt;
@@ -157,6 +168,7 @@ export function createInventoryCloudView(panel, onRestore) {
     waiting = null;
     authReady = true;
     currentUser = null;
+    unconfirmedEmail = "";
     setAccounts([]);
     pending = true;
     feedback.textContent = "";
@@ -180,14 +192,36 @@ export function createInventoryCloudView(panel, onRestore) {
     void run(async () => {
       const started = revision;
       const { data, error } = await client.auth.signInWithPassword(credentials);
-      if (error) throw new Error("Confira o e-mail e a senha fornecidos pela liderança.");
       if (revision !== started) {
-        void signOut();
+        if (!error) void signOut();
         return;
       }
+      unconfirmedEmail = error?.code === "email_not_confirmed" ? credentials.email : "";
+      if (error) throw new Error(authMessages[error.code] ?? "O login da sincronização está indisponível. Tente novamente.");
       currentUser = data.user;
       await reloadAccounts();
       if (revision === started && profile && localAccount()) await saveProfile(profile);
+    });
+  });
+  login.elements.email.addEventListener("input", () => {
+    if (unconfirmedEmail && unconfirmedEmail !== login.elements.email.value.trim()) {
+      feedback.textContent = "";
+      unconfirmedEmail = "";
+      render();
+    }
+  });
+  resendConfirmation.addEventListener("click", () => {
+    const email = login.elements.email.value.trim();
+    if (!unconfirmedEmail || email !== unconfirmedEmail) return;
+    void run(async () => {
+      const started = revision;
+      feedback.textContent = "Solicitando um novo link de confirmação…";
+      const { error } = await client.auth.resend({
+        type: "signup", email, options: { emailRedirectTo: confirmationUrl },
+      });
+      if (revision !== started) return;
+      if (error) throw new Error(authMessages[error.code] ?? "Não foi possível reenviar a confirmação. Tente novamente ou peça ajuda à liderança.");
+      feedback.textContent = "Novo link solicitado. Abra o e-mail mais recente, confirme e volte aqui para entrar.";
     });
   });
   accountPicker.addEventListener("change", render);

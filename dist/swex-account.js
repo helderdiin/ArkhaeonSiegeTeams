@@ -1,5 +1,5 @@
 import { readStoredSwexProfile, readSwexFile, swexProfileKey } from "./swex-profile.js?v=deck-presets";
-import { createInventoryCloudView } from "./swex-inventory-cloud.js?v=deck-presets";
+import { createInventoryCloudView } from "./swex-inventory-cloud.js?v=sync-confirmation";
 import { createSiegeDupeView } from "./swex-dupes.js?v=active";
 import { createSwexRuneReview } from "./swex-rune-review.js?v=g2";
 import { createGuildCompositionViews } from "./swex-guild-compositions.js?v=artifacts";

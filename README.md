@@ -48,6 +48,8 @@ Em **Minha conta → Sincronizar inventário**, o membro entra com o login forne
 
 O login da sincronização é separado da sessão anônima usada pelos counters. Revogue o acesso ao inventário marcando `active` como falso. Cadastre um novo vínculo ou transfira o `owner_id` pelo painel só depois de validar a titularidade.
 
+Em **Authentication → URL Configuration**, configure **Site URL** como `https://arkhaeon-siege-teams.vercel.app` e adicione `https://arkhaeon-siege-teams.vercel.app/confirmar-inventario` em **Redirect URLs**. Para contas com confirmação pendente, o botão **Reenviar confirmação** em **Sincronizar inventário** pede um novo e-mail pelo Supabase. O envio depende do provedor SMTP configurado no projeto.
+
 ### Recuperar um inventário como administrador
 
 Abra **Storage → guild-swex-inventory** no painel do projeto. Baixe o objeto `<wizard_id>.json.gz` correspondente à conta e extraia seu conteúdo localmente, por exemplo com `gzip -dc <arquivo>.json.gz > inventario.json`. Para consultar tamanho, hash e datas de uma conta, abra os detalhes do objeto no painel. O JSON é o inventário normalizado pelo ARKHÆON e inclui os dados usados nas avaliações.
