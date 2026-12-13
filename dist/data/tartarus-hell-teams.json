@@ -1,0 +1,130 @@
+{
+  "sources": {
+    "leos-guide": { "title": "SW Teams · Leos Hell", "url": "https://sw-teams.ovh/labyrinth/leos" },
+    "frodo": { "title": "Reddit · Frodo em Leos Hell", "url": "https://www.reddit.com/r/summonerswar/comments/1qqj48s/frodo_can_solo_leos_hell/" },
+    "racuni": { "title": "Reddit · Build do Racuni e vídeo em Leos", "url": "https://www.reddit.com/r/summonerswar/comments/sa3ehz/" },
+    "lab-hell": { "title": "Reddit · Times de Auto Hell da comunidade", "url": "https://www.reddit.com/r/summonerswar/comments/14c9flg/" },
+    "nickel": { "title": "YouTube · Nickel 2A em Auto Hell", "url": "https://www.youtube.com/watch?v=Y6wEWFcJkqg" },
+    "nickel-tricaru": { "title": "Reddit · Nickel e Tricaru em Auto Hell", "url": "https://www.reddit.com/r/summonerswar/comments/rywexe/" },
+    "manon": { "title": "Reddit · Manon de Vampire em Kotos Auto Hell", "url": "https://www.reddit.com/r/summonerswar/comments/13o0vdt/" },
+    "manon-recent": { "title": "Reddit · Manon e escolta contra Kotos", "url": "https://www.reddit.com/r/summonerswar/comments/1rehdcu/" },
+    "boss-teams": { "title": "Reddit · Composições para chefes em Auto Hell", "url": "https://www.reddit.com/r/summonerswar/comments/1ia7af1/" },
+    "guilles-guide": { "title": "Reddit · Builds e variações para Guilles", "url": "https://www.reddit.com/r/summonerswar/comments/1bqieh0/" },
+    "guilles-towers": { "title": "Reddit · Guilles Auto Hell e prioridade de torres", "url": "https://www.reddit.com/r/summonerswar/comments/cbn50l/" },
+    "tartarus-feng-yan": { "title": "Reddit · Feng Yan e Perna em Tartarus Auto Hell", "url": "https://www.reddit.com/r/summonerswar/comments/17tlk5i/" },
+    "tartarus-feng-yan-alt": { "title": "Reddit · Mesmo time com minibosses vivos", "url": "https://www.reddit.com/r/summonerswar/comments/wxdian/" },
+    "tartarus-kotos": { "title": "Reddit · Auto Hell após Kotos", "url": "https://www.reddit.com/r/summonerswar/comments/1s1gpyd/tartarus_hell_auto_only_kotos_miniboss_is_cleared/" }
+  },
+  "bosses": [
+    {
+      "id": "leos", "name": "Leos", "kind": "Miniboss de Água", "element": "water",
+      "teams": [
+        {
+          "name": "Chow para finalizar",
+          "slots": ["galleon", "konamiya", "teshar", "chow", "riley"], "leaderSlot": 0,
+          "plan": "Galleon, Teshar e os suportes passam as ondas. Chow sustenta a luta contra Leos sozinho.",
+          "note": "Priorize sobrevivência no Chow. A estratégia depende de ele chegar ao chefe e conseguir se limpar quando for o último aliado.",
+          "sources": ["leos-guide", "lab-hell"]
+        },
+        {
+          "name": "Frodo com dois Icarus",
+          "slots": ["galleon", "frodo", "teshar", "icaru", "icaru"],
+          "checks": [{ "slot": 1, "set": "Vampire" }],
+          "plan": "Teshar e os dois Icarus passam as ondas. Frodo limpa seus debuffs e usa Vampire para se manter sozinho contra Leos.",
+          "note": "Vampire foi usado no clear relatado. Silver Tail, a versão equivalente do catálogo, também conta para o slot.",
+          "sources": ["frodo"]
+        },
+        {
+          "name": "Racuni com dois Lushens",
+          "slots": ["hraesvelg", "lushen", "lushen", "racuni", "homunculus-attack-water"], "leaderSlot": 0,
+          "plan": "Hraesvelg, Lushens e Homunculus de Água passam as ondas. Racuni termina sozinho.",
+          "note": "Racuni é de Fogo e precisa sobreviver às ondas de Água. O relato sugere ATK/CD/ATK ou HP/CD/ATK para mais sobrevivência. O solo com foco em HP e DEF também foi demonstrado com outra escolta.",
+          "sources": ["lab-hell", "racuni"]
+        }
+      ]
+    },
+    {
+      "id": "kotos", "name": "Kotos", "kind": "Miniboss de Fogo", "element": "fire",
+      "teams": [
+        {
+          "name": "Nickel 2A com Tricaru",
+          "slots": [["mikene", "talc"], "icaru", "icaru", "icaru", "nickel"], "leaderSlot": 0, "leadOnlySlot": 0,
+          "checks": [{ "slot": 4, "set": "Vampire", "minCrit": 85 }],
+          "plan": "Mikene ou Talc fornece a lead de DEF e os três Icarus passam as ondas. Nickel 2A termina Kotos sozinho.",
+          "note": "A referência prioriza Vampire, 85% de CR antes da vantagem elemental e DEF. O Talc foi usado no relato original e a Mikene na outra versão publicada.",
+          "sources": ["nickel", "nickel-tricaru", "lab-hell"]
+        },
+        {
+          "name": "Manon de Vampire",
+          "slots": ["manon", "galleon", "teshar", "icaru", "icaru"], "leaderSlot": 0,
+          "checks": [{ "slot": 0, "set": "Vampire" }],
+          "plan": "Manon usa Vampire para finalizar Kotos. Galleon, Teshar e os Icarus formam a escolta sugerida para passar as ondas.",
+          "note": "A comunidade relata Manon solando Kotos no auto com quatro aliados para passar as ondas. A escolta aqui é uma adaptação da equipe de ondas citada no guia do Frodo. Confira se leva Manon até o chefe.",
+          "sources": ["manon", "manon-recent", "frodo"]
+        },
+        {
+          "name": "Liam e Baleygr",
+          "slots": ["baleygr", "beth", "adriana", "louise", "liam"],
+          "plan": "Beth e Adriana preparam o dano. Louise protege o time enquanto Liam e Baleygr finalizam.",
+          "note": "Alternativa de dano relatada em Auto Hell. Outro jogador relatou falhas com a mesma composição, então vale acompanhar a primeira tentativa.",
+          "sources": ["boss-teams"]
+        }
+      ]
+    },
+    {
+      "id": "guilles", "name": "Guilles", "kind": "Miniboss de Vento", "element": "wind",
+      "teams": [
+        {
+          "name": "Baleygr com Riley e Taranys",
+          "slots": ["baleygr", "kaki", "shaina", "riley", ["taranys", "amarna"]], "leaderSlot": 0,
+          "plan": "Riley sustenta o time e Taranys recupera baixas. Baleygr, Kaki e Shaina fazem o dano.",
+          "note": "Priorize as torres Destroy e Rage antes de Guilles. Outro jogador relatou sucesso usando Amarna no slot de revive.",
+          "sources": ["lab-hell"]
+        },
+        {
+          "name": "Perna com Eladriel",
+          "slots": ["baleygr", "shaina", "perna", "carlos", "eladriel"], "leaderSlot": 0,
+          "plan": "Shaina ajuda com a quebra de DEF, Perna e Carlos mantêm a pressão e Eladriel é o revive ativo.",
+          "note": "Composição relatada para auto. Confira se o revive e o dano dão conta das ondas e das torres na primeira tentativa.",
+          "sources": ["guilles-guide"]
+        },
+        {
+          "name": "Khmun, Perna e Garo",
+          "slots": ["khmun", "perna", "colleen", "belladeon", "garo"],
+          "plan": "Khmun protege o time, Colleen e Belladeon curam, e Perna e Garo seguram o dano.",
+          "note": "O relato manda priorizar Rage → Will → Shield. O time depende da quebra de DEF da Belladeon e de dano suficiente para derrubar as torres.",
+          "sources": ["guilles-towers"]
+        }
+      ]
+    },
+    {
+      "id": "tartarus", "name": "Tartarus", "kind": "Chefe final",
+      "teams": [
+        {
+          "name": "Bastet com Eladriel e Brandia",
+          "slots": ["bastet", "darion-light", "eladriel", "riley", "brandia"],
+          "requiresDefeated": { "count": 3 },
+          "plan": "Bastet, Darion e Riley dão proteção e cura. Eladriel recupera baixas e Brandia concentra o dano.",
+          "note": "O clear em Auto Hell foi relatado com os três minibosses derrotados. Com todos vivos, o mesmo jogador usava Hard.",
+          "sources": ["boss-teams"]
+        },
+        {
+          "name": "Feng Yan com Perna e Taranys",
+          "slots": ["feng-yan", "perna", "taranys", "riley", "darion-light"],
+          "requiresDefeated": { "count": 2, "kotos": true },
+          "plan": "Feng Yan e Perna mantêm o dano. Riley cura, Darion reduz o dano sofrido e Taranys recupera baixas.",
+          "note": "Há relatos em Auto Hell com dois minibosses derrotados e resultados variáveis quando há minibosses vivos. Aqui a indicação exige a queda de Kotos, que aumenta o dano do chefe enquanto está vivo.",
+          "sources": ["tartarus-feng-yan", "tartarus-feng-yan-alt"]
+        },
+        {
+          "name": "Theomars com dois revives",
+          "slots": ["eladriel", "taranys", "theomars", "riley", "darion-light"],
+          "requiresDefeated": { "count": 1, "kotos": true },
+          "plan": "Eladriel e Taranys fazem o revive, Darion 2A reduz o dano recebido e Riley sustenta Theomars.",
+          "note": "Alternativa para tentar mais cedo, com Kotos derrotado. A composição é um relato comunitário no tópico dedicado a esse cenário.",
+          "sources": ["tartarus-kotos"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { createSwexAccountView } from "./swex-account.js?v=artifacts";
+import { createSwexAccountView } from "./swex-account.js?v=tartarus";
 import { readStoredSwexProfile, readSwexFile, storeSwexProfile, swexProfileKey } from "./swex-profile.js?v=deck-presets";
 
 const STORAGE_KEYS = {
@@ -300,7 +300,7 @@ const swexAccountView = $("#swexAccountView");
 const swexAccountLink = $("#swexAccountLink");
 const swexAccount = createSwexAccountView(swexAccountView, {
   escapeHtml,
-  renderPortrait: (monster) => monsterPortraitFrame(monster, "dupe-portrait", { loading: true }),
+  renderPortrait: (monster, isLeader) => monsterPortraitFrame(monster, "dupe-portrait", { isLeader, loading: true }),
 }, adoptImportedAccount);
 const database = window.oxytocinDb;
 const cloudEnabled = Boolean(database?.isConfigured());

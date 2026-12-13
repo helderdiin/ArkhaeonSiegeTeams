@@ -4,6 +4,7 @@ import { createSiegeDupeView } from "./swex-dupes.js?v=active";
 import { createSwexRuneReview } from "./swex-rune-review.js?v=g2";
 import { createGuildCompositionViews } from "./swex-guild-compositions.js?v=artifacts";
 import { createSwexArtifactReview } from "./swex-artifact-review.js?v=artifacts";
+import { createTartarusLabyrinthView } from "./swex-tartarus.js?v=auto-hell";
 
 const formatNumber = new Intl.NumberFormat("pt-BR");
 const formatDate = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });
@@ -14,11 +15,13 @@ export function createSwexAccountView(view, presentation, onImport) {
   const importButton = find("swexImportButton");
   const summary = find("swexProfileSummary");
   const sectionsNav = find("swexAccountSections");
+  const tabs = [find("swexSiegeTab"), find("swexLabyrinthTab")];
   const errorNotice = find("swexImportError");
   const status = find("swexImportStatus");
   const dupes = createSiegeDupeView(find("swexDupes"), presentation);
   const runeReview = createSwexRuneReview(find("swexRuneReview"), presentation.escapeHtml);
   const artifactReview = createSwexArtifactReview(find("swexArtifactReview"), presentation.escapeHtml);
+  const labyrinth = createTartarusLabyrinthView(find("swexLabyrinthPanel"), presentation);
   const guildComps = createGuildCompositionViews({ defenses: find("swexGuildDefenses"), attacks: find("swexGuildAttacks") }, presentation);
   const inventoryCloud = createInventoryCloudView(find("swexInventoryCloud"), (restored) => onImport(restored, { restored: true }));
   let player = "";
@@ -37,6 +40,7 @@ export function createSwexAccountView(view, presentation, onImport) {
     runeReview.setProfile(profile);
     artifactReview.setProfile(profile);
     guildComps.setProfile(profile);
+    labyrinth.setProfile(profile);
     importButton.disabled = Boolean(pendingImport);
     importButton.textContent = pendingImport ? "Importando…" : profile ? "Substituir JSON" : "Importar JSON";
     summary.hidden = !profile;
@@ -68,6 +72,30 @@ export function createSwexAccountView(view, presentation, onImport) {
   }
 
   importButton.addEventListener("click", () => fileInput.click());
+  function selectTab(selected) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      find(tab.getAttribute("aria-controls")).hidden = !active;
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      const target = {
+        ArrowLeft: tabs.at(index - 1),
+        ArrowRight: tabs[(index + 1) % tabs.length],
+        Home: tabs[0],
+        End: tabs.at(-1),
+      }[event.key];
+      if (!target) return;
+      event.preventDefault();
+      selectTab(target);
+      target.focus();
+    });
+  });
   sectionsNav.addEventListener("click", ({ target }) => {
     const button = target.closest("[data-account-section]");
     if (!button) return;
@@ -111,11 +139,12 @@ export function createSwexAccountView(view, presentation, onImport) {
     signOutInventory: inventoryCloud.signOut,
     setCatalog(catalog) {
       artifactReview.setCatalog(catalog);
-      return Promise.all([dupes.setCatalog(catalog), guildComps.setCatalog(catalog)]);
+      return Promise.all([dupes.setCatalog(catalog), guildComps.setCatalog(catalog), labyrinth.setCatalog(catalog)]);
     },
     setPlayer(nextPlayer, imported = null, { restored = false } = {}) {
       const nextKey = swexProfileKey(nextPlayer);
       if (nextKey === storageKey && !imported) return;
+      if (!nextKey) selectTab(tabs[0]);
 
       player = nextPlayer;
       storageKey = nextKey;
