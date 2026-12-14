@@ -1,5 +1,6 @@
 import { compareGuildCompositions, prepareGuildCompositions } from "./siege-guild-compositions.js?v=artifacts";
-import { describeRuneForLookup, statLabels } from "./rune-assessment.js?v=rune-lookup";
+import { statLabels } from "./rune-assessment.js?v=tartarus-builds";
+import { renderRunePiece } from "./swex-rune-piece.js?v=tartarus-builds";
 import { describeArtifact } from "./artifact-assessment.js?v=artifacts";
 import { createArtifactPresentation, equippedArtifactPair } from "./swex-artifact-review.js?v=artifacts";
 
@@ -77,26 +78,6 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
     </details>`;
   }
 
-  function runeLookupRow({ id, slot, set, main, level }) {
-    const detail = describeRuneForLookup(profile.runesById[id]);
-    const type = detail?.ancient === true ? "Ancient" : detail?.ancient === false ? "Padrão" : "Tipo indisponível";
-    const effectText = ({ stat, value, percent }) => `${stat} +${number.format(value)}${percent ? "%" : ""}`;
-    return `<li class="guild-rune-piece">
-      <div class="guild-rune-title">
-        <strong>Slot ${slot} · ${escapeHtml(set)} +${level}</strong>
-        <small class="${detail?.ancient ? "guild-rune-ancient" : ""}">${type}${detail?.stars ? ` · ${detail.stars}★` : ""}</small>
-      </div>
-      <div class="guild-rune-effects">
-        <span>Principal <strong>${detail?.main ? effectText(detail.main) : escapeHtml(main)}</strong></span>
-        ${detail?.innate ? `<span>Inato <strong>${effectText(detail.innate)}</strong></span>` : ""}
-      </div>
-      ${detail?.substats.length ? `<div class="guild-rune-substats" role="group" aria-label="Substats">
-        ${detail.substats.map((effect) => `<span>${effectText(effect)}</span>`).join("")}
-      </div>` : ""}
-      <small class="guild-rune-id">#${escapeHtml(id)}</small>
-    </li>`;
-  }
-
   function suggestedArtifacts(entry, fit, slots, defense, data) {
     if (data.artifactError) return '<p class="guild-comp-muted">A análise de artefatos está indisponível.</p>';
     const builds = slots.map((slot) => {
@@ -140,7 +121,7 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
           <summary>${escapeHtml(entry.cards[slot].name)}</summary>
           <p class="guild-comp-muted">${build.checks.map(({ stat, actual, target }) =>
             `${statLabels[stat]} ${formatStat(stat, actual)} / ${formatStat(stat, target)}`).join(" · ")}</p>
-          <ol>${build.runes.map(runeLookupRow).join("")}</ol>
+          <ol>${build.runes.map((rune) => renderRunePiece(rune, profile.runesById[rune.id], escapeHtml)).join("")}</ol>
         </details>`;
         }).join("")}
         <p class="guild-comp-muted">Stats de runas. Confira a build completa em amistoso.${defense ? "" : " Você pode reaproveitar runas entre pré-sets de ataque."}</p>

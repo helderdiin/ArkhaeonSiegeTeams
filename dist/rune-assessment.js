@@ -3,7 +3,7 @@ const wholePercent = new Set(["cr", "res", "acc"]);
 export const statLabels = { hp: "HP", atk: "ATK", def: "DEF", spd: "SPD", cr: "CR", cd: "CD", res: "RES", acc: "ACC" };
 const runeEffects = { 1: [0, false], 2: [0, true], 3: [1, false], 4: [1, true], 5: [2, false], 6: [2, true],
   8: [3, false], 9: [4, false], 10: [5, false], 11: [6, false], 12: [7, false] };
-const effectLabels = { 1: "HP", 2: "HP%", 3: "ATK", 4: "ATK%", 5: "DEF", 6: "DEF%",
+export const effectLabels = { 1: "HP", 2: "HP%", 3: "ATK", 4: "ATK%", 5: "DEF", 6: "DEF%",
   8: "SPD", 9: "CR", 10: "CD", 11: "RES", 12: "ACC" };
 const wildcard = 25;
 const slotOrder = [2, 4, 6, 1, 3, 5];
@@ -208,6 +208,8 @@ function prepareRole(role, eligible) {
   const pools = new Map();
   for (const entry of eligible) {
     const { rune } = entry;
+    const allowedMain = role.mainStats?.[rune.slot_no];
+    if (allowedMain && !allowedMain.includes(rune.main[0])) continue;
     const key = `${rune.set_id}:${rune.slot_no}`;
     const stats = runeBonuses(rune, role.base);
     const priority = goals.reduce((sum, goal) => sum + stats[goal.index] / goal.target * goal.weight, 0);
@@ -315,7 +317,7 @@ export function createTeamRuneSearch(runesById, minimumRuneLevel) {
     if (!base.every(Number.isFinite)) return [];
     const key = `${role.key}:${base.join(":")}`;
     if (!prepared.has(key)) {
-      prepared.set(key, prepareRole({ base, goals: role.goals, scoring }, eligible));
+      prepared.set(key, prepareRole({ base, goals: role.goals, mainStats: role.mainStats, scoring }, eligible));
     }
     const options = role.combinations.flatMap((names) => searchBuilds(
       prepared.get(key), names.map((name) => setsByName.get(name)), excluded, 3, maxSpeed,

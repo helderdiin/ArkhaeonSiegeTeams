@@ -1286,7 +1286,18 @@ main { width: min(1180px, calc(100% - 48px)); }
 .labyrinth-plan, .labyrinth-details p, .labyrinth-details ul { margin: 0 0 5px; color: #bdc9c9; font-size: 13px; line-height: 1.55; }
 .labyrinth-details summary { display: list-item; min-height: 44px; width: fit-content; padding: 11px 0; cursor: pointer; color: #b5dace; font-size: 13px; font-weight: 700; }
 .labyrinth-details ul { padding-left: 17px; }
-.labyrinth-details a { display: inline-flex; align-items: center; min-height: 44px; color: #b5dace; text-decoration: underline; text-underline-offset: 3px; }
+.labyrinth-details a { color: #b5dace; text-decoration: underline; text-underline-offset: 3px; }
+.labyrinth-sources a { display: inline-flex; align-items: center; min-height: 44px; }
+.labyrinth-details [data-labyrinth-build-status]:empty { display: none; }
+.labyrinth-build, .labyrinth-inventory { padding-block: 2px 8px; border-top: 1px solid #365158; }
+.labyrinth-build > summary { color: #e5f0eb; }
+.labyrinth-build:not([open]) { padding-bottom: 0; }
+.labyrinth-build p strong { color: #e5f0eb; }
+.labyrinth-rune-main { display: inline-block; margin-inline-start: 4px; }
+.labyrinth-rune-main + .labyrinth-rune-main { border-inline-start: 1px solid #58747a; padding-inline-start: 6px; }
+.labyrinth-build-alternative { margin-bottom: 7px; }
+.labyrinth-equipment-note, .labyrinth-inventory { margin-top: 9px; }
+.labyrinth-inventory .artifact-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
 .labyrinth-scenario { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-bottom: 10px; color: #e5f0eb; font-size: 13px; font-weight: 700; }
 .labyrinth-scenario select { min-height: 44px; max-width: 100%; padding: 0 10px; border: 1px solid #58747a; border-radius: 8px; background: #223b40; color: #f0eee6; font: inherit; }
 .labyrinth-scenario-status { margin: 0 0 10px; }
@@ -1303,7 +1314,7 @@ main { width: min(1180px, calc(100% - 48px)); }
   .labyrinth-slot .dupe-portrait { width: 36px; height: 36px; }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 425px) {
   .labyrinth-lineup { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 9px; }
   .labyrinth-slot { grid-column: span 2; }
   .labyrinth-slot:nth-child(4) { grid-column: 2 / span 2; }

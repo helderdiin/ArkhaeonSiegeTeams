@@ -20,14 +20,14 @@
       "id": "leos", "name": "Leos", "kind": "Miniboss de Água", "element": "water",
       "teams": [
         {
-          "name": "Chow para finalizar",
+          "id": "chow", "name": "Chow para finalizar",
           "slots": ["galleon", "konamiya", "teshar", "chow", "riley"], "leaderSlot": 0,
           "plan": "Galleon, Teshar e os suportes passam as ondas. Chow sustenta a luta contra Leos sozinho.",
           "note": "Priorize sobrevivência no Chow. A estratégia depende de ele chegar ao chefe e conseguir se limpar quando for o último aliado.",
           "sources": ["leos-guide", "lab-hell"]
         },
         {
-          "name": "Frodo com dois Icarus",
+          "id": "frodo", "name": "Frodo com dois Icarus",
           "slots": ["galleon", "frodo", "teshar", "icaru", "icaru"],
           "checks": [{ "slot": 1, "set": "Vampire" }],
           "plan": "Teshar e os dois Icarus passam as ondas. Frodo limpa seus debuffs e usa Vampire para se manter sozinho contra Leos.",
@@ -35,7 +35,7 @@
           "sources": ["frodo"]
         },
         {
-          "name": "Racuni com dois Lushens",
+          "id": "racuni", "name": "Racuni com dois Lushens",
           "slots": ["hraesvelg", "lushen", "lushen", "racuni", "homunculus-attack-water"], "leaderSlot": 0,
           "plan": "Hraesvelg, Lushens e Homunculus de Água passam as ondas. Racuni termina sozinho.",
           "note": "Racuni é de Fogo e precisa sobreviver às ondas de Água. O relato sugere ATK/CD/ATK ou HP/CD/ATK para mais sobrevivência. O solo com foco em HP e DEF também foi demonstrado com outra escolta.",
@@ -47,7 +47,7 @@
       "id": "kotos", "name": "Kotos", "kind": "Miniboss de Fogo", "element": "fire",
       "teams": [
         {
-          "name": "Nickel 2A com Tricaru",
+          "id": "nickel", "name": "Nickel 2A com Tricaru",
           "slots": [["mikene", "talc"], "icaru", "icaru", "icaru", "nickel"], "leaderSlot": 0, "leadOnlySlot": 0,
           "checks": [{ "slot": 4, "set": "Vampire", "minCrit": 85 }],
           "plan": "Mikene ou Talc fornece a lead de DEF e os três Icarus passam as ondas. Nickel 2A termina Kotos sozinho.",
@@ -55,7 +55,7 @@
           "sources": ["nickel", "nickel-tricaru", "lab-hell"]
         },
         {
-          "name": "Manon de Vampire",
+          "id": "manon", "name": "Manon de Vampire",
           "slots": ["manon", "galleon", "teshar", "icaru", "icaru"], "leaderSlot": 0,
           "checks": [{ "slot": 0, "set": "Vampire" }],
           "plan": "Manon usa Vampire para finalizar Kotos. Galleon, Teshar e os Icarus formam a escolta sugerida para passar as ondas.",
@@ -63,7 +63,7 @@
           "sources": ["manon", "manon-recent", "frodo"]
         },
         {
-          "name": "Liam e Baleygr",
+          "id": "liam", "name": "Liam e Baleygr",
           "slots": ["baleygr", "beth", "adriana", "louise", "liam"],
           "plan": "Beth e Adriana preparam o dano. Louise protege o time enquanto Liam e Baleygr finalizam.",
           "note": "Alternativa de dano relatada em Auto Hell. Outro jogador relatou falhas com a mesma composição, então vale acompanhar a primeira tentativa.",
@@ -75,21 +75,21 @@
       "id": "guilles", "name": "Guilles", "kind": "Miniboss de Vento", "element": "wind",
       "teams": [
         {
-          "name": "Baleygr com Riley e Taranys",
+          "id": "baleygr-taranys", "name": "Baleygr com Riley e Taranys",
           "slots": ["baleygr", "kaki", "shaina", "riley", ["taranys", "amarna"]], "leaderSlot": 0,
           "plan": "Riley sustenta o time e Taranys recupera baixas. Baleygr, Kaki e Shaina fazem o dano.",
           "note": "Priorize as torres Destroy e Rage antes de Guilles. Outro jogador relatou sucesso usando Amarna no slot de revive.",
           "sources": ["lab-hell"]
         },
         {
-          "name": "Perna com Eladriel",
+          "id": "perna-eladriel", "name": "Perna com Eladriel",
           "slots": ["baleygr", "shaina", "perna", "carlos", "eladriel"], "leaderSlot": 0,
           "plan": "Shaina ajuda com a quebra de DEF, Perna e Carlos mantêm a pressão e Eladriel é o revive ativo.",
           "note": "Composição relatada para auto. Confira se o revive e o dano dão conta das ondas e das torres na primeira tentativa.",
           "sources": ["guilles-guide"]
         },
         {
-          "name": "Khmun, Perna e Garo",
+          "id": "khmun-perna", "name": "Khmun, Perna e Garo",
           "slots": ["khmun", "perna", "colleen", "belladeon", "garo"],
           "plan": "Khmun protege o time, Colleen e Belladeon curam, e Perna e Garo seguram o dano.",
           "note": "O relato manda priorizar Rage → Will → Shield. O time depende da quebra de DEF da Belladeon e de dano suficiente para derrubar as torres.",
@@ -101,7 +101,7 @@
       "id": "tartarus", "name": "Tartarus", "kind": "Chefe final",
       "teams": [
         {
-          "name": "Bastet com Eladriel e Brandia",
+          "id": "bastet-brandia", "name": "Bastet com Eladriel e Brandia",
           "slots": ["bastet", "darion-light", "eladriel", "riley", "brandia"],
           "requiresDefeated": { "count": 3 },
           "plan": "Bastet, Darion e Riley dão proteção e cura. Eladriel recupera baixas e Brandia concentra o dano.",
@@ -109,7 +109,7 @@
           "sources": ["boss-teams"]
         },
         {
-          "name": "Feng Yan com Perna e Taranys",
+          "id": "feng-yan-perna", "name": "Feng Yan com Perna e Taranys",
           "slots": ["feng-yan", "perna", "taranys", "riley", "darion-light"],
           "requiresDefeated": { "count": 2, "kotos": true },
           "plan": "Feng Yan e Perna mantêm o dano. Riley cura, Darion reduz o dano sofrido e Taranys recupera baixas.",
@@ -117,7 +117,7 @@
           "sources": ["tartarus-feng-yan", "tartarus-feng-yan-alt"]
         },
         {
-          "name": "Theomars com dois revives",
+          "id": "theomars", "name": "Theomars com dois revives",
           "slots": ["eladriel", "taranys", "theomars", "riley", "darion-light"],
           "requiresDefeated": { "count": 1, "kotos": true },
           "plan": "Eladriel e Taranys fazem o revive, Darion 2A reduz o dano recebido e Riley sustenta Theomars.",

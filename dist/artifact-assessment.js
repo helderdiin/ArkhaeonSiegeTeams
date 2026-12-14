@@ -79,8 +79,8 @@ function restrictionFor(unit, type, inventory, monsterTypes) {
     item?.type === 2 && Object.hasOwn(artifactTypes, item.unit_style) && item.unit_style !== 98)?.unit_style;
 }
 
-// Three slots per kind. A candidate below third place can always be replaced by
-// a better one, because at most two other builds can use its slot.
+// Each slot needs only its top N candidates, where N is the number of slots.
+// At most N - 1 other builds can claim a candidate first.
 function assignPieces(choices) {
   let best = { count: -1, score: -Infinity };
   const used = new Set();

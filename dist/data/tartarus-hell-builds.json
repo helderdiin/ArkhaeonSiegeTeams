@@ -1,0 +1,180 @@
+{
+  "minimumRuneLevel": 12,
+  "runeProfiles": {
+    "setup": {
+      "sets": [["Swift", "Focus"], ["Swift", "Energy"], ["Violent", "Focus"]],
+      "main": { "2": [8], "4": [2], "6": [2, 12] },
+      "goals": { "spd": 110, "hp": 16000, "acc": 45, "def": 350 }
+    },
+    "healer": {
+      "sets": [["Violent", "Energy"], ["Swift", "Energy"], ["Violent", "Guard"]],
+      "main": { "2": [8], "4": [2, 6], "6": [2, 6] },
+      "goals": { "spd": 95, "hp": 19000, "def": 550 }
+    },
+    "final-healer": {
+      "sets": [["Swift", "Energy"], ["Swift", "Guard"], ["Energy", "Guard", "Endure"]],
+      "main": { "2": [8], "4": [2, 6], "6": [2, 6] },
+      "goals": { "spd": 85, "hp": 21000, "def": 600 }
+    },
+    "final-reviver": {
+      "sets": [["Swift", "Guard"], ["Swift", "Energy"], ["Energy", "Guard", "Endure"]],
+      "main": { "2": [8, 2], "4": [2, 6], "6": [2, 6] },
+      "goals": { "hp": 22000, "def": 700, "spd": 80, "res": 70 }
+    },
+    "final-tank": {
+      "sets": [["Energy", "Guard", "Energy"], ["Guard", "Guard", "Energy"], ["Swift", "Guard"]],
+      "main": { "2": [2, 6, 8], "4": [2, 6], "6": [2, 6] },
+      "goals": { "hp": 23000, "def": 850, "spd": 65 }
+    },
+    "damage": {
+      "sets": [["Rage", "Blade"], ["Fatal", "Blade"], ["Violent", "Blade"]],
+      "main": { "2": [4, 8], "4": [10, 9], "6": [4] },
+      "goals": { "atk": 1550, "cr": 95, "cd": 190, "spd": 55 }
+    },
+    "finisher": {
+      "sets": [["Rage", "Will"], ["Rage", "Blade"], ["Fatal", "Blade"]],
+      "main": { "2": [4], "4": [10, 9], "6": [4] },
+      "goals": { "atk": 1700, "cr": 90, "cd": 200, "hp": 8500 }
+    },
+    "sustained-damage": {
+      "sets": [["Vampire", "Blade"], ["Rage", "Blade"], ["Fatal", "Blade"]],
+      "main": { "2": [4, 8], "4": [10, 9], "6": [4, 2] },
+      "goals": { "atk": 1350, "cr": 95, "cd": 170, "hp": 12000 }
+    },
+    "wave-debuffer": {
+      "sets": [["Violent", "Focus"], ["Swift", "Focus"], ["Fatal", "Blade"]],
+      "main": { "2": [8, 4], "4": [10, 9], "6": [4] },
+      "goals": { "acc": 45, "spd": 85, "atk": 1200, "cr": 85, "cd": 150 }
+    },
+    "flat-damage": {
+      "sets": [["Fatal", "Guard"], ["Violent", "Guard"], ["Fatal", "Fight"]],
+      "main": { "2": [4, 8], "4": [4], "6": [4] },
+      "goals": { "atk": 1700, "def": 550, "spd": 70, "hp": 12000 }
+    },
+    "def-bruiser": {
+      "sets": [["Violent", "Guard"], ["Vampire", "Guard"], ["Guard", "Guard", "Revenge"]],
+      "main": { "2": [8, 6], "4": [6], "6": [6, 2] },
+      "goals": { "def": 1600, "hp": 14000, "spd": 65 }
+    },
+    "def-reviver": {
+      "sets": [["Violent", "Guard"], ["Swift", "Guard"], ["Guard", "Guard", "Energy"]],
+      "main": { "2": [8, 6], "4": [6, 10], "6": [6, 2] },
+      "goals": { "def": 1400, "hp": 15000, "spd": 75 }
+    },
+    "chow": {
+      "sets": [["Vampire", "Energy"], ["Vampire", "Blade"], ["Energy", "Energy", "Blade"], ["Energy", "Guard", "Blade"]],
+      "main": { "2": [2], "4": [10, 9, 2], "6": [2, 6] },
+      "goals": { "hp": 23000, "def": 600, "cr": 85, "cd": 155 }
+    },
+    "frodo": {
+      "sets": [["Vampire", "Blade"], ["Vampire", "Energy"], ["Vampire", "Guard"], ["Vampire", "Revenge"], ["Vampire", "Will"]],
+      "main": { "2": [2, 4], "4": [10, 9], "6": [4, 2] },
+      "goals": { "hp": 17500, "def": 550, "atk": 1350, "cr": 90, "cd": 175 }
+    },
+    "racuni": {
+      "sets": [["Energy", "Guard", "Energy"], ["Energy", "Guard", "Endure"], ["Guard", "Guard", "Energy"]],
+      "main": { "2": [2, 6], "4": [2, 6], "6": [2, 6] },
+      "goals": { "hp": 24000, "def": 1050 }
+    },
+    "racuni-damage": {
+      "sets": [["Fatal", "Blade"], ["Rage", "Energy"], ["Vampire", "Guard"]],
+      "main": { "2": [2, 4], "4": [10], "6": [4] },
+      "goals": { "hp": 19000, "def": 800, "atk": 1300, "cr": 80, "cd": 165 }
+    },
+    "icaru": {
+      "sets": [["Determination", "Determination", "Guard"], ["Determination", "Guard", "Guard"], ["Guard", "Guard", "Guard"], ["Determination", "Determination", "Determination"]],
+      "main": { "2": [6], "4": [6], "6": [6] },
+      "goals": { "def": 1900, "spd": 55, "acc": 35 }
+    },
+    "def-leader": {
+      "sets": [["Determination", "Determination", "Determination"], ["Determination", "Determination", "Guard"], ["Determination", "Guard", "Guard"]],
+      "main": { "2": [2, 6], "4": [2, 6], "6": [2, 6] },
+      "goals": { "hp": 10000, "def": 650 }
+    },
+    "nickel": {
+      "sets": [["Vampire", "Guard"], ["Vampire", "Revenge"], ["Vampire", "Blade"]],
+      "main": { "2": [6, 2], "4": [6, 10, 9], "6": [6] },
+      "goals": { "def": 1650, "hp": 14500, "cr": 85, "cd": 160 }
+    },
+    "manon": {
+      "sets": [["Vampire", "Guard"], ["Vampire", "Blade"], ["Vampire", "Revenge"]],
+      "main": { "2": [6, 2], "4": [10, 6, 9], "6": [6] },
+      "goals": { "def": 1600, "hp": 15000, "cr": 85, "cd": 155 }
+    },
+    "khmun": {
+      "sets": [["Violent", "Energy"], ["Swift", "Energy"], ["Vampire", "Energy"]],
+      "main": { "2": [8, 2], "4": [2, 10], "6": [2] },
+      "goals": { "hp": 25000, "def": 525, "spd": 80 }
+    },
+    "garo": {
+      "sets": [["Vampire", "Blade"], ["Vampire", "Revenge"], ["Vampire", "Guard"]],
+      "main": { "2": [8, 4], "4": [10, 9], "6": [4] },
+      "goals": { "spd": 90, "atk": 1500, "cr": 85, "cd": 175 }
+    }
+  },
+  "monsters": {
+    "galleon": { "runes": "setup", "role": "Buff de ATK e quebra de DEF nas ondas", "main": "HP", "lines": [409, 407] },
+    "konamiya": { "runes": "healer", "role": "Limpeza, cura e turno extra", "main": "HP", "lines": [406, 214] },
+    "teshar": { "runes": "damage", "role": "Limpeza das ondas com a passiva", "main": "ATK", "lines": [402, 401, 411] },
+    "chow": { "runes": "chow", "role": "Sobrevivência e dano solo", "main": "HP", "lines": [306, 214, 401, 301] },
+    "riley": { "runes": "healer", "role": "Cura, imunidade e buff de ATK", "main": "HP", "lines": [406, 214] },
+    "frodo": { "runes": "frodo", "role": "Dreno e limpeza solo", "main": "ATK", "lines": [215, 306, 301, 224] },
+    "icaru": { "runes": "icaru", "role": "Ataque conjunto e quebra de DEF", "main": "DEF", "lines": [407, 225, 220], "note": "A DEF efetiva para puxar três aliados depende da lead, dos sets do time e dos artefatos." },
+    "hraesvelg": { "runes": "setup", "role": "Buffs de ATK e SPD antes dos Lushens", "main": "HP", "lines": [408, 407, 214] },
+    "lushen": { "runes": "damage", "role": "Limpeza das ondas com a S3", "main": "ATK", "lines": [402, 222, 411] },
+    "racuni": { "runes": "racuni", "alternative": "racuni-damage", "role": "Limpeza e cura no solo", "main": "HP", "lines": [406, 306, 301] },
+    "homunculus-attack-water": { "runes": "damage", "role": "Dano em área nas ondas (rota de gelo)", "main": "ATK", "lines": [402, 401, 219] },
+    "mikene": { "runes": "def-leader", "role": "Lead de DEF e sets para os Icarus", "main": "DEF", "lines": [305, 214] },
+    "talc": { "runes": "def-leader", "role": "Lead de DEF e sets para os Icarus", "main": "DEF", "lines": [305, 405, 214] },
+    "nickel": { "runes": "nickel", "role": "Dreno e dano de DEF solo", "main": "DEF", "lines": [215, 305, 300, 220] },
+    "manon": { "runes": "manon", "role": "Dreno e contra-ataques no solo", "main": "DEF", "lines": [215, 305, 208, 300] },
+    "baleygr": { "runes": "finisher", "role": "Dano com Conhecimento na S3", "main": "ATK", "lines": [402, 223, 219] },
+    "beth": { "runes": "wave-debuffer", "role": "Quebra de DEF e dano em área", "main": "ATK", "lines": [409, 402, 401] },
+    "adriana": { "runes": "healer", "role": "Buff de ATK e SPD, imunidade e cura", "main": "HP", "lines": [404, 305, 214] },
+    "louise": { "runes": "healer", "role": "Escudo, imunidade e cura", "main": "HP", "lines": [406, 305, 214] },
+    "liam": { "runes": "finisher", "role": "Finalização com a S3", "main": "ATK", "lines": [402, 300, 223] },
+    "kaki": { "runes": "flat-damage", "role": "Dano em área de ATK e DEF", "main": "ATK", "lines": [302, 219, 220], "note": "Kaki não dá crítico. Priorize ATK e DEF." },
+    "shaina": { "runes": "wave-debuffer", "role": "Quebra de DEF em área e dano", "main": "ATK", "lines": [408, 401, 302, 407] },
+    "taranys": { "runes": "def-reviver", "role": "Revive e dano de DEF", "main": "DEF", "lines": [401, 214, 220] },
+    "amarna": { "runes": "healer", "role": "Revive, limpeza e cura", "main": "HP", "lines": [406, 407, 307] },
+    "perna": { "runes": "sustained-damage", "role": "Dano contínuo, cura e autorrevive", "main": "ATK", "lines": [401, 216, 214] },
+    "carlos": { "runes": "sustained-damage", "role": "Dano e finalização após baixas", "main": "ATK", "lines": [401, 302, 223] },
+    "eladriel": { "runes": "healer", "role": "Revive ativo e cura", "main": "HP", "lines": [405, 214] },
+    "khmun": { "runes": "khmun", "role": "Escudo e dano por HP", "main": "HP", "lines": [401, 218, 307] },
+    "colleen": { "runes": "healer", "role": "Cura, buff de ATK e redução de ATK", "main": "HP", "lines": [406, 407, 307] },
+    "belladeon": { "runes": "setup", "role": "Quebra de DEF e cura", "main": "HP", "lines": [407, 406, 307] },
+    "garo": { "runes": "garo", "role": "Dreno e dano nas torres", "main": "ATK", "lines": [215, 302, 401] },
+    "bastet": { "runes": "final-healer", "role": "Escudo e buff de ATK", "main": "HP", "lines": [408, 407, 214] },
+    "darion-light": { "runes": "final-tank", "role": "Mitigação passiva e quebras de ATK/DEF", "main": "DEF", "lines": [214, 407, 408] },
+    "brandia": { "runes": "finisher", "role": "Dano de S3 com debuffs no alvo", "main": "ATK", "lines": [402, 411, 224] },
+    "feng-yan": { "runes": "def-bruiser", "role": "Dano de DEF, contra-ataque e sustain", "main": "DEF", "lines": [220, 208, 407, 405] },
+    "theomars": { "runes": "sustained-damage", "role": "Dano e quebra de DEF na S2", "main": "ATK", "lines": [401, 400, 408, 224] }
+  },
+  "teams": {
+    "chow": {},
+    "frodo": {
+      "evidence": { "frodo": { "source": "frodo", "text": "O relato confirma Vampire no Frodo. O segundo set e os artefatos são sugestões." } }
+    },
+    "racuni": {
+      "evidence": { "racuni": { "source": "racuni", "text": "HP/DEF e Cura S3, dano e redução contra Água já foram usados no solo com outra escolta.", "additionalSource": "lab-hell", "additionalText": "Com os dois Lushens, foram relatadas as principais ATK% / CD / ATK% e HP% / CD / ATK%." } }
+    },
+    "nickel": {
+      "evidence": {
+        "mikene": { "source": "lab-hell", "text": "O relato usa Mikene de Determination para ajudar o Tricaru." },
+        "nickel": { "source": "nickel-tricaru", "text": "O relato usa Vampire e indica 85% de CR antes da vantagem elemental." }
+      }
+    },
+    "manon": {
+      "evidence": { "manon": { "source": "manon", "text": "O solo com Vampire foi relatado. Os artefatos e a escolta são sugestões." } }
+    },
+    "liam": {},
+    "baleygr-taranys": {
+      "evidence": { "baleygr": { "source": "lab-hell", "text": "Um clear com Amarna usou o Baleygr já runado para BJR5." } }
+    },
+    "perna-eladriel": {},
+    "khmun-perna": {},
+    "bastet-brandia": { "profiles": { "eladriel": "final-reviver", "riley": "final-healer" } },
+    "feng-yan-perna": { "profiles": { "taranys": "final-reviver", "riley": "final-healer" } },
+    "theomars": { "profiles": { "eladriel": "final-reviver", "taranys": "final-reviver", "riley": "final-healer" } }
+  }
+}

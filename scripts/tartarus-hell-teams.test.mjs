@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { prepareTartarusTeams, rankTartarusTeams } from "../dist/swex-tartarus.js";
+import { createTartarusBuildSearch, fitTartarusArtifacts, tartarusEquipmentSlots } from "../dist/tartarus-build-fit.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const catalog = read("../dist/data/monsters.json");
 const knowledge = read("../dist/data/tartarus-hell-teams.json");
-const [leos, kotos, guilles, tartarus] = prepareTartarusTeams(catalog, knowledge);
+const builds = read("../dist/data/tartarus-hell-builds.json");
+const [leos, kotos, guilles, tartarus] = prepareTartarusTeams(catalog, knowledge, builds);
 const byId = new Map(catalog.monsters.map((monster) => [monster.id, monster]));
 const baseStats = { con: 1000, atk: 800, def: 800, spd: 100, critical_rate: 15, critical_damage: 50, resist: 15, accuracy: 0 };
 
@@ -14,6 +16,7 @@ function profileWith(monsterIds) {
   const monstersById = Object.fromEntries(monsterIds.map((monsterId, index) => [index, {
     masterId: byId.get(monsterId).externalIds.com2us,
     unit_level: 40,
+    class: 6,
     runeIds: [],
     baseStats,
   }]));
@@ -28,10 +31,62 @@ test("oferece três times com cinco slots e fontes por chefe, antes de importar 
     for (const team of ranked) {
       assert.equal(team.slots.length, 5);
       assert.ok(team.slots.every(({ state }) => state === "reference"));
+      for (const [index, alternatives] of team.buildMonsters.entries()) {
+        for (const { id } of alternatives) {
+          const guide = team.builds[index][id];
+          assert.ok(guide.runes.combinations.length && guide.role && guide.main && guide.lines.length);
+          assert.ok(guide.references.every(({ url }) => new URL(url).protocol === "https:"));
+        }
+      }
       assert.ok(team.sources.length > 0);
       assert.ok(team.sources.every(({ url }) => new URL(url).protocol === "https:"));
     }
   }
+});
+
+test("Labirinto pode reaproveitar runas de uma composição em outra, sem repetir dentro do time", () => {
+  const { guide } = tartarusEquipmentSlots(rankTartarusTeams(leos, null).find(({ id }) => id === "frodo"))[1];
+  const rune = (slot, main, set, power) => ({
+    slot_no: slot, set_id: set, main: [main, power], substats: [[9, 12]], upgrade_curr: 15,
+  });
+  const mains = [3, 4, 5, 10, 1, 4];
+  const inventory = Object.fromEntries(mains.flatMap((main, index) => {
+    const slot = index + 1;
+    const set = slot <= 4 ? 11 : 4;
+    return [[slot, rune(slot, main, set, 50)], [slot + 6, rune(slot, main, set, 40)], [slot + 12, rune(slot, 11, set, 99)]];
+  }));
+  const solve = createTartarusBuildSearch(inventory, builds.minimumRuneLevel);
+  const unit = { id: "1", baseStats };
+  const firstComp = solve([{ guide, unit }, { guide, unit: { ...unit, id: "2" } }, { guide, unit: null }], []);
+  const secondComp = solve([{ guide, unit }], []);
+  const runeIds = firstComp.filter(Boolean).flatMap(({ runes }) => runes.map(({ id }) => id));
+  assert.equal(runeIds.length, 12);
+  assert.equal(new Set(runeIds).size, 12);
+  assert.equal(firstComp[2], null);
+  assert.ok(firstComp.slice(0, 2).every((build) => build.sets.includes("Vampire") && build.runes[3].main === "CD"));
+  assert.ok(secondComp[0].runes.every(({ id }) => runeIds.includes(id)));
+});
+
+test("Labirinto distribui artefatos por compatibilidade e repete a recomendação em outra composição", () => {
+  const policy = read("../dist/data/siege-artifact-assessment.json");
+  const { guide } = tartarusEquipmentSlots(rankTartarusTeams(leos, null).find(({ id }) => id === "racuni"))[3];
+  const carriers = [
+    { guide, unit: { id: "1", class: 6, attribute: 2, masterId: 100 } },
+    { guide, unit: { id: "2", class: 6, attribute: 2, masterId: 100 } },
+    { guide, unit: { id: "3", class: 5, attribute: 2, masterId: 100 } },
+  ];
+  const artifact = (type, restriction, amount) => ({
+    type, attribute: restriction, unit_style: restriction, main: [100, 1500], substats: [[406, amount]], level: 15,
+  });
+  const inventory = {
+    1: artifact(1, 2, 18), 2: artifact(1, 98, 12), 3: artifact(2, 4, 18), 4: artifact(2, 98, 12), 5: artifact(1, 1, 23),
+  };
+  const firstComp = fitTartarusArtifacts(carriers, inventory, policy, { 100: 4 });
+  const secondComp = fitTartarusArtifacts(carriers.slice(0, 1), inventory, policy, { 100: 4 });
+  const ids = (picks) => picks.flatMap(({ pieces }) => pieces.filter(Boolean).map(({ id }) => id)).sort();
+  assert.deepEqual(ids(firstComp), ["1", "2", "3", "4"]);
+  assert.deepEqual(ids(secondComp), ["1", "3"]);
+  assert.ok(firstComp.every(({ focus }) => focus.includes(406)));
 });
 
 test("aceita o equivalente de collab, exige a forma 2A e não conta a mesma cópia duas vezes", () => {
