@@ -1,10 +1,11 @@
 import { artifactSlots, describeArtifact, describeArtifactEffect } from "./artifact-assessment.js?v=artifacts";
-import { effectLabels, inspectRuneLoadout, statLabels } from "./rune-assessment.js?v=tartarus-builds";
+import { effectLabels, inspectRuneLoadout, statLabels } from "./rune-assessment.js?v=labyrinth-presets";
 import { createArtifactPresentation } from "./swex-artifact-review.js?v=artifacts";
 import { renderRunePiece } from "./swex-rune-piece.js?v=tartarus-builds";
-import { prepareTartarusBuilds, tartarusEquipmentSlots } from "./tartarus-build-fit.js?v=tartarus-builds";
+import { prepareTartarusBuilds, tartarusEquipmentSlots } from "./tartarus-build-fit.js?v=labyrinth-presets";
 
 const formKey = ({ familyId, element }) => `${familyId}:${element}`;
+const labyrinthBossDeckType = "11";
 const scenarios = [
   { label: "Não informado" },
   { label: "Nenhum derrotado", count: 0 },
@@ -43,9 +44,9 @@ export function prepareTartarusTeams(catalog, knowledge, builds) {
   }));
 }
 
-function inspectCopy(unit, runes, checks, leadOnly) {
+function inspectCopy(unit, runeIds, runes, checks, leadOnly) {
   if (leadOnly) return { training: [], met: [], needsCheck: [], adjustments: [] };
-  const loadout = inspectRuneLoadout(unit, unit.runeIds ?? [], runes);
+  const loadout = inspectRuneLoadout(unit, runeIds, runes);
   const training = [];
   if (unit.class < 6) training.push(`${unit.class}★`);
   if (unit.unit_level < 40) training.push(`nível ${unit.unit_level}`);
@@ -77,9 +78,18 @@ export function rankTartarusTeams(boss, profile, defeated = {}) {
     byMaster.get(unit.masterId).push({ ...unit, id });
   }
 
-  function matchTeam(team, priority) {
+  const presets = (profile?.deckPresets ?? []).filter(({ deckType }) => String(deckType) === labyrinthBossDeckType)
+    .map(({ unitIds, equipment, leaderUnitId, sequence }) => ({
+      members: new Set(unitIds.filter(Boolean).map(String)),
+      equipment: new Map((equipment ?? []).map((gear) => [String(gear.unitId), gear])),
+      leaderUnitId: String(leaderUnitId), sequence,
+    })).filter(({ members }) => members.size);
+  const isTrained = (unit, leadOnly) => leadOnly || (unit.class === 6 && unit.unit_level === 40);
+  const adjustments = (slot) => slot.adjustments.length + slot.needsCheck.length;
+
+  function matchSlots(team, preset) {
     const used = new Set();
-    const slots = team.slots.map((monsters, index) => {
+    return team.slots.map((monsters, index) => {
       if (!profile) return { monster: monsters[0], state: "reference" };
       const checks = (team.checks ?? []).filter((check) => check.slot === index);
       const leadOnly = team.leadOnlySlot === index;
@@ -87,36 +97,59 @@ export function rankTartarusTeams(boss, profile, defeated = {}) {
         const required = monster.gameData.awakenLevel;
         return monster.forms.flatMap((form) => (byMaster.get(form.externalIds.com2us) ?? [])
           .filter((unit) => !used.has(unit.id))
-          .map((unit) => ({
-            monster, unit, form,
-            qualified: form.gameData.awakenLevel >= required,
-            ...inspectCopy(unit, profile.runesById, checks, leadOnly),
-          })));
+          .map((unit) => {
+            const inPreset = preset?.members.has(unit.id) ?? false;
+            const presetEquipment = inPreset ? preset.equipment.get(unit.id) : undefined;
+            const keptLeader = inPreset && team.leaderSlot === index && preset.leaderUnitId === unit.id;
+            return {
+              monster, unit, form, inPreset, presetEquipment, keptLeader,
+              qualified: form.gameData.awakenLevel >= required,
+              ...inspectCopy(unit, presetEquipment?.runeIds ?? unit.runeIds ?? [], profile.runesById, checks, leadOnly),
+            };
+          }));
       });
-      const trained = ({ unit }) => leadOnly || (unit.class === 6 && unit.unit_level === 40);
       const [copy] = candidates.sort((a, b) => Number(b.qualified) - Number(a.qualified)
-        || Number(trained(b)) - Number(trained(a))
-        || a.adjustments.length + a.needsCheck.length - b.adjustments.length - b.needsCheck.length
+        || Number(isTrained(b.unit, leadOnly)) - Number(isTrained(a.unit, leadOnly))
+        || Number(b.inPreset) - Number(a.inPreset) || Number(b.keptLeader) - Number(a.keptLeader)
+        || adjustments(a) - adjustments(b)
         || a.training.length - b.training.length
         || (b.unit.unit_level ?? 0) - (a.unit.unit_level ?? 0));
       if (!copy) return { monster: monsters[0], state: "missing" };
       used.add(copy.unit.id);
       return { ...copy, state: copy.qualified ? "owned" : "awakening", leadOnly };
     });
-    const owned = slots.filter(({ state }) => state === "owned");
+  }
+
+  function matchTeam(team, priority) {
+    const [best] = [null, ...presets].map((preset) => {
+      const slots = matchSlots(team, preset);
+      const owned = slots.filter(({ state }) => state === "owned");
+      const trained = owned.filter(({ unit, leadOnly }) => isTrained(unit, leadOnly));
+      const saved = trained.filter(({ inPreset }) => inPreset);
+      if (preset && !saved.length) return null;
+      return {
+        slots, owned: owned.length, trained: trained.length, matched: saved.length,
+        savedBuilds: saved.filter(({ presetEquipment }) => presetEquipment).length,
+        exact: Boolean(preset?.members.size === slots.length && saved.length === slots.length),
+        keptLeader: saved.some(({ keptLeader }) => keptLeader),
+        buildGaps: owned.filter((slot) => adjustments(slot) + slot.training.length).length,
+        sequence: preset?.sequence ?? Infinity,
+      };
+    }).filter(Boolean).sort((a, b) => b.owned - a.owned || b.trained - a.trained || Number(b.exact) - Number(a.exact)
+      || b.matched - a.matched || b.savedBuilds - a.savedBuilds
+      || a.buildGaps - b.buildGaps || Number(b.keptLeader) - Number(a.keptLeader) || a.sequence - b.sequence);
     const requires = team.requiresDefeated;
     const scenarioFits = !requires || defeated.count === undefined
       || (defeated.count >= requires.count && (!requires.kotos || defeated.kotos));
     return {
-      ...team, slots, buildMonsters: team.slots, priority, scenarioFits,
-      owned: owned.length,
-      buildGaps: owned.filter(({ adjustments, needsCheck, training }) => adjustments.length || needsCheck.length || training.length).length,
+      ...team, ...best, buildMonsters: team.slots, priority, scenarioFits,
     };
   }
 
   return boss.teams.map(matchTeam).sort((a, b) => Number(b.scenarioFits) - Number(a.scenarioFits)
     || Number(b.owned === b.slots.length) - Number(a.owned === a.slots.length)
-    || b.owned - a.owned || a.buildGaps - b.buildGaps || a.priority - b.priority);
+    || b.owned - a.owned || Number(b.exact) - Number(a.exact)
+    || a.buildGaps - b.buildGaps || b.matched - a.matched || a.priority - b.priority);
 }
 
 function monsterName(monster) {
@@ -192,7 +225,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
     const crit = build?.stats.cr;
     return `<div class="labyrinth-inventory">
       <p><strong>Runas do seu JSON</strong></p>
-      ${build ? `<p>${html(build.sets.join(" + "))} · ${statValues.format(build.speed)} SPD</p>
+      ${build ? `<p>${html(build.sets.join(" + ") || "Sets incompletos")} · ${statValues.format(build.speed)} SPD</p>
         <p>${["hp", "atk", "def"].map((stat) => `+${statValues.format(build.stats[stat])} ${statLabels[stat]}`).join(" · ")}
           · ${crit}% CR${target && crit < target ? ` (referência de ${target}%)` : ""} · ${build.stats.cd}% CD</p>
         <div class="guild-fit-runes"><ol>${build.runes.map((rune) => renderRunePiece(rune, profile.runesById[rune.id], html)).join("")}</ol></div>`
@@ -241,7 +274,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
       ? " · artefatos indisponíveis" : ` · ${artifacts} ${artifacts === 1 ? "artefato" : "artefatos"}`}`;
   }
 
-  function renderTeam(team) {
+  function renderTeam(team, rank) {
     renderedTeams.set(team.id, team);
     const equipment = tartarusEquipmentSlots(team);
     const fullTeam = team.owned === team.slots.length;
@@ -253,7 +286,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
     const requirement = team.requiresDefeated ? conditionLabel(team.requiresDefeated) : "";
     const equippedChecks = team.slots.filter(({ state, adjustments, needsCheck, met }) =>
       state === "owned" && (adjustments.length || needsCheck.length || met.length));
-    return `<li class="labyrinth-team">
+    return `<li class="labyrinth-team" value="${rank}">
       <div class="labyrinth-team-heading">
         <h4>${html(team.name)}</h4>
         ${fit ? `<span class="labyrinth-fit" data-complete="${complete}">${html(fit)}</span>` : ""}
@@ -281,7 +314,15 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
 
   function renderBossTeams(boss, section) {
     const teams = rankTartarusTeams(boss, profile, scenarios[scenarioIndex]);
-    section.querySelector("ol").innerHTML = teams.map(renderTeam).join("");
+    const [first, ...alternatives] = teams;
+    const list = section.querySelector("[data-labyrinth-teams]");
+    const wasOpen = list.querySelector(".labyrinth-more")?.open;
+    list.innerHTML = `<ol role="list">${first ? renderTeam(first, 1) : ""}</ol>
+      ${alternatives.length ? `<details class="labyrinth-more"${wasOpen ? " open" : ""}>
+        <summary><span class="labyrinth-more-show">Ver mais ${alternatives.length} ${alternatives.length === 1 ? "time" : "times"}</span>
+          <span class="labyrinth-more-hide">Recolher outros times</span></summary>
+        <ol role="list" start="2">${alternatives.map((team, index) => renderTeam(team, index + 2)).join("")}</ol>
+      </details>` : ""}`;
     const status = section.querySelector("[data-labyrinth-scenario-status]");
     if (status) status.textContent = teams.some(({ scenarioFits }) => scenarioFits)
       ? "" : "Nenhum dos três times tem referência de Auto Hell para este cenário.";
@@ -309,7 +350,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
           ${scenarios.map(({ label }, index) => `<option value="${index}" ${index === scenarioIndex ? "selected" : ""}>${label}</option>`).join("")}
         </select>
       </label><p class="labyrinth-scenario-status" data-labyrinth-scenario-status role="status"></p>` : ""}
-      <ol role="list"></ol>
+      <div class="labyrinth-teams" data-labyrinth-teams></div>
     </section>`).join("");
     bosses.forEach((boss, index) => renderBossTeams(boss, results.children[index]));
   }
@@ -346,7 +387,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
     updateEquipment(id);
     try {
       if (!worker) {
-        worker = new Worker(new URL("./tartarus-build-fit-worker.js?v=tartarus-builds", import.meta.url), { type: "module" });
+        worker = new Worker(new URL("./tartarus-build-fit-worker.js?v=labyrinth-presets", import.meta.url), { type: "module" });
         worker.addEventListener("message", ({ data }) => {
           pending.delete(data.id);
           fits.set(data.id, data);

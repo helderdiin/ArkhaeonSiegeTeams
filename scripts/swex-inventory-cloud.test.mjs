@@ -134,6 +134,20 @@ test("distingue export sem lista de pré-sets de export com lista vazia", () => 
   assert.deepEqual(sanitizeSwexInventory(normalizeSwexProfile({ ...raw, deck_list: {} })).deckPresets, []);
 });
 
+test("atualiza um backup antigo com os pré-sets do Labirinto da mesma captura", async () => {
+  const store = createFixture();
+  await store.call({ body: gzip(profile) });
+  const deckPresets = [{
+    deckType: 11, sequence: 3, unitIds: [12], leaderUnitId: 12,
+    equipment: [{ unitId: 12, runeIds: [567], artifactIds: [25] }],
+  }];
+  assert.equal((await (await store.call({ body: gzip({ ...profile, deckPresets }) })).json()).result, "saved");
+  const response = await store.call({ wizardId: 12345 });
+  const restored = JSON.parse(gunzipSync(Buffer.from(await response.arrayBuffer())));
+  assert.equal(restored.capturedAt, profile.capturedAt);
+  assert.deepEqual(restored.deckPresets, deckPresets);
+});
+
 test("normaliza a data de captura e filtra chaves de sessão até em objetos internos", () => {
   const raw = { wizard_info: { wizard_id: 12345, wizard_name: "Jogador", session_key: "private" }, unit_list: [],
     tvalue: Date.parse(newer) / 1000, session_key: "private" };

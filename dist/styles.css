@@ -1267,10 +1267,17 @@ main { width: min(1180px, calc(100% - 48px)); }
 .labyrinth-boss > header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; min-height: 42px; }
 .labyrinth-boss > header h3 { margin: 0; color: #f0eee6; font-size: 21px; line-height: 1.25; }
 .labyrinth-boss > header small, .labyrinth-condition, .labyrinth-scenario-status { color: #bdc9c9; font-size: 13px; }
-.labyrinth-boss > ol { margin: 0; padding: 0; border: 1px solid #365158; border-radius: 12px; background: #192b2f; }
-.labyrinth-team { padding: 13px 14px 4px 36px; position: relative; list-style: none; counter-increment: list-item; }
+.labyrinth-teams { border: 1px solid #365158; border-radius: 12px; background: #192b2f; }
+.labyrinth-teams > ol, .labyrinth-more > ol { margin: 0; padding: 0; }
+.labyrinth-more { border-top: 1px solid #365158; }
+.labyrinth-more > summary { min-height: 44px; padding: 11px 14px; cursor: pointer; color: #b5dace; font-size: 13px; font-weight: 700; }
+.labyrinth-more > summary:hover { background: #223b40; }
+.labyrinth-more[open] > ol { border-top: 1px solid #365158; }
+.labyrinth-more:not([open]) > summary { border-radius: 0 0 11px 11px; }
+.labyrinth-more[open] .labyrinth-more-show, .labyrinth-more:not([open]) .labyrinth-more-hide { display: none; }
+.labyrinth-team { padding: 13px 14px 4px 36px; position: relative; list-style: none; }
 .labyrinth-team + .labyrinth-team { border-top: 1px solid #365158; }
-.labyrinth-team::before { position: absolute; top: 14px; left: 13px; content: counter(list-item) "."; color: #a9c9d6; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.labyrinth-team::before { position: absolute; top: 14px; left: 13px; content: attr(value) "."; color: #a9c9d6; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .labyrinth-team-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
 .labyrinth-team-heading h4 { margin: 0; font-size: 16px; line-height: 1.35; }
 .labyrinth-fit { color: #edc380; font-size: 12px; font-weight: 700; }

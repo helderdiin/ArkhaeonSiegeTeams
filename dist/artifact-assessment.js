@@ -82,23 +82,26 @@ function restrictionFor(unit, type, inventory, monsterTypes) {
 // Each slot needs only its top N candidates, where N is the number of slots.
 // At most N - 1 other builds can claim a candidate first.
 function assignPieces(choices) {
-  let best = { count: -1, score: -Infinity };
+  let best = { count: -1, preferred: 0, score: -Infinity };
   const used = new Set();
   const picked = [];
-  function visit(slot, count, score) {
+  function visit(slot, count, preferred, score) {
     if (slot === choices.length) {
-      if (count > best.count || (count === best.count && score > best.score)) best = { count, score, picked: [...picked] };
+      if (count > best.count || (count === best.count
+          && (preferred > best.preferred || (preferred === best.preferred && score > best.score)))) {
+        best = { count, preferred, score, picked: [...picked] };
+      }
       return;
     }
     for (const piece of [...choices[slot], null]) {
       if (piece && used.has(piece.id)) continue;
       picked[slot] = piece;
       if (piece) used.add(piece.id);
-      visit(slot + 1, count + Number(Boolean(piece)), score + (piece?.priority ?? 0));
+      visit(slot + 1, count + Number(Boolean(piece)), preferred + Number(Boolean(piece?.preferred)), score + (piece?.priority ?? 0));
       if (piece) used.delete(piece.id);
     }
   }
-  visit(0, 0, 0);
+  visit(0, 0, 0, 0);
   return best.picked;
 }
 
@@ -108,9 +111,12 @@ export function addArtifactRecommendations(picks, entries, inventory, decks, pol
   const allocated = new Set();
   const reserved = isDefense ? decks.map(({ equipment }) =>
     (equipment ?? []).flatMap(({ artifactIds }) => (artifactIds ?? []).filter(Boolean).map(String))) : [];
+  const preferredIds = new Set(picks.flatMap(({ fit }) =>
+    fit.builds.flatMap(({ preferredArtifactIds }) => (preferredArtifactIds ?? []).filter(Boolean).map(String))));
   const pool = Object.entries(inventory).flatMap(([id, artifact]) => {
     const piece = describeArtifact(artifact);
-    return piece.level >= policy.minimumLevel && piece.main && Object.hasOwn(artifactSlots, piece.type) ? [{ id, ...piece }] : [];
+    return (piece.level >= policy.minimumLevel || preferredIds.has(id))
+      && piece.main && Object.hasOwn(artifactSlots, piece.type) ? [{ id, ...piece }] : [];
   });
   const byPiece = new Map(pool.map((piece) => [piece.id, piece]));
 
@@ -124,11 +130,14 @@ export function addArtifactRecommendations(picks, entries, inventory, decks, pol
       const override = ruledContext?.slots?.[index] ?? {};
       const role = override.role ?? policy.runeRoles[build.artifactRole] ?? policy.defaultRole;
       const targets = { ...ruledContext?.targets, ...override.targets };
-      return { unit, role, override, targets, pieces: [] };
+      return {
+        unit, role, override, targets, pieces: [],
+        preferredIds: new Set((build.preferredArtifactIds ?? []).filter(Boolean).map(String)),
+      };
     });
 
     for (const type of [1, 2]) {
-      const choices = slots.map(({ unit, role, override, targets, pieces }) => {
+      const choices = slots.map(({ unit, role, override, targets, pieces, preferredIds }) => {
         if (unit?.class !== 6) return [];
         const restriction = restrictionFor(unit, type, inventory, monsterTypes);
         const weights = { ...override.weights };
@@ -139,6 +148,7 @@ export function addArtifactRecommendations(picks, entries, inventory, decks, pol
           return { code: Number(code), target, left: Math.max(0, target - value) };
         });
         return pool.filter((piece) => piece.type === type && (piece.restriction === 98 || piece.restriction === restriction)
+          && (piece.level >= policy.minimumLevel || preferredIds.has(piece.id))
           && !blocked.has(piece.id)).map((piece) => {
           const scores = scoreArtifact(piece, policy, role, { ...override, weights });
           const outstanding = outstandingTargets.reduce((sum, { code, target, left }) => {
@@ -146,8 +156,9 @@ export function addArtifactRecommendations(picks, entries, inventory, decks, pol
             return sum + Math.min(value, left) / target;
           }, 0);
           const priority = scores.weighted + (scores.rolls ?? 0) * 0.1 + outstanding * policy.targetBonus;
-          return { id: piece.id, scores, priority };
-        }).sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id)).slice(0, slots.length);
+          return { id: piece.id, scores, priority, preferred: preferredIds.has(piece.id) };
+        }).sort((a, b) => Number(b.preferred) - Number(a.preferred)
+          || b.priority - a.priority || a.id.localeCompare(b.id)).slice(0, slots.length);
       });
       assignPieces(choices).forEach((piece, index) => {
         slots[index].pieces.push(piece ? { id: piece.id, ...piece.scores } : null);

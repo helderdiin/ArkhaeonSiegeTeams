@@ -1,5 +1,5 @@
-import { fetchArtifactPolicy } from "./artifact-assessment.js?v=artifacts";
-import { createTartarusBuildSearch, fitTartarusArtifacts } from "./tartarus-build-fit.js?v=tartarus-builds";
+import { fetchArtifactPolicy } from "./artifact-assessment.js?v=labyrinth-presets";
+import { createTartarusBuildSearch, fitTartarusArtifacts } from "./tartarus-build-fit.js?v=labyrinth-presets";
 
 let searchRunes;
 let inventory;

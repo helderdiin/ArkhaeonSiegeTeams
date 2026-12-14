@@ -1,5 +1,5 @@
-import { addArtifactRecommendations } from "./artifact-assessment.js?v=artifacts";
-import { createTeamRuneSearch, effectLabels, isRuneCombination, statLabels } from "./rune-assessment.js?v=tartarus-builds";
+import { addArtifactRecommendations } from "./artifact-assessment.js?v=labyrinth-presets";
+import { createTeamRuneSearch, describeSavedRuneBuild, effectLabels, isRuneCombination, statLabels } from "./rune-assessment.js?v=labyrinth-presets";
 
 function compileRuneProfile(key, { sets, main, goals }) {
   const targets = Object.entries(goals);
@@ -37,11 +37,11 @@ export function prepareTartarusBuilds(knowledge, builds) {
 }
 
 export function tartarusEquipmentSlots(team) {
-  return team.slots.map(({ monster, state, unit }, index) => {
+  return team.slots.map(({ monster, state, unit, presetEquipment }, index) => {
     const guide = team.builds[index][monster.id];
     const leadOnly = team.leadOnlySlot === index;
     const trained = unit?.class === 6 && unit.unit_level === 40;
-    return { guide, leadOnly, unit: state === "owned" && (trained || leadOnly) ? unit : null };
+    return { guide, leadOnly, presetEquipment, unit: state === "owned" && (trained || leadOnly) ? unit : null };
   });
 }
 
@@ -53,8 +53,22 @@ export function createTartarusBuildSearch(runes, minimumRuneLevel) {
       || Number(checks.some((check) => check.slot === b)) - Number(checks.some((check) => check.slot === a))
       || slots[a].guide.runes.combinations.length - slots[b].guide.runes.combinations.length);
 
-    let states = [{ builds: Array(slots.length).fill(null), used: new Set(), count: 0, quality: 0 }];
+    // Reserve compatible sets from the selected deck before choosing any new pieces.
+    const saved = Array(slots.length).fill(null);
+    const reserved = new Set();
     for (const index of order) {
+      const { unit, presetEquipment } = slots[index];
+      if (!presetEquipment?.runeIds.length) continue;
+      const build = describeSavedRuneBuild(unit, presetEquipment.runeIds, runes);
+      const meetsChecks = checks.filter(({ slot }) => slot === index).every(({ set, minCrit }) =>
+        (!set || build?.sets.includes(set)) && (!minCrit || build?.stats.cr >= minCrit));
+      if (!build || !meetsChecks || build.runes.some(({ id }) => reserved.has(id))) continue;
+      saved[index] = build;
+      build.runes.forEach(({ id }) => reserved.add(id));
+    }
+    let states = [{ builds: saved, used: reserved, count: 0, quality: 0 }];
+    for (const index of order) {
+      if (saved[index]) continue;
       const { guide, unit, leadOnly } = slots[index];
       const minCrit = checks.find(({ slot }) => slot === index)?.minCrit ?? 0;
       const next = states.flatMap((state) => {
@@ -91,7 +105,9 @@ export function fitTartarusArtifacts(slots, inventory, policy, monsterTypes) {
     plans: { [id]: { [id]: { slots: artifactSlots } } },
   };
   const entries = [{ id, cards: slots.map(({ unit }) => ({ fitUnits: unit ? [unit] : [] })) }];
-  const fit = { planId: id, builds: slots.map(({ unit }) => ({ unitId: unit?.id })) };
+  const fit = { planId: id, builds: slots.map(({ unit, presetEquipment }) => ({
+    unitId: unit?.id, preferredArtifactIds: presetEquipment?.artifactIds,
+  })) };
   addArtifactRecommendations([{ id, fit }], entries, inventory, [], settings, monsterTypes, "labyrinth");
   return fit.builds.map(({ artifacts }) => artifacts);
 }

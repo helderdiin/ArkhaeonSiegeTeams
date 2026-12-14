@@ -1,4 +1,4 @@
-import { createSwexAccountView } from "./swex-account.js?v=tartarus-builds";
+import { createSwexAccountView } from "./swex-account.js?v=labyrinth-top-team";
 import { readStoredSwexProfile, readSwexFile, storeSwexProfile, swexProfileKey } from "./swex-profile.js?v=deck-presets";
 
 const STORAGE_KEYS = {

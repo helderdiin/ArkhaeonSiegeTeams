@@ -4,7 +4,7 @@ import { createSiegeDupeView } from "./swex-dupes.js?v=active";
 import { createSwexRuneReview } from "./swex-rune-review.js?v=g2";
 import { createGuildCompositionViews } from "./swex-guild-compositions.js?v=tartarus-builds";
 import { createSwexArtifactReview } from "./swex-artifact-review.js?v=artifacts";
-import { createTartarusLabyrinthView } from "./swex-tartarus.js?v=tartarus-builds";
+import { createTartarusLabyrinthView } from "./swex-tartarus.js?v=labyrinth-top-team";
 
 const formatNumber = new Intl.NumberFormat("pt-BR");
 const formatDate = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });

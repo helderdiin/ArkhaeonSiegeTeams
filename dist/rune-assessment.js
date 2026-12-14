@@ -287,10 +287,28 @@ function describeBuild(role, chosen, combination) {
     sets: combination.map(({ name }) => name),
     speed: role.base[3] + bonuses[3],
     stats: Object.fromEntries(statKeys.map((key, index) => [key, bonuses[index]])),
-    runes: chosen.used.map(({ id, rune, stats }) => ({
-      id, slot: rune.slot_no, set: setsById.get(rune.set_id)?.name ?? "Intangible",
-      main: effectLabels[rune.main[0]], level: rune.upgrade_curr, speed: stats[3],
-    })).sort((a, b) => a.slot - b.slot),
+    runes: chosen.used.map(({ id, rune, stats }) => ({ ...runePiece(id, rune), speed: stats[3] }))
+      .sort((a, b) => a.slot - b.slot),
+  };
+}
+
+function runePiece(id, rune) {
+  return {
+    id, slot: rune.slot_no, set: setsById.get(rune.set_id)?.name ?? (rune.set_id === wildcard ? "Intangible" : "Set desconhecido"),
+    main: effectLabels[rune.main?.[0]] ?? "—", level: rune.upgrade_curr,
+  };
+}
+
+export function describeSavedRuneBuild(unit, runeIds, inventory) {
+  const ids = [...new Set(runeIds.map(String))].filter((id) => inventory[id]);
+  const loadout = inspectRuneLoadout(unit, ids, inventory);
+  if (!loadout.stats) return null;
+  if (ids.some((id) => !runeEffects[inventory[id].main?.[0]] || !Number.isFinite(inventory[id].main[1]))) return null;
+  return {
+    sets: loadout.sets,
+    speed: loadout.stats.spd.total,
+    stats: Object.fromEntries(statKeys.map((key, index) => [key, loadout.stats[key][index < 4 ? "bonus" : "total"]])),
+    runes: ids.map((id) => runePiece(id, inventory[id])).sort((a, b) => a.slot - b.slot),
   };
 }
 

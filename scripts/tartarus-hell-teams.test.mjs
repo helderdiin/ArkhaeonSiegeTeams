@@ -65,6 +65,15 @@ test("Labirinto pode reaproveitar runas de uma composição em outra, sem repeti
   assert.equal(firstComp[2], null);
   assert.ok(firstComp.slice(0, 2).every((build) => build.sets.includes("Vampire") && build.runes[3].main === "CD"));
   assert.ok(secondComp[0].runes.every(({ id }) => runeIds.includes(id)));
+
+  const saved = {
+    guide, unit: { ...unit, id: "2" },
+    presetEquipment: { runeIds: [7, 8, 9, 10, 11, 12] },
+  };
+  const withPreset = solve([{ guide, unit }, saved], []);
+  assert.deepEqual(withPreset[1].runes.map(({ id }) => id), ["7", "8", "9", "10", "11", "12"]);
+  assert.deepEqual(withPreset[0].runes.map(({ id }) => id), ["1", "2", "3", "4", "5", "6"]);
+  assert.ok(solve([saved], [{ slot: 0, set: "Vampire" }])[0]);
 });
 
 test("Labirinto distribui artefatos por compatibilidade e repete a recomendação em outra composição", () => {
@@ -87,6 +96,35 @@ test("Labirinto distribui artefatos por compatibilidade e repete a recomendaçã
   assert.deepEqual(ids(firstComp), ["1", "2", "3", "4"]);
   assert.deepEqual(ids(secondComp), ["1", "3"]);
   assert.ok(firstComp.every(({ focus }) => focus.includes(406)));
+
+  inventory[6] = { ...artifact(1, 2, 6), level: 9 };
+  const withPreset = fitTartarusArtifacts([
+    carriers[0], { ...carriers[1], presetEquipment: { artifactIds: [6, 4] } },
+  ], inventory, policy, { 100: 4 });
+  assert.deepEqual(withPreset.map(({ pieces }) => pieces.map(({ id }) => id)), [["1", "3"], ["6", "4"]]);
+});
+
+test("encaixa pré-sets de Boss por cópia do monstro, sem misturar decks nem usar outros modos", () => {
+  const profile = profileWith(["chow", "baleygr", "kaki", "shaina", "riley", "taranys", "riley", "eladriel", "bastet", "darion-light", "brandia"]);
+  const row = (unitId, id) => ({ unitId, runeIds: [id], artifactIds: [id] });
+  const deck = (deckType, sequence, unitIds, equipment) => ({ deckType, sequence, unitIds, equipment });
+  profile.deckPresets = [
+    deck(6, 1, [1, 2, 3, 4, 5], [row(4, 61)]),
+    deck(11, 1, [1, 2, 3, 5], [row(5, 111)]),
+    deck(11, 3, [6, 2, 1, 5, 3], [row(6, 113)]),
+    deck(11, 5, [8, 9, 7, 4, 10], [row(4, 115)]),
+  ];
+  const [guillesFit] = rankTartarusTeams(guilles, profile);
+  assert.equal(guillesFit.id, "baleygr-taranys");
+  assert.equal(guillesFit.exact, true);
+  assert.equal(guillesFit.slots[3].unit.id, "6");
+  assert.deepEqual(guillesFit.slots[3].presetEquipment, row(6, 113));
+  assert.equal(guillesFit.slots[4].presetEquipment, undefined);
+
+  const [tartarusFit] = rankTartarusTeams(tartarus, profile, { count: 3, kotos: true });
+  assert.equal(tartarusFit.id, "bastet-brandia");
+  assert.equal(tartarusFit.slots[3].unit.id, "4");
+  assert.deepEqual(tartarusFit.slots[3].presetEquipment, row(4, 115));
 });
 
 test("aceita o equivalente de collab, exige a forma 2A e não conta a mesma cópia duas vezes", () => {
