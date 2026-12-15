@@ -1,5 +1,5 @@
 import { fetchArtifactPolicy } from "./artifact-assessment.js?v=labyrinth-presets";
-import { createTartarusBuildSearch, fitTartarusArtifacts } from "./tartarus-build-fit.js?v=labyrinth-presets";
+import { createTartarusBuildSearch, fitTartarusArtifacts } from "./tartarus-build-fit.js?v=monster-subjugation";
 
 let searchRunes;
 let inventory;
@@ -11,9 +11,9 @@ self.addEventListener("message", async ({ data }) => {
     inventory = data.artifacts;
     return;
   }
-  const { id, slots, checks } = data;
+  const { id, slots, checks, speedTiers } = data;
   try {
-    const runes = searchRunes(slots, checks);
+    const runes = searchRunes(slots, checks, speedTiers);
     artifactSettings ??= Promise.all([
       fetchArtifactPolicy(),
       fetch(new URL("./data/artifact-monster-types.json", import.meta.url)).then((response) => {

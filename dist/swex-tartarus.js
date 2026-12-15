@@ -2,10 +2,11 @@ import { artifactSlots, describeArtifact, describeArtifactEffect } from "./artif
 import { effectLabels, inspectRuneLoadout, statLabels } from "./rune-assessment.js?v=labyrinth-presets";
 import { createArtifactPresentation } from "./swex-artifact-review.js?v=artifacts";
 import { renderRunePiece } from "./swex-rune-piece.js?v=tartarus-builds";
-import { prepareTartarusBuilds, tartarusEquipmentSlots } from "./tartarus-build-fit.js?v=labyrinth-presets";
+import { prepareTartarusBuilds, tartarusEquipmentSlots } from "./tartarus-build-fit.js?v=monster-subjugation";
 
 const formKey = ({ familyId, element }) => `${familyId}:${element}`;
 const labyrinthBossDeckType = "11";
+const subjugationDeckType = "27";
 const scenarios = [
   { label: "Não informado" },
   { label: "Nenhum derrotado", count: 0 },
@@ -14,6 +15,12 @@ const scenarios = [
   { label: "Só Leos ou Guilles", count: 1 },
   { label: "Leos e Guilles", count: 2 },
   { label: "Todos derrotados", count: 3, kotos: true },
+];
+const slimeElements = [
+  { label: "Não informado" },
+  { label: "Fogo", element: "fire" },
+  { label: "Água", element: "water" },
+  { label: "Vento", element: "wind" },
 ];
 const statValues = new Intl.NumberFormat("pt-BR");
 
@@ -46,16 +53,16 @@ export function prepareTartarusTeams(catalog, knowledge, builds) {
 
 function inspectCopy(unit, runeIds, runes, checks, leadOnly) {
   if (leadOnly) return { training: [], met: [], needsCheck: [], adjustments: [] };
-  const loadout = inspectRuneLoadout(unit, runeIds, runes);
+  const loadout = runeIds && inspectRuneLoadout(unit, runeIds, runes);
   const training = [];
   if (unit.class < 6) training.push(`${unit.class}★`);
   if (unit.unit_level < 40) training.push(`nível ${unit.unit_level}`);
-  if (loadout.equipped < 6) training.push(`${loadout.equipped} de 6 runas equipadas`);
+  if (loadout && loadout.equipped < 6) training.push(`${loadout.equipped} de 6 runas equipadas`);
 
   const met = [];
   const needsCheck = [];
   const adjustments = [];
-  for (const check of checks) {
+  for (const check of loadout ? checks : []) {
     if (check.set) {
       if (loadout.sets.includes(check.set)) met.push(check.set);
       else if (!loadout.stats || loadout.uncertainSet) needsCheck.push(`confirmar ${check.set}`);
@@ -78,7 +85,11 @@ export function rankTartarusTeams(boss, profile, defeated = {}) {
     byMaster.get(unit.masterId).push({ ...unit, id });
   }
 
-  const presets = (profile?.deckPresets ?? []).filter(({ deckType }) => String(deckType) === labyrinthBossDeckType)
+  const isSubjugation = Number.isInteger(boss.presetGroup);
+  // Subjugation uses deck type 27. The hundreds in deck_seq identify the phase.
+  const presets = (profile?.deckPresets ?? []).filter(({ deckType, sequence }) => isSubjugation
+    ? String(deckType) === subjugationDeckType && Math.floor(sequence / 100) === boss.presetGroup
+    : String(deckType) === labyrinthBossDeckType)
     .map(({ unitIds, equipment, leaderUnitId, sequence }) => ({
       members: new Set(unitIds.filter(Boolean).map(String)),
       equipment: new Map((equipment ?? []).map((gear) => [String(gear.unitId), gear])),
@@ -93,6 +104,7 @@ export function rankTartarusTeams(boss, profile, defeated = {}) {
       if (!profile) return { monster: monsters[0], state: "reference" };
       const checks = (team.checks ?? []).filter((check) => check.slot === index);
       const leadOnly = team.leadOnlySlot === index;
+      const passiveOnly = team.passiveSlot === index;
       const candidates = monsters.flatMap((monster) => {
         const required = monster.gameData.awakenLevel;
         return monster.forms.flatMap((form) => (byMaster.get(form.externalIds.com2us) ?? [])
@@ -104,19 +116,20 @@ export function rankTartarusTeams(boss, profile, defeated = {}) {
             return {
               monster, unit, form, inPreset, presetEquipment, keptLeader,
               qualified: form.gameData.awakenLevel >= required,
-              ...inspectCopy(unit, presetEquipment?.runeIds ?? unit.runeIds ?? [], profile.runesById, checks, leadOnly),
+              ...inspectCopy(unit, presetEquipment?.runeIds ?? (isSubjugation ? null : unit.runeIds ?? []),
+                profile.runesById, checks, leadOnly || passiveOnly),
             };
           }));
       });
       const [copy] = candidates.sort((a, b) => Number(b.qualified) - Number(a.qualified)
-        || Number(isTrained(b.unit, leadOnly)) - Number(isTrained(a.unit, leadOnly))
+        || Number(isTrained(b.unit, leadOnly || passiveOnly)) - Number(isTrained(a.unit, leadOnly || passiveOnly))
         || Number(b.inPreset) - Number(a.inPreset) || Number(b.keptLeader) - Number(a.keptLeader)
         || adjustments(a) - adjustments(b)
         || a.training.length - b.training.length
         || (b.unit.unit_level ?? 0) - (a.unit.unit_level ?? 0));
       if (!copy) return { monster: monsters[0], state: "missing" };
       used.add(copy.unit.id);
-      return { ...copy, state: copy.qualified ? "owned" : "awakening", leadOnly };
+      return { ...copy, state: copy.qualified ? "owned" : "awakening", leadOnly, passiveOnly };
     });
   }
 
@@ -124,12 +137,13 @@ export function rankTartarusTeams(boss, profile, defeated = {}) {
     const [best] = [null, ...presets].map((preset) => {
       const slots = matchSlots(team, preset);
       const owned = slots.filter(({ state }) => state === "owned");
-      const trained = owned.filter(({ unit, leadOnly }) => isTrained(unit, leadOnly));
+      const trained = owned.filter(({ unit, leadOnly, passiveOnly }) => isTrained(unit, leadOnly || passiveOnly));
       const saved = trained.filter(({ inPreset }) => inPreset);
       if (preset && !saved.length) return null;
       return {
         slots, owned: owned.length, trained: trained.length, matched: saved.length,
-        savedBuilds: saved.filter(({ presetEquipment }) => presetEquipment).length,
+        savedBuilds: saved.filter(({ presetEquipment }) =>
+          presetEquipment?.runeIds.some(Boolean) || presetEquipment?.artifactIds.some(Boolean)).length,
         exact: Boolean(preset?.members.size === slots.length && saved.length === slots.length),
         keptLeader: saved.some(({ keptLeader }) => keptLeader),
         buildGaps: owned.filter((slot) => adjustments(slot) + slot.training.length).length,
@@ -139,10 +153,11 @@ export function rankTartarusTeams(boss, profile, defeated = {}) {
       || b.matched - a.matched || b.savedBuilds - a.savedBuilds
       || a.buildGaps - b.buildGaps || Number(b.keptLeader) - Number(a.keptLeader) || a.sequence - b.sequence);
     const requires = team.requiresDefeated;
-    const scenarioFits = !requires || defeated.count === undefined
-      || (defeated.count >= requires.count && (!requires.kotos || defeated.kotos));
+    const scenarioFits = (!requires || defeated.count === undefined
+      || (defeated.count >= requires.count && (!requires.kotos || defeated.kotos)))
+      && (!defeated.element || !team.bossElements || team.bossElements.includes(defeated.element));
     return {
-      ...team, ...best, buildMonsters: team.slots, priority, scenarioFits,
+      ...team, ...best, buildMonsters: team.slots, priority, scenarioFits, preservePreset: isSubjugation,
     };
   }
 
@@ -163,11 +178,16 @@ function conditionLabel({ count, kotos }) {
   return kotos && count === 2 ? "Kotos e mais 1 derrotados" : "Kotos derrotado";
 }
 
-export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPortrait }) {
+export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPortrait }, mode = "tartarus") {
+  const isSubjugation = mode === "subjugation";
+  const dataPrefix = isSubjugation ? "monster-subjugation" : "tartarus-hell";
+  const headingPrefix = isSubjugation ? "subjugation" : "labyrinth";
+  const options = isSubjugation ? slimeElements : scenarios;
   const context = panel.querySelector("[data-labyrinth-context]");
   const jump = panel.querySelector("[data-labyrinth-jump]");
   const results = panel.querySelector("[data-labyrinth-bosses]");
-  const isFinalBoss = (boss) => boss.id === "tartarus";
+  const isFinalBoss = (boss) => boss.id === (isSubjugation ? "king-slime" : "tartarus");
+  const headingId = (id) => `${headingPrefix}-${id}`;
   const artifactUI = createArtifactPresentation(html);
   const renderedTeams = new Map();
   const fits = new Map();
@@ -183,7 +203,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
     const { monster, state, training = [], met = [], needsCheck = [], adjustments = [] } = slot;
     const owned = state === "owned";
     const label = {
-      owned: slot.leadOnly ? "Só líder" : training[0] || adjustments[0] || needsCheck[0] || met[0],
+      owned: slot.leadOnly ? "Só líder" : slot.passiveOnly ? "Passiva" : training[0] || adjustments[0] || needsCheck[0] || met[0],
       awakening: monster.gameData.awakenLevel === 2 ? "2A pendente" : "Despertar pendente",
       missing: "Falta",
     }[state];
@@ -209,7 +229,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
   }
 
   function equipmentContent(team, equipment, index, fit) {
-    const { unit, leadOnly } = equipment;
+    const { unit, leadOnly, passiveOnly, presetEquipment } = equipment;
     if (!profile) return "";
     if (!unit) {
       const { state } = team.slots[index];
@@ -223,18 +243,25 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
     const artifacts = fit.artifacts?.[index];
     const target = team.checks?.find(({ slot }) => slot === index)?.minCrit;
     const crit = build?.stats.cr;
+    const artifactsOptional = (leadOnly || passiveOnly) && unit.class !== 6;
+    const savedRunes = new Set(presetEquipment?.runeIds.map(String));
+    const fromPreset = build?.runes.every(({ id }) => savedRunes.has(id));
+    const savedArtifacts = new Set(presetEquipment?.artifactIds.map(String));
+    const artifactSources = artifacts?.pieces.filter(Boolean).map(({ id }) => savedArtifacts.has(id)) ?? [];
+    const artifactLabel = artifactSources.length && artifactSources.every(Boolean) ? "Artefatos salvos no pré-set"
+      : artifactSources.some(Boolean) ? "Artefatos do pré-set e do inventário" : "Artefatos sugeridos do inventário";
     return `<div class="labyrinth-inventory">
-      <p><strong>Runas do seu JSON</strong></p>
+      <p><strong>${isSubjugation ? (fromPreset ? "Runas salvas no pré-set" : "Runas sugeridas do inventário") : "Runas do seu JSON"}</strong></p>
       ${build ? `<p>${html(build.sets.join(" + ") || "Sets incompletos")} · ${statValues.format(build.speed)} SPD</p>
         <p>${["hp", "atk", "def"].map((stat) => `+${statValues.format(build.stats[stat])} ${statLabels[stat]}`).join(" · ")}
           · ${crit}% CR${target && crit < target ? ` (referência de ${target}%)` : ""} · ${build.stats.cd}% CD</p>
         <div class="guild-fit-runes"><ol>${build.runes.map((rune) => renderRunePiece(rune, profile.runesById[rune.id], html)).join("")}</ol></div>`
         : `<p>${leadOnly ? "Sem um jogo completo para a lead." : "Sem seis runas compatíveis nesta composição."} A busca usa runas +${minimumRuneLevel} ou acima.</p>`}
-      <p><strong>Artefatos do seu JSON</strong></p>
-      ${artifacts && (!leadOnly || unit.class === 6) ? `<div class="artifact-pair">${artifacts.pieces.map((piece, i) =>
+      <p><strong>${isSubjugation ? artifactLabel : "Artefatos do seu JSON"}</strong></p>
+      ${artifacts && !artifactsOptional ? `<div class="artifact-pair">${artifacts.pieces.map((piece, i) =>
         piece ? artifactUI.card(describeArtifact(profile.artifactsById[piece.id]), piece.id, { focus: artifacts.focus })
           : `<span class="artifact-missing">${artifactSlots[i + 1]} · sem peça compatível +${fit.minimumArtifactLevel} nesta composição</span>`).join("")}</div>`
-        : `<p>${leadOnly && unit.class !== 6 ? "Opcionais para a lead. Artefatos exigem 6★." : "Análise de artefatos indisponível."}</p>`}
+        : `<p>${artifactsOptional ? "Artefatos são opcionais nesta função e exigem 6★." : "Análise de artefatos indisponível."}</p>`}
     </div>`;
   }
 
@@ -270,8 +297,11 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
     if (!fit) return "Buscando peças no seu JSON…";
     const runes = fit.runes.filter(Boolean).length;
     const artifacts = fit.artifacts?.flatMap(({ pieces }) => pieces).filter(Boolean).length;
+    const levels = (team.speedTiers ?? []).map((tier) => tier.flatMap((slot) => fit.runes[slot] ? [fit.runes[slot].speed] : []));
+    const speedGap = levels.some((speeds, i) => Math.max(...speeds) >= Math.min(...levels.slice(0, i).flat()));
     return `${runes} ${runes === 1 ? "jogo de runas" : "jogos de runas"}${artifacts == null
-      ? " · artefatos indisponíveis" : ` · ${artifacts} ${artifacts === 1 ? "artefato" : "artefatos"}`}`;
+      ? " · artefatos indisponíveis" : ` · ${artifacts} ${artifacts === 1 ? "artefato" : "artefatos"}`}${speedGap
+      ? " · confira a ordem de SPD indicada" : ""}`;
   }
 
   function renderTeam(team, rank) {
@@ -283,7 +313,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
         ? (team.buildGaps ? "Ajustar build" : "Time completo")
         : `${team.owned}/${team.slots.length} no inventário`;
     const complete = Boolean(profile && fullTeam && !team.buildGaps && team.scenarioFits);
-    const requirement = team.requiresDefeated ? conditionLabel(team.requiresDefeated) : "";
+    const requirement = team.requiresDefeated ? conditionLabel(team.requiresDefeated) : team.matchup ?? "";
     const equippedChecks = team.slots.filter(({ state, adjustments, needsCheck, met }) =>
       state === "owned" && (adjustments.length || needsCheck.length || met.length));
     return `<li class="labyrinth-team" value="${rank}">
@@ -298,7 +328,9 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
       <p class="labyrinth-plan">${html(team.plan)}</p>
       <details class="labyrinth-details" data-labyrinth-team-build="${html(team.id)}">
         <summary>Runas e artefatos</summary>
-        <p>${profile ? "Peças sugeridas a partir do seu JSON. Você pode reaproveitá-las em outros times do Labirinto." : "Importe seu JSON do SWEX para ver as peças do seu inventário."}</p>
+        <p>${!profile ? "Importe seu JSON do SWEX para ver as peças do seu inventário."
+          : isSubjugation ? "As peças salvas no pré-set da fase têm prioridade. Você pode reaproveitá-las entre times."
+            : "Peças sugeridas a partir do seu JSON. Você pode reaproveitá-las em outros times do Labirinto."}</p>
         <p data-labyrinth-build-status role="status">${html(buildStatus(team, equipment))}</p>
         ${equipment.map((slot, index) => renderBuild(team, index, slot)).join("")}
       </details>
@@ -313,7 +345,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
   }
 
   function renderBossTeams(boss, section) {
-    const teams = rankTartarusTeams(boss, profile, scenarios[scenarioIndex]);
+    const teams = rankTartarusTeams(boss, profile, options[scenarioIndex]);
     const [first, ...alternatives] = teams;
     const list = section.querySelector("[data-labyrinth-teams]");
     const wasOpen = list.querySelector(".labyrinth-more")?.open;
@@ -325,29 +357,30 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
       </details>` : ""}`;
     const status = section.querySelector("[data-labyrinth-scenario-status]");
     if (status) status.textContent = teams.some(({ scenarioFits }) => scenarioFits)
-      ? "" : "Nenhum dos três times tem referência de Auto Hell para este cenário.";
+      ? "" : isSubjugation ? "Selecione outro elemento para ver as referências disponíveis."
+        : "Nenhum dos três times tem referência de Auto Hell para este cenário.";
   }
 
   function render() {
     if (!bosses) {
       context.textContent = failed
         ? "Não foi possível carregar os times. Recarregue a página para tentar novamente."
-        : "Carregando os times do Labirinto…";
+        : "Carregando os times…";
       return;
     }
     context.textContent = profile
       ? "Ordem por encaixe no seu JSON e prioridade das referências. Confira as builds em combate."
       : "Importe seu JSON do SWEX acima para ordenar os times pelo seu inventário.";
     renderedTeams.clear();
-    results.innerHTML = bosses.map((boss) => `<section class="labyrinth-boss" aria-labelledby="labyrinth-${boss.id}">
+    results.innerHTML = bosses.map((boss) => `<section class="labyrinth-boss" aria-labelledby="${headingId(boss.id)}">
       <header>
         ${boss.element ? `<img src="./assets/ui/elements/${boss.element}.png" width="25" height="25" alt="" loading="lazy">` : ""}
-        <h3 id="labyrinth-${boss.id}" tabindex="-1">${html(boss.name)}</h3>
+        <h3 id="${headingId(boss.id)}" tabindex="-1">${html(boss.name)}</h3>
         <small>${html(boss.kind)}</small>
       </header>
-      ${isFinalBoss(boss) ? `<label class="labyrinth-scenario">Minibosses derrotados
+      ${isFinalBoss(boss) ? `<label class="labyrinth-scenario">${isSubjugation ? "Elemento do Rei Slime" : "Minibosses derrotados"}
         <select data-labyrinth-scenario>
-          ${scenarios.map(({ label }, index) => `<option value="${index}" ${index === scenarioIndex ? "selected" : ""}>${label}</option>`).join("")}
+          ${options.map(({ label }, index) => `<option value="${index}" ${index === scenarioIndex ? "selected" : ""}>${label}</option>`).join("")}
         </select>
       </label><p class="labyrinth-scenario-status" data-labyrinth-scenario-status role="status"></p>` : ""}
       <div class="labyrinth-teams" data-labyrinth-teams></div>
@@ -387,7 +420,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
     updateEquipment(id);
     try {
       if (!worker) {
-        worker = new Worker(new URL("./tartarus-build-fit-worker.js?v=labyrinth-presets", import.meta.url), { type: "module" });
+        worker = new Worker(new URL("./tartarus-build-fit-worker.js?v=monster-subjugation", import.meta.url), { type: "module" });
         worker.addEventListener("message", ({ data }) => {
           pending.delete(data.id);
           fits.set(data.id, data);
@@ -396,7 +429,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
         worker.addEventListener("error", failWorker);
         worker.postMessage({ runes: profile.runesById, artifacts: profile.artifactsById, minimumRuneLevel });
       }
-      worker.postMessage({ id, slots, checks: team.checks ?? [] });
+      worker.postMessage({ id, slots, checks: team.checks ?? [], speedTiers: team.speedTiers });
     } catch (error) {
       console.error(error);
       failWorker();
@@ -413,7 +446,7 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
   jump.addEventListener("click", (event) => {
     const button = event.target.closest("[data-labyrinth-target]");
     if (!button) return;
-    const heading = panel.querySelector(`#labyrinth-${button.dataset.labyrinthTarget}`);
+    const heading = panel.querySelector(`#${headingId(button.dataset.labyrinthTarget)}`);
     heading.focus({ preventScroll: true });
     heading.closest(".labyrinth-boss").scrollIntoView({ block: "start" });
   });
@@ -433,8 +466,8 @@ export function createTartarusLabyrinthView(panel, { escapeHtml: html, renderPor
     async setCatalog(catalog) {
       try {
         async function load(file) {
-          const response = await fetch(`./data/tartarus-hell-${file}.json`, { cache: "no-cache" });
-          if (!response.ok) throw new Error(`Base do Labirinto (${file}): HTTP ${response.status}`);
+          const response = await fetch(`./data/${dataPrefix}-${file}.json`, { cache: "no-cache" });
+          if (!response.ok) throw new Error(`Base ${dataPrefix} (${file}): HTTP ${response.status}`);
           return response.json();
         }
         const [knowledge, builds] = await Promise.all([load("teams"), load("builds")]);

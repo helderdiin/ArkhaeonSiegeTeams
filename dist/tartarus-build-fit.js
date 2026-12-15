@@ -6,7 +6,7 @@ function compileRuneProfile(key, { sets, main, goals }) {
   if (!sets.length || !sets.every(isRuneCombination) || !targets.length
       || targets.some(([stat, target]) => !Object.hasOwn(statLabels, stat) || !Number.isFinite(target) || target <= 0)
       || [2, 4, 6].some((slot) => !main[slot]?.length || main[slot].some((id) => !effectLabels[id]))) {
-    throw new Error(`Perfil de runas inválido no Labirinto: ${key}`);
+    throw new Error(`Perfil de runas inválido: ${key}`);
   }
   return {
     key, combinations: sets, mainStats: main,
@@ -40,16 +40,21 @@ export function tartarusEquipmentSlots(team) {
   return team.slots.map(({ monster, state, unit, presetEquipment }, index) => {
     const guide = team.builds[index][monster.id];
     const leadOnly = team.leadOnlySlot === index;
+    const passiveOnly = team.passiveSlot === index;
     const trained = unit?.class === 6 && unit.unit_level === 40;
-    return { guide, leadOnly, presetEquipment, unit: state === "owned" && (trained || leadOnly) ? unit : null };
+    return { guide, leadOnly, passiveOnly, presetEquipment, preservePreset: team.preservePreset,
+      unit: state === "owned" && (trained || leadOnly || passiveOnly) ? unit : null };
   });
 }
 
 export function createTartarusBuildSearch(runes, minimumRuneLevel) {
   const search = createTeamRuneSearch(runes, minimumRuneLevel);
-  return function fitRunes(slots, checks) {
+  return function fitRunes(slots, checks, speedTiers = []) {
     const order = slots.map((_, index) => index).filter((index) => slots[index].unit);
-    order.sort((a, b) => Number(slots[a].leadOnly) - Number(slots[b].leadOnly)
+    const optional = (slot) => Boolean(slots[slot].leadOnly || slots[slot].passiveOnly);
+    const tierBySlot = new Map(speedTiers.flatMap((tier, index) => tier.map((slot) => [slot, index])));
+    const tier = (slot) => tierBySlot.get(slot) ?? speedTiers.length;
+    order.sort((a, b) => tier(a) - tier(b) || Number(optional(a)) - Number(optional(b))
       || Number(checks.some((check) => check.slot === b)) - Number(checks.some((check) => check.slot === a))
       || slots[a].guide.runes.combinations.length - slots[b].guide.runes.combinations.length);
 
@@ -57,10 +62,10 @@ export function createTartarusBuildSearch(runes, minimumRuneLevel) {
     const saved = Array(slots.length).fill(null);
     const reserved = new Set();
     for (const index of order) {
-      const { unit, presetEquipment } = slots[index];
+      const { unit, presetEquipment, preservePreset } = slots[index];
       if (!presetEquipment?.runeIds.length) continue;
       const build = describeSavedRuneBuild(unit, presetEquipment.runeIds, runes);
-      const meetsChecks = checks.filter(({ slot }) => slot === index).every(({ set, minCrit }) =>
+      const meetsChecks = preservePreset || checks.filter(({ slot }) => slot === index).every(({ set, minCrit }) =>
         (!set || build?.sets.includes(set)) && (!minCrit || build?.stats.cr >= minCrit));
       if (!build || !meetsChecks || build.runes.some(({ id }) => reserved.has(id))) continue;
       saved[index] = build;
@@ -69,11 +74,14 @@ export function createTartarusBuildSearch(runes, minimumRuneLevel) {
     let states = [{ builds: saved, used: reserved, count: 0, quality: 0 }];
     for (const index of order) {
       if (saved[index]) continue;
-      const { guide, unit, leadOnly } = slots[index];
+      const { guide, unit } = slots[index];
       const minCrit = checks.find(({ slot }) => slot === index)?.minCrit ?? 0;
       const next = states.flatMap((state) => {
-        let candidates = search(unit, guide.runes, state.used);
-        if (!candidates.length && guide.alternative) candidates = search(unit, guide.alternative, state.used);
+        const faster = tierBySlot.has(index) ? speedTiers.slice(0, tier(index)).flat() : [];
+        const cap = Math.min(...faster.flatMap((slot) => state.builds[slot] ? [state.builds[slot].speed - 1] : []));
+        let candidates = search(unit, guide.runes, state.used, cap);
+        if (!candidates.length && guide.alternative) candidates = search(unit, guide.alternative, state.used, cap);
+        if (!candidates.length && Number.isFinite(cap)) candidates = search(unit, guide.runes, state.used);
         return [state, ...candidates.map((build) => {
           const builds = [...state.builds];
           builds[index] = build;
@@ -81,8 +89,9 @@ export function createTartarusBuildSearch(runes, minimumRuneLevel) {
           return {
             builds,
             used: new Set([...state.used, ...build.runes.map(({ id }) => id)]),
-            count: state.count + (leadOnly ? 0 : 1),
-            quality: state.quality + (leadOnly ? .1 : 1) * build.quality + (meetsCrit ? 1 : 0),
+            count: state.count + (optional(index) ? 0 : 1),
+            quality: state.quality + (optional(index) ? .1 : 1) * build.quality
+              + (meetsCrit ? 1 : 0) - (build.speed > cap ? 1 : 0),
           };
         })];
       });

@@ -1315,7 +1315,8 @@ main { width: min(1180px, calc(100% - 48px)); }
 }
 
 @media (max-width: 470px) {
-  .swex-account-tabs { gap: 4px 8px; }
+  .swex-account-tabs { display: grid; grid-template-columns: auto repeat(2, minmax(0, 1fr)); gap: 0 4px; }
+  .swex-account-tabs button { padding-inline: 6px; line-height: 1.2; text-wrap: balance; }
   .labyrinth-team { padding-right: 10px; padding-left: 28px; }
   .labyrinth-team::before { left: 10px; }
   .labyrinth-slot .dupe-portrait { width: 36px; height: 36px; }

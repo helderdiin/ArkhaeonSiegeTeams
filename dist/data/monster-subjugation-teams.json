@@ -1,0 +1,134 @@
+{
+  "sources": {
+    "fire-guide": { "title": "SW Teams · Onda de Fogo", "url": "https://sw-teams.ovh/subjugation/fire" },
+    "water-guide": { "title": "SW Teams · Onda de Água", "url": "https://sw-teams.ovh/subjugation/water" },
+    "wind-guide": { "title": "SW Teams · Onda de Vento", "url": "https://sw-teams.ovh/subjugation/wind" },
+    "wave-reports": { "title": "Relatos de times para a onda 20", "url": "https://www.reddit.com/r/summonerswar/comments/zpxlue/monster_subjugation_clear_teams/" },
+    "celine": { "title": "Guia de Daalton · Celine nas três ondas", "url": "https://www.reddit.com/r/summonerswar/comments/18y215b/f2p_celines_tasty_cookies_team_subjugation/" },
+    "celine-runs": { "title": "Relatos de tentativas com o time da Celine", "url": "https://www.reddit.com/r/summonerswar/comments/191os1g/" },
+    "slime-guide": { "title": "SW Teams · Rei Slime", "url": "https://sw-teams.ovh/subjugation/boss" },
+    "frigate": { "title": "Relato do time Frigate e Brandia", "url": "https://www.reddit.com/r/summonerswar/comments/1w2casq/how_is_that_even_possible/" },
+    "slime-water": { "title": "Guia japonês · Rei Slime de Água com Ardella", "url": "https://sw.videp7.com/?p=15622" },
+    "rules": { "title": "Mecânicas de combate do Rei Slime", "url": "https://www.gacha.gg/summoners-war/modes" }
+  },
+  "bosses": [
+    {
+      "id": "fire", "name": "Fogo", "kind": "Onda elemental", "element": "fire", "presetGroup": 2,
+      "teams": [
+        {
+          "id": "fire-galleon", "name": "Galleon com Astar e Lapis",
+          "speedTiers": [[0],[1,2,3,4]],
+          "slots": ["galleon", "raoq", "astar", "kro-dark", "lapis"], "leaderSlot": 0,
+          "plan": "Galleon prepara o dano em área. Raoq e Kro puxam ataques conjuntos, e Kro ajuda a derrubar os chefes intermediários.",
+          "note": "Use Galleon como abridor. Astar e Lapis concentram o dano nas ondas. O guia publicado mostra essa formação de cinco monstros.",
+          "sources": ["fire-guide"]
+        },
+        {
+          "id": "fire-icaru", "name": "Astar e Homunculus com dois Inugamis",
+          "speedTiers": [[0],[1,2,3,4]],
+          "slots": ["hraesvelg", "raoq", "icaru", "homunculus-attack-water", "astar"], "leaderSlot": 0,
+          "plan": "Hraesvelg dá ATK e SPD. Raoq e Icaru puxam ataques conjuntos para repetir o dano em área de Astar e do Homunculus de Água.",
+          "note": "Escolha a rota de habilidades em área do Homunculus. Faça Hraesvelg agir antes dos atacantes. A DEF efetiva de Icaru define quantos aliados ele puxa.",
+          "sources": ["wave-reports"]
+        },
+        {
+          "id": "fire-celine", "name": "Celine com Pavé e Ganache",
+          "speedTiers": [[0],[1,2],[3],[4]],
+          "slots": ["hraesvelg", "ganache", "homunculus-attack-water", "pave", "celine"], "leaderSlot": 0, "passiveSlot": 4,
+          "plan": "O buff de ATK ativa a quebra de DEF da passiva de Celine nos golpes em área. O guia coloca Hraesvelg primeiro e Pavé por último entre os atacantes.",
+          "note": "O autor usou ao menos um Fight nos quatro atacantes e três em Celine. Os mesmos cinco monstros foram demonstrados nas três ondas.",
+          "sources": ["celine"]
+        }
+      ]
+    },
+    {
+      "id": "water", "name": "Água", "kind": "Onda elemental", "element": "water", "presetGroup": 1,
+      "teams": [
+        {
+          "id": "water-lushen", "name": "Lushen e Lapis com dois Inugamis",
+          "speedTiers": [[0],[1,2,3,4]],
+          "slots": ["hraesvelg", "raoq", "icaru", "lapis", "lushen"], "leaderSlot": 0,
+          "plan": "Hraesvelg prepara o dano. Lushen limpa em área com a S3 e Lapis bate em área mesmo nos ataques conjuntos.",
+          "note": "Faça Hraesvelg abrir com os buffs. Priorize dano de S3 no Lushen e precisão da S1 nos Inugamis.",
+          "sources": ["water-guide"]
+        },
+        {
+          "id": "water-teshar", "name": "Teshar e Homunculus de Água",
+          "speedTiers": [[0],[1,2,3,4]],
+          "slots": ["hraesvelg", "teshar", "icaru", "raoq", "homunculus-attack-water"], "leaderSlot": 0,
+          "plan": "Teshar acelera a limpeza inicial e o Homunculus mantém o dano em área. Icaru e Raoq ajudam quando sobra um alvo.",
+          "note": "Priorize ATK, CR e CD no Teshar. O relato chegou à onda 20 com frequência e descreve variação no clear.",
+          "sources": ["wave-reports"]
+        },
+        {
+          "id": "water-celine", "name": "Celine com Pavé e Ganache",
+          "speedTiers": [[0],[1,2],[3],[4]],
+          "slots": ["hraesvelg", "ganache", "homunculus-attack-water", "pave", "celine"], "leaderSlot": 0, "passiveSlot": 4,
+          "plan": "Hraesvelg e Celine mantêm o buff de ATK. Os três atacantes aplicam a quebra de DEF da passiva de Celine em área.",
+          "note": "O guia recomenda Pavé por último entre os atacantes e Celine mais lenta. Exige boa qualidade de runas nos quatro outros monstros.",
+          "sources": ["celine"]
+        }
+      ]
+    },
+    {
+      "id": "wind", "name": "Vento", "kind": "Onda elemental", "element": "wind", "presetGroup": 3,
+      "teams": [
+        {
+          "id": "wind-astar", "name": "Astar e Lushen com dois Inugamis",
+          "speedTiers": [[0],[3,4]],
+          "slots": ["hraesvelg", "raoq", "icaru", "astar", "lushen"], "leaderSlot": 0,
+          "plan": "Astar aproveita a vantagem elemental. Lushen limpa ondas com a S3 enquanto Raoq e Icaru mantêm o dano entre os grandes ataques.",
+          "note": "Astar se beneficia de dano contra Vento. Procure deixar Hraesvelg antes de Astar e Lushen.",
+          "sources": ["wind-guide"]
+        },
+        {
+          "id": "wind-shaina", "name": "Shaina com Teshar, Lushen e Astar",
+          "speedTiers": [[0],[1],[2,3,4]],
+          "slots": ["hraesvelg", "shaina", "teshar", "lushen", "astar"], "leaderSlot": 0,
+          "plan": "Abra com o buff de Hraesvelg e a quebra de DEF em área de Shaina. Teshar, Lushen e Astar limpam as ondas.",
+          "note": "A formação está em um relato da comunidade. Confira que Shaina joga antes dos três atacantes.",
+          "sources": ["wave-reports"]
+        },
+        {
+          "id": "wind-celine", "name": "Celine com Pavé e Ganache",
+          "speedTiers": [[0],[1,2],[3],[4]],
+          "slots": ["hraesvelg", "ganache", "homunculus-attack-water", "pave", "celine"], "leaderSlot": 0, "passiveSlot": 4,
+          "plan": "Pavé bate duas vezes e fecha as ondas após os golpes em área de Ganache e do Homunculus. A passiva de Celine aplica quebra de DEF enquanto o time tem buff de ATK.",
+          "note": "O guia recomenda começar com Hraesvelg. Um jogador relatou precisar de mais tentativas em Vento com a mesma composição.",
+          "sources": ["celine", "celine-runs"]
+        }
+      ]
+    },
+    {
+      "id": "king-slime", "name": "Rei Slime", "kind": "Chefe final", "presetGroup": 10,
+      "teams": [
+        {
+          "id": "slime-baleygr", "name": "Baleygr, Riley e Verdehile",
+          "slots": ["baleygr", "riley", "kaki", "raoq", "verdehile"], "leaderSlot": 0,
+          "checks": [{ "slot": 0, "minCrit": 100 }, { "slot": 4, "minCrit": 100 }],
+          "matchup": "Referência geral",
+          "plan": "Riley mantém a cura e os buffs para Baleygr ganhar Conhecimento. Raoq puxa ataques conjuntos e Verdehile acelera a rotação.",
+          "note": "O guia publica Baleygr com 100% de CR. O time concentra atacantes de Fogo e pode perder consistência contra Água. Verdehile também deve buscar 100% de CR para a passiva.",
+          "sources": ["slime-guide", "rules"]
+        },
+        {
+          "id": "slime-frigate", "name": "Frigate e Brandia com Madeleine",
+          "speedTiers": [[0],[1,2,3,4]],
+          "slots": ["madeleine", "frigate", ["mav", "jade"], "dark-homunculus", "brandia"], "leaderSlot": 1,
+          "bossElements": ["wind"], "matchup": "Recomendado contra Vento",
+          "plan": "Use a liderança de ATK de Frigate e deixe Madeleine abrir. Frigate, Mav ou Jade e Homunculus Sombrio reduzem as recargas para Brandia repetir a S3.",
+          "note": "O autor usou Madeleine do tipo Ferreiro de Runas e pediu um resultado Great na primeira ou segunda ação dela. Mav foi usado no relato. Jade foi indicada como alternativa.",
+          "sources": ["frigate"]
+        },
+        {
+          "id": "slime-ardella", "name": "Ardella com Hraesvelg e as gêmeas",
+          "slots": ["hraesvelg", "riley", "ardella", "sabrina", "talia"], "leaderSlot": 0,
+          "bossElements": ["water"], "matchup": "Contra Água · variante sugerida",
+          "plan": "Hraesvelg aplica Marca e buff de ATK. Riley mantém a cura, Ardella concentra dano de Vento e Sabrina e Talia atacam juntas.",
+          "note": "O vídeo de referência usa Hraesvelg, Riley, Ardella e uma dupla de gêmeas. Sabrina e Talia são a escolha sugerida nesta adaptação.",
+          "sources": ["slime-water"]
+        }
+      ]
+    }
+  ]
+}

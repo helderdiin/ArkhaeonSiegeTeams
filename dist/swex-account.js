@@ -4,7 +4,7 @@ import { createSiegeDupeView } from "./swex-dupes.js?v=active";
 import { createSwexRuneReview } from "./swex-rune-review.js?v=g2";
 import { createGuildCompositionViews } from "./swex-guild-compositions.js?v=tartarus-builds";
 import { createSwexArtifactReview } from "./swex-artifact-review.js?v=artifacts";
-import { createTartarusLabyrinthView } from "./swex-tartarus.js?v=labyrinth-top-team";
+import { createTartarusLabyrinthView } from "./swex-tartarus.js?v=monster-subjugation";
 
 const formatNumber = new Intl.NumberFormat("pt-BR");
 const formatDate = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });
@@ -15,13 +15,16 @@ export function createSwexAccountView(view, presentation, onImport) {
   const importButton = find("swexImportButton");
   const summary = find("swexProfileSummary");
   const sectionsNav = find("swexAccountSections");
-  const tabs = [find("swexSiegeTab"), find("swexLabyrinthTab")];
+  const tabs = ["swexSiegeTab", "swexLabyrinthTab", "swexSubjugationTab"].map(find);
   const errorNotice = find("swexImportError");
   const status = find("swexImportStatus");
   const dupes = createSiegeDupeView(find("swexDupes"), presentation);
   const runeReview = createSwexRuneReview(find("swexRuneReview"), presentation.escapeHtml);
   const artifactReview = createSwexArtifactReview(find("swexArtifactReview"), presentation.escapeHtml);
-  const labyrinth = createTartarusLabyrinthView(find("swexLabyrinthPanel"), presentation);
+  const teamViews = [
+    createTartarusLabyrinthView(find("swexLabyrinthPanel"), presentation),
+    createTartarusLabyrinthView(find("swexSubjugationPanel"), presentation, "subjugation"),
+  ];
   const guildComps = createGuildCompositionViews({ defenses: find("swexGuildDefenses"), attacks: find("swexGuildAttacks") }, presentation);
   const inventoryCloud = createInventoryCloudView(find("swexInventoryCloud"), (restored) => onImport(restored, { restored: true }));
   let player = "";
@@ -40,7 +43,7 @@ export function createSwexAccountView(view, presentation, onImport) {
     runeReview.setProfile(profile);
     artifactReview.setProfile(profile);
     guildComps.setProfile(profile);
-    labyrinth.setProfile(profile);
+    teamViews.forEach((teamView) => teamView.setProfile(profile));
     importButton.disabled = Boolean(pendingImport);
     importButton.textContent = pendingImport ? "Importando…" : profile ? "Substituir JSON" : "Importar JSON";
     summary.hidden = !profile;
@@ -139,7 +142,7 @@ export function createSwexAccountView(view, presentation, onImport) {
     signOutInventory: inventoryCloud.signOut,
     setCatalog(catalog) {
       artifactReview.setCatalog(catalog);
-      return Promise.all([dupes.setCatalog(catalog), guildComps.setCatalog(catalog), labyrinth.setCatalog(catalog)]);
+      return Promise.all([dupes.setCatalog(catalog), guildComps.setCatalog(catalog), ...teamViews.map((teamView) => teamView.setCatalog(catalog))]);
     },
     setPlayer(nextPlayer, imported = null, { restored = false } = {}) {
       const nextKey = swexProfileKey(nextPlayer);
