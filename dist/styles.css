@@ -1380,13 +1380,6 @@ main { width: min(1180px, calc(100% - 48px)); }
 .guild-wizard-skeleton > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
 .guild-wizard-skeleton > div > i { height: 62px; border-radius: 8px; }
 [data-guild-pending] > .guild-fit-skeleton { overflow: hidden; border: 1px solid #365158; border-radius: 12px; background: #192b2f; }
-.guild-fit-skeleton-row { display: flex; align-items: center; gap: 10px; min-height: 66px; padding: 9px 12px; }
-.guild-fit-skeleton-row + .guild-fit-skeleton-row { border-top: 1px solid #365158; }
-.guild-fit-skeleton-row > div:first-child { display: flex; gap: 3px; flex: none; }
-.guild-fit-skeleton-row > div:first-child > i { width: 28px; height: 28px; }
-.guild-fit-skeleton-row > div:last-child { display: grid; gap: 6px; flex: 1; min-width: 0; }
-.guild-fit-skeleton-row > div:last-child > i:first-child { width: 78%; max-width: 224px; }
-.guild-fit-skeleton-row > div:last-child > i:last-child { width: 56%; max-width: 146px; }
 .guild-fit-skeleton-trio { display: flex; gap: 3px; padding: 7px 4px; }
 .guild-fit-skeleton-trio > i { height: 24px; width: 24px; }
 .defense-loading-heading { display: grid; gap: 8px; padding-block: 5px; }
@@ -1463,6 +1456,7 @@ main { width: min(1180px, calc(100% - 48px)); }
 .defense-extra-gear > section { min-width: 0; padding: 12px; border: 1px solid #365158; border-radius: 10px; background: #132327; }
 .defense-extra-gear .artifact-piece { background: #1d3135; }
 .defense-extra-gear p { margin: 0; }
+.defense-extra-gear .guild-artifact-role { margin: 0 0 8px; color: #bdc9c9; font-size: 12px; }
 .defense-relic-piece > p { margin: 6px 0 0; color: #bdc9c9; font-size: 12px; }
 .defense-rune-wheel .defense-piece-changed, .defense-artifact-changed .artifact-piece { border-color: #7faec3; background: #213941; }
 .defense-piece-before { display: block; margin-top: 5px; color: #c3e0fa; font-size: 11px; overflow-wrap: anywhere; }
@@ -1546,7 +1540,6 @@ main { width: min(1180px, calc(100% - 48px)); }
   .guild-fit-loadouts > li { grid-template-columns: minmax(0, 1fr) auto; }
   .guild-fit-loadouts > li > span:first-of-type { grid-column: 1; grid-row: 2; }
   .guild-fit-loadouts > li > span:last-of-type { grid-column: 2; grid-row: 1; }
-  .guild-fit-skeleton-row > div:first-child > i { width: 22px; height: 22px; }
 }
 .guild-tower-group { border: 1px solid #456168; border-radius: 12px; background: #192b2f; overflow: hidden; }
 .guild-tower-group + .guild-tower-group { margin-top: 12px; }
@@ -1637,7 +1630,7 @@ main { width: min(1180px, calc(100% - 48px)); }
   .swex-privacy { padding: 10px 22px; }
   .swex-analysis-grid:has(> section:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; gap: 28px; margin-top: 28px; }
   .swex-analysis-grid > section { min-width: 0; margin-top: 0; }
-  #swexGuildDefenses { grid-column: 1 / -1; }
+  :is(#swexGuildDefenses, #swexGuildAttacks) { grid-column: 1 / -1; }
   .defense-fit-workspace { grid-template-columns: 106px minmax(0, 1fr); }
   .defense-fit-workspace:has(.defense-fit-toggle[aria-expanded="true"]) { grid-template-columns: minmax(200px, 24%) minmax(0, 1fr); }
   .defense-fit-choices { border-bottom: 0; border-right: 1px solid #365158; }

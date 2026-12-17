@@ -17,11 +17,7 @@ const bonusStats = new Set(["hp", "atk", "def", "spd"]);
 const formatStat = (key, value) => bonusStats.has(key) ? `+${number.format(value)}` : `${number.format(value)}%`;
 const skeletonLine = '<i class="guild-skeleton-line"></i>';
 
-function fitSkeleton(count, defense = false) {
-  const rows = Array.from({ length: count }, () => `<div class="guild-fit-skeleton-row">
-    <div>${skeletonLine.repeat(3)}</div><div>${skeletonLine.repeat(2)}</div>
-  </div>`).join("");
-  if (!defense) return `<div class="guild-fit-skeleton" aria-hidden="true">${rows}</div>`;
+function fitSkeleton(count) {
   return `<div class="defense-fit-workspace guild-fit-skeleton" aria-hidden="true">
     <div class="defense-fit-rail"><div class="defense-fit-choices">
       ${Array.from({ length: count }, () => `<div class="guild-fit-skeleton-trio">${skeletonLine.repeat(3)}</div>`).join("")}
@@ -107,57 +103,6 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
     </details>`;
   }
 
-  function suggestedArtifacts(entry, fit, slots, defense, data) {
-    if (data.artifactError) return '<p class="guild-comp-muted">A análise de artefatos está indisponível.</p>';
-    const builds = slots.map((slot) => {
-      const { role, targets, pieces, focus } = fit.builds[slot].artifacts;
-      return { name: entry.cards[slot].name, role: data.artifactRoles[role], targets, artifactIds: pieces, focus };
-    });
-    const count = builds.flatMap(({ artifactIds }) => artifactIds).filter(Boolean).length;
-    const gaps = builds.flatMap(({ targets }) => targets).filter((line) => line.value < line.target).length;
-    return `<details class="guild-fit-artifacts"><summary>Artefatos sugeridos · ${count}/${slots.length * 2}${gaps ? ` · ${gaps} abaixo da meta` : ""}</summary>
-      ${fit.artifactThreat ? `<p class="guild-comp-muted">Contra ${escapeHtml(fit.artifactThreat)} · Metas provisórias. Valide a sobrevivência em amistoso.</p>` : ""}
-      ${artifactUI.loadouts(builds, (piece, focus) => artifactUI.card(describeArtifact(profile.artifactsById[piece.id]), piece.id, {
-        scores: piece, policy: { bands: data.artifactBands }, focus,
-      }))}
-      <p class="guild-comp-muted">${defense ? "Peças reservadas em outras defesas ficam fora desta build." : "Você pode reaproveitar peças entre pré-sets de ataque."}</p>
-    </details>`;
-  }
-
-  function fitDetails(entry, fit, defense, data) {
-    const [chain] = fit.speedOrder;
-    const orderedList = fit.speedOrder.length === 1 && chain.length === fit.builds.length;
-    const slots = orderedList ? chain : fit.builds.map((_, slot) => slot);
-    const order = orderedList ? "" : fit.speedOrder.map((chain) => chain.map((slot) => entry.cards[slot].name).join(" → ")).join(" · ");
-    const reference = fit.referenceId && entry.collaborative.find(({ counterId }) => counterId === fit.referenceId);
-    return `<p class="guild-fit-plan"><strong>${escapeHtml(fit.name)}</strong>
-      ${reference ? `<small>${escapeHtml(counterStatus[reference.status] ?? reference.status)}</small>` : ""}</p>
-      ${orderedList || order ? `<p class="guild-fit-order"><span>Ordem de SPD</span> ${escapeHtml(order)}</p>` : ""}
-      <ul class="guild-fit-loadouts">${slots.map((slot) => {
-        const build = fit.builds[slot];
-        return `<li>
-          <strong>${escapeHtml(entry.cards[slot].name)}</strong>
-          <span>${escapeHtml(build.sets.join(" + "))}</span>
-          <span><strong>${number.format(build.speed)}</strong> SPD</span>
-        </li>`;
-      }).join("")}</ul>
-      ${fit.condition ? `<p class="guild-fit-condition">${escapeHtml(fit.condition)}</p>` : ""}
-      <details class="guild-fit-runes"><summary>Runas e metas</summary>
-        <p class="guild-comp-muted">Build simulada / meta da variante. Substats incluem os grinds.</p>
-        ${slots.map((slot, index) => {
-          const build = fit.builds[slot];
-          return `<details class="guild-fit-rune-group" name="runes-${escapeHtml(entry.id)}"${index === 0 ? " open" : ""}>
-          <summary>${escapeHtml(entry.cards[slot].name)}</summary>
-          <p class="guild-comp-muted">${build.checks.map(({ stat, actual, target }) =>
-            `${statLabels[stat]} ${formatStat(stat, actual)} / ${formatStat(stat, target)}`).join(" · ")}</p>
-          <ol>${build.runes.map((rune) => renderRunePiece(rune, profile.runesById[rune.id], escapeHtml)).join("")}</ol>
-        </details>`;
-        }).join("")}
-        <p class="guild-comp-muted">Stats de runas. Confira a build completa em amistoso.${defense ? "" : " Você pode reaproveitar runas entre pré-sets de ataque."}</p>
-      </details>
-      ${suggestedArtifacts(entry, fit, slots, defense, data)}`;
-  }
-
   function retentionText(entry) {
     const retention = Object.entries(entry.retention ?? {}).map(([key, sample]) =>
       `${key === "tournament" ? "Torneio" : key.toUpperCase()} ${number.format(sample.holdRate)}% (${number.format(sample.attacks)} ataques)`);
@@ -172,20 +117,6 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
     return `<span class="guild-fit-portraits" aria-hidden="true">${entry.cards.map(({ portrait }) => renderPortrait(portrait)).join("")}</span>
       <span class="guild-fit-name"><strong>${entry.cards.map(({ name }) => escapeHtml(name)).join(" · ")}</strong>
         <small>${metadata.map(escapeHtml).join(" · ")}${state ? ` · <span class="${trial ? "guild-fit-trial" : "guild-fit-saved"}">${state}</span>` : ""}</small></span>`;
-  }
-
-  function recommendationDetails(entry, fit, defense, data) {
-    const notes = (entry.summary ? `<p>${escapeHtml(entry.summary)}</p>` : "")
-      + retentionText(entry) + collaborativeReferences(entry, defense) + guideNotes(entry);
-    return `${fitDetails(entry, fit, defense, data)}
-      ${notes ? `<details class="guild-fit-context"><summary>Guia do trio</summary>${notes}</details>` : ""}`;
-  }
-
-  function recommendationRow(entry, fit, data) {
-    return `<details class="guild-comp-entry guild-fit-entry" name="guild-fit-attack">
-      <summary>${recommendationLabel(entry, fit, false)}</summary>
-      <div class="guild-comp-body">${recommendationDetails(entry, fit, false, data)}</div>
-    </details>`;
   }
 
   function monsterStats(unit, build, baseline) {
@@ -205,13 +136,15 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
     }).join("")}</dl>`;
   }
 
-  function monsterArtifacts(fit, build, baseline) {
+  function monsterArtifacts(fit, build, baseline, assessment) {
     const artifacts = build.artifacts;
     if (!artifacts) return '<p class="guild-comp-muted">A análise de artefatos está indisponível.</p>';
     return `<div class="defense-artifact-cards">${["Elemento", "Tipo"].map((slot, index) => {
       const piece = artifacts.pieces[index];
       const item = piece && describeArtifact(profile.artifactsById[piece.id]);
-      const card = item ? artifactUI.card(item, piece.id, { focus: artifacts.focus })
+      const card = item ? artifactUI.card(item, piece.id, {
+        focus: artifacts.focus, ...(assessment?.artifactBands && { scores: piece, policy: { bands: assessment.artifactBands } }),
+      })
         : `<p class="artifact-missing">${slot} · sem peça disponível</p>`;
       const original = baseline?.artifacts?.pieces[index];
       if (!baseline?.artifacts || original?.id === piece?.id) return card;
@@ -240,10 +173,11 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
     </div>`;
   }
 
-  function monsterBuild(card, fit, slot, originalFit) {
+  function monsterBuild(card, fit, slot, originalFit, assessment) {
     const build = fit.builds[slot];
     const baseline = originalFit?.builds[slot];
     const unit = profile.monstersById[build.unitId];
+    const artifactRole = assessment?.artifactRoles?.[build.artifacts?.role];
     return `<div class="defense-monster-summary">
         <div class="defense-monster-title"><h4>${escapeHtml(card.name)}</h4>
           <div class="defense-set-badges">${build.sets.map((set) => `<span>${escapeHtml(set)}</span>`).join("")}</div></div>
@@ -261,28 +195,32 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
           </ul>
         </section>
         <div class="defense-extra-gear">
-          <section><h5>Artefatos${build.artifacts ? ` <span>${build.artifacts.pieces.filter(Boolean).length}/2</span>` : ""}</h5>${monsterArtifacts(fit, build, baseline)}</section>
+          <section><h5>Artefatos${build.artifacts ? ` <span>${build.artifacts.pieces.filter(Boolean).length}/2</span>` : ""}</h5>
+            ${artifactRole ? `<p class="guild-artifact-role">Encaixe para ${escapeHtml(artifactRole.toLowerCase())}</p>` : ""}
+            ${monsterArtifacts(fit, build, baseline, assessment)}</section>
           <section><h5>Relíquia</h5>${monsterRelic(unit, build)}</section>
         </div>
       </div>`;
   }
 
-  function renderDefensePicks(list, data, byId, selection, baseline) {
+  function renderFitPicks(list, data, byId, selection, { defense, baseline }) {
+    const prefix = defense ? "defense" : "attack";
+    const assessment = defense ? undefined : data;
     list.innerHTML = `<div class="defense-fit-workspace">
       <aside class="defense-fit-rail">
-        <button type="button" class="defense-fit-toggle" aria-expanded="${selection.expanded}" aria-controls="defenseFitChoices">${selection.expanded ? "Só retratos" : "Ver nomes"}</button>
-        <div class="defense-fit-choices" id="defenseFitChoices" role="group" aria-label="Trios sugeridos">
+        <button type="button" class="defense-fit-toggle" aria-expanded="${selection.expanded}" aria-controls="${prefix}FitChoices">${selection.expanded ? "Só retratos" : "Ver nomes"}</button>
+        <div class="defense-fit-choices" id="${prefix}FitChoices" role="group" aria-label="${defense ? "Trios sugeridos" : "Pré-sets sugeridos"}">
           ${data.picks.map(({ id, fit, matchesPreferences }) => {
             const entry = byId.get(id);
             const name = entry.cards.map((card) => card.name).join(" · ");
-            return `<button type="button" aria-pressed="false" aria-controls="defenseFitBuild" aria-label="${escapeHtml(name)}" title="${escapeHtml(name)}">${recommendationLabel(entry, fit, true, matchesPreferences)}</button>`;
+            return `<button type="button" aria-pressed="false" aria-controls="${prefix}FitBuild" aria-label="${escapeHtml(name)}" title="${escapeHtml(name)}">${recommendationLabel(entry, fit, defense, matchesPreferences)}</button>`;
           }).join("")}
         </div>
       </aside>
-      <section class="guild-fit-entry guild-comp-body defense-fit-build" id="defenseFitBuild" aria-label="Build sugerida"></section>
+      <section class="guild-fit-entry guild-comp-body defense-fit-build" id="${prefix}FitBuild" aria-label="${defense ? "Build de defesa sugerida" : "Build de ataque sugerida"}"></section>
     </div>`;
     const buttons = [...list.querySelectorAll(".defense-fit-choices button")];
-    const build = list.querySelector("#defenseFitBuild");
+    const build = list.querySelector(`#${prefix}FitBuild`);
     const toggle = list.querySelector(".defense-fit-toggle");
     toggle.addEventListener("click", () => {
       selection.expanded = !selection.expanded;
@@ -297,29 +235,34 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
       const originalFit = baseline?.picks[index].fit;
       const entry = byId.get(id);
       const turns = fit.speedOrder.map((chain) => chain.map((slot) => entry.cards[slot].name).join(" → ")).join(" · ");
+      const reference = fit.referenceId && entry.collaborative.find(({ counterId }) => counterId === fit.referenceId);
+      const tags = [labels[entry.tower], fitTypes[fit.type], entry.savedDeck && `Defesa salva ${entry.savedDeck}`,
+        matchesPreferences === false && "Alternativa", !defense && (fit.trialFirst || entry.trialFirst) && "Amistoso primeiro",
+        reference && (counterStatus[reference.status] ?? reference.status)];
       const notes = (entry.summary ? `<p>${escapeHtml(entry.summary)}</p>` : "")
-        + retentionText(entry) + collaborativeReferences(entry, true) + guideNotes(entry);
+        + retentionText(entry) + collaborativeReferences(entry, defense) + guideNotes(entry);
       build.innerHTML = `<header class="defense-build-heading">
-        <div class="defense-build-meta">${[labels[entry.tower], fitTypes[fit.type], entry.savedDeck && `Defesa salva ${entry.savedDeck}`,
-          matchesPreferences === false && "Alternativa"].filter(Boolean).map((label) => `<span>${escapeHtml(label)}</span>`).join("")}</div>
+        <div class="defense-build-meta">${tags.filter(Boolean).map((label) => `<span>${escapeHtml(label)}</span>`).join("")}</div>
         <h3>${entry.cards.map(({ name }) => escapeHtml(name)).join(" · ")}</h3>
-        <p><strong>${escapeHtml(fit.name)}</strong>${turns ? ` · ${escapeHtml(turns)}` : ""}</p>
+        <p><strong>${escapeHtml(fit.name)}</strong>${defense && turns ? ` · ${escapeHtml(turns)}` : ""}</p>
+        ${fit.matchup ? `<p><strong>Contra</strong> ${escapeHtml(fit.matchup)}</p>` : ""}
+        ${!defense && turns ? `<p><strong>Ordem de SPD</strong> · ${escapeHtml(turns)}</p>` : ""}
         ${originalFit ? `<p class="defense-trio-score">Encaixe das runas · ${quality(originalFit.quality)} → <strong>${quality(fit.quality)}</strong> / 100</p>` : ""}
         ${fit.condition ? `<p>${escapeHtml(fit.condition)}</p>` : ""}
       </header>
       <div class="defense-monster-picker" role="group" aria-label="Monstros do trio">
-        ${entry.cards.map((card, slot) => `<button type="button" aria-pressed="${slot === selection.monster}" aria-controls="defenseMonsterBuild">
+        ${entry.cards.map((card, slot) => `<button type="button" aria-pressed="${slot === selection.monster}" aria-controls="${prefix}MonsterBuild">
           ${renderPortrait(card.portrait, slot === 0)}<span><strong>${escapeHtml(card.name)}</strong>
           <small>${number.format(fit.builds[slot].speed)} SPD</small></span></button>`).join("")}
       </div>
-      <div id="defenseMonsterBuild">${monsterBuild(entry.cards[selection.monster], fit, selection.monster, originalFit)}</div>
+      <div id="${prefix}MonsterBuild">${monsterBuild(entry.cards[selection.monster], fit, selection.monster, originalFit, assessment)}</div>
       ${notes ? `<details class="guild-fit-context"><summary>Guia do trio</summary>${notes}</details>` : ""}`;
       const monsters = [...build.querySelectorAll(".defense-monster-picker button")];
-      const detail = build.querySelector("#defenseMonsterBuild");
+      const detail = build.querySelector(`#${prefix}MonsterBuild`);
       monsters.forEach((button, slot) => button.addEventListener("click", () => {
         selection.monster = slot;
         monsters.forEach((item, i) => item.setAttribute("aria-pressed", String(i === slot)));
-        detail.innerHTML = monsterBuild(entry.cards[slot], fit, slot, originalFit);
+        detail.innerHTML = monsterBuild(entry.cards[slot], fit, slot, originalFit, assessment);
       }));
     }
     buttons.forEach((button, index) => button.addEventListener("click", () => select(index)));
@@ -397,7 +340,6 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
 
     function resetComparison() {
       original = optimized = null;
-      selection = { trio: 0, monster: 0, expanded: false };
       optimizeButton.hidden = true;
       optimizeButton.disabled = false;
       comparisonPanel.hidden = true;
@@ -413,7 +355,7 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
       for (const button of compareToggle.querySelectorAll("button")) {
         button.setAttribute("aria-pressed", String(button.dataset.defenseView === view));
       }
-      renderDefensePicks(fitList, isOptimized ? optimized : original, byId, selection, isOptimized ? original : null);
+      renderFitPicks(fitList, isOptimized ? optimized : original, byId, selection, { defense, baseline: isOptimized ? original : null });
     }
 
     function setLimit(value) {
@@ -574,6 +516,7 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
 
     function simulate(entries, preferences) {
       if (wizard) resetComparison();
+      selection = { trio: 0, monster: 0, expanded: false };
       panel.hidden = !entries?.length;
       fitList.replaceChildren();
       fitList.setAttribute("aria-busy", "false");
@@ -587,13 +530,13 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
       const byId = new Map(entries.map((entry) => [entry.id, entry]));
       fitList.setAttribute("aria-busy", "true");
       fitStatus.textContent = defense ? "Simulando suas defesas…" : "Montando os pré-sets de ataque…";
-      fitList.innerHTML = fitSkeleton(defense ? preferences.limit : 5, defense);
+      fitList.innerHTML = fitSkeleton(defense ? preferences.limit : 5);
       startWorker(entries, preferences, (data) => {
         fitList.setAttribute("aria-busy", "false");
         if (!data.picks.length) {
           fitList.replaceChildren();
           fitStatus.textContent = data.evaluated ? "Nenhum trio simulado atingiu as metas de runas."
-            : "Para simular, é preciso ter três monstros despertados, 6★ e no nível 40, disponíveis para a mesma defesa.";
+            : "Para simular, é preciso ter os três monstros despertados, 6★ e no nível 40.";
           return;
         }
         fitCount.textContent = `${data.picks.length} ${data.picks.length === 1 ? "sugestão" : "sugestões"}`;
@@ -602,11 +545,10 @@ export function createGuildCompositionViews(sections, { escapeHtml, renderPortra
           fitStatus.textContent = hasAlternatives ? "As alternativas são builds viáveis fora das suas preferências." : "Selecione um trio para conferir a build.";
           original = data;
           optimizeButton.hidden = data.picks.length !== 3;
-          renderDefensePicks(fitList, data, byId, selection);
         } else {
-          fitStatus.textContent = "";
-          fitList.innerHTML = data.picks.map(({ id, fit }) => recommendationRow(byId.get(id), fit, data)).join("");
+          fitStatus.textContent = "Você pode reaproveitar runas e artefatos entre pré-sets de ataque.";
         }
+        renderFitPicks(fitList, data, byId, selection, { defense });
       }, fail);
     }
 
