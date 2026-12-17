@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=0.35-monster-subjugation" />
+    <link rel="stylesheet" href="./styles.css?v=0.35-joint-defense" />
   </head>
   <body>
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -224,13 +224,13 @@
           </details>
 
           <div class="swex-account-tabs" role="tablist" aria-label="Módulos de Minha conta">
-            <button type="button" id="swexSiegeTab" role="tab" aria-selected="true" aria-controls="swexSiegePanel">Siege</button>
-            <button type="button" id="swexLabyrinthTab" role="tab" aria-selected="false" aria-controls="swexLabyrinthPanel" tabindex="-1">Labirinto de Tartarus</button>
-            <button type="button" id="swexSubjugationTab" role="tab" aria-selected="false" aria-controls="swexSubjugationPanel" tabindex="-1">Monster Subjugation</button>
+            <button type="button" id="swexSiegeTab" role="tab" aria-selected="true" aria-controls="swexSiegePanel">Batalha de Assalto / Batalha Mundial de Guildas</button>
+            <button type="button" id="swexLabyrinthTab" role="tab" aria-selected="false" aria-controls="swexLabyrinthPanel" tabindex="-1">Labirinto do Tartarus</button>
+            <button type="button" id="swexSubjugationTab" role="tab" aria-selected="false" aria-controls="swexSubjugationPanel" tabindex="-1">Subjugação de Monstros</button>
           </div>
 
           <div id="swexSiegePanel" role="tabpanel" aria-labelledby="swexSiegeTab" tabindex="0">
-          <nav class="swex-account-sections" id="swexAccountSections" aria-label="Seções de Siege" hidden>
+          <nav class="swex-account-sections" id="swexAccountSections" aria-label="Seções de batalhas de guilda" hidden>
             <button type="button" data-account-section="swexGuildDefenses">Defesas</button>
             <button type="button" data-account-section="swexGuildAttacks">Ataques</button>
             <button type="button" data-account-section="swexRuneReview">Sets de runas</button>
@@ -245,11 +245,63 @@
                 <p data-guild-fit-count role="status"></p>
               </header>
               <p class="rune-review-status" data-guild-status role="status"></p>
+              <div class="guild-wizard-skeleton" data-guild-pending aria-hidden="true" hidden>
+                <i class="guild-skeleton-line"></i>
+                <div><i class="guild-skeleton-line"></i><i class="guild-skeleton-line"></i></div>
+                <i class="guild-skeleton-line"></i>
+              </div>
+              <form class="defense-wizard" data-defense-wizard hidden>
+                <fieldset data-defense-step="focus">
+                  <legend tabindex="-1">O que você quer priorizar?</legend>
+                  <div class="defense-wizard-options">
+                    <label><input type="radio" name="focus" value="best" checked><span><strong>Melhor encaixe</strong><small>Use os trios que mais combinam com as runas da conta.</small></span></label>
+                    <label><input type="radio" name="focus" value="bait"><span><strong>Defesas de isca (bait)</strong><small>Priorize trios com plano para atrair e punir um ataque comum.</small></span></label>
+                  </div>
+                  <button class="button button-primary" type="submit">Continuar</button>
+                </fieldset>
+                <fieldset data-defense-step="style" hidden disabled>
+                  <legend tabindex="-1">Como você quer que a defesa jogue?</legend>
+                  <p class="defense-style-status" data-defense-style-status role="status"></p>
+                  <div class="defense-wizard-options">
+                    <label><input type="radio" name="style" value="" checked><span><strong>Sem preferência</strong><small>Compare os trios de todos os estilos.</small></span></label>
+                    <label><input type="radio" name="style" value="speed"><span><strong>Velocidade</strong><small>Dispute o primeiro turno.</small><small class="defense-style-advice" data-style-advice="speed"></small></span></label>
+                    <label><input type="radio" name="style" value="tank"><span><strong>Tanque</strong><small>Resista à abertura e responda.</small><small class="defense-style-advice" data-style-advice="tank"></small></span></label>
+                    <label><input type="radio" name="style" value="rotation"><span><strong>Rotação</strong><small>Pressione com turnos extras e controle.</small><small class="defense-style-advice" data-style-advice="rotation"></small></span></label>
+                  </div>
+                  <div class="defense-wizard-limit" aria-labelledby="defenseLimitLabel">
+                    <strong id="defenseLimitLabel">Até quantas defesas?</strong>
+                    <div class="defense-limit-control" role="group" aria-labelledby="defenseLimitLabel" aria-describedby="defenseLimitHint">
+                      <button type="button" data-defense-limit="1" aria-label="Até 1 defesa" aria-pressed="false">1</button>
+                      <button type="button" data-defense-limit="2" aria-label="Até 2 defesas" aria-pressed="false">2</button>
+                      <button type="button" data-defense-limit="3" aria-label="Até 3 defesas" aria-pressed="true">3</button>
+                      <button type="button" data-defense-limit="4" aria-label="Até 4 defesas" aria-pressed="false">4</button>
+                      <button type="button" data-defense-limit="5" aria-label="Até 5 defesas" aria-pressed="false">5</button>
+                    </div>
+                    <input type="hidden" name="limit" value="3">
+                    <p id="defenseLimitHint">Comece com até 3. Cada trio extra disputa as melhores runas e artefatos com os anteriores.</p>
+                  </div>
+                  <div class="defense-wizard-actions">
+                    <button class="button button-secondary" type="button" data-defense-back>Voltar</button>
+                    <button class="button button-primary" type="submit">Simular defesas</button>
+                  </div>
+                </fieldset>
+              </form>
               <div class="guild-fit-panel" data-guild-fit-panel hidden>
-                <p class="rune-review-status" data-guild-fit-status role="status"></p>
+                <div class="defense-fit-toolbar">
+                  <p class="rune-review-status" data-guild-fit-status role="status" tabindex="-1"></p>
+                  <button class="button button-primary" type="button" data-defense-optimize hidden>Otimizar os 3 trios</button>
+                  <button class="button button-secondary" type="button" data-defense-edit>Editar escolhas</button>
+                </div>
+                <section class="defense-comparison" data-defense-comparison aria-label="Comparação das simulações" hidden>
+                  <p class="rune-review-status" data-defense-optimize-status role="status"></p>
+                  <div data-defense-comparison-summary></div>
+                  <div class="defense-comparison-toggle" role="group" aria-label="Simulação exibida" data-defense-comparison-toggle hidden>
+                    <button type="button" data-defense-view="original" aria-pressed="true">Original</button>
+                    <button type="button" data-defense-view="optimized" aria-pressed="false">Otimizada</button>
+                  </div>
+                </section>
                 <div class="guild-fit-list" data-guild-fit></div>
               </div>
-              <div data-guild-results></div>
             </section>
 
             <section class="swex-guild-comps" id="swexGuildAttacks" aria-labelledby="guildAttacksTitle" hidden>
@@ -258,6 +310,7 @@
                 <p data-guild-fit-count role="status"></p>
               </header>
               <p class="rune-review-status" data-guild-status role="status"></p>
+              <div data-guild-pending aria-hidden="true" hidden></div>
               <div class="guild-fit-panel" data-guild-fit-panel hidden>
                 <p class="rune-review-status" data-guild-fit-status role="status"></p>
                 <div class="guild-fit-list" data-guild-fit></div>
@@ -346,7 +399,7 @@
 
           <section class="swex-labyrinth" id="swexLabyrinthPanel" role="tabpanel" aria-labelledby="swexLabyrinthTab" tabindex="0" hidden>
             <header class="rune-review-heading">
-              <h2>Times para Auto Hell</h2>
+              <h2>Times para o Labirinto do Tartarus</h2>
               <p data-labyrinth-context role="status"></p>
             </header>
             <nav class="swex-account-sections labyrinth-jump" aria-label="Chefes do Labirinto" data-labyrinth-jump hidden></nav>
@@ -354,10 +407,10 @@
           </section>
           <section class="swex-labyrinth" id="swexSubjugationPanel" role="tabpanel" aria-labelledby="swexSubjugationTab" tabindex="0" hidden>
             <header class="rune-review-heading">
-              <h2>Times para Monster Subjugation</h2>
+              <h2>Times para Subjugação de Monstros</h2>
               <p data-labyrinth-context role="status"></p>
             </header>
-            <nav class="swex-account-sections labyrinth-jump" aria-label="Fases de Monster Subjugation" data-labyrinth-jump hidden></nav>
+            <nav class="swex-account-sections labyrinth-jump" aria-label="Fases de Subjugação de Monstros" data-labyrinth-jump hidden></nav>
             <div class="labyrinth-bosses" data-labyrinth-bosses></div>
           </section>
         </section>
@@ -478,6 +531,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase-config.js"></script>
     <script src="./supabase-store.js?v=0.35"></script>
-    <script type="module" src="./app.js?v=0.35-monster-subjugation"></script>
+    <script type="module" src="./app.js?v=0.35-joint-defense"></script>
   </body>
 </html>

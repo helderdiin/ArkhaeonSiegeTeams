@@ -105,7 +105,7 @@ function assignPieces(choices) {
   return best.picked;
 }
 
-export function addArtifactRecommendations(picks, entries, inventory, decks, policy, monsterTypes, kind) {
+export function addArtifactRecommendations(picks, entries, inventory, decks, policy, monsterTypes, kind, { independent = false } = {}) {
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
   const isDefense = kind === "defenses";
   const allocated = new Set();
@@ -162,7 +162,7 @@ export function addArtifactRecommendations(picks, entries, inventory, decks, pol
       });
       assignPieces(choices).forEach((piece, index) => {
         slots[index].pieces.push(piece ? { id: piece.id, ...piece.scores } : null);
-        if (piece && isDefense) allocated.add(piece.id);
+        if (piece && isDefense && !independent) allocated.add(piece.id);
       });
     }
 

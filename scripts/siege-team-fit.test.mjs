@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { recommendSiegeTeams } from "../dist/siege-team-fit.js";
+import { rankDefenseStyles, recommendSiegeTeams, summarizeSiegeAllocation } from "../dist/siege-team-fit.js";
 
 const recommendSiegeDefenses = (entries, runes, decks, policy) => recommendSiegeTeams(entries, runes, decks, policy, "defenses");
 
@@ -79,6 +79,61 @@ test("ataques reaproveitam runas entre prés-sets e preservam a regra de uma pe�
   assert.equal(picks.length, 2);
   for (const pick of picks) {
     assert.equal(new Set(pick.fit.builds.flatMap(({ runes }) => runes.map(({ id }) => id))).size, 18);
+  }
+});
+
+test("prioriza a isca e sua variante, ignora trios incompletos e respeita o limite", () => {
+  const normal = roster("normal", [10, 20, 30]);
+  const bait = roster("bait", [40, 50, 60]);
+  bait.bait = true;
+  bait.runeFit.plans.push({ ...bait.runeFit.plans[0], id: "tank", type: "tank" });
+  const incomplete = roster("incomplete", [70, 80, 90]);
+  incomplete.bait = true;
+  incomplete.cards[2].fitUnits = [];
+  const runes = inventory([24, 22, 20, 18, 16, 14]);
+  const search = (limit) => recommendSiegeTeams([incomplete, normal, bait], runes, [], policy, "defenses", {
+    focus: "bait", style: "tank", limit,
+  });
+  const { picks, evaluated } = search(9);
+  assert.equal(evaluated, 2);
+  assert.deepEqual(picks.map(({ id, fit, matchesPreferences }) => [id, fit.type, matchesPreferences]),
+    [["bait", "tank", true], ["normal", "speed", false]]);
+  assert.equal(search(1).picks.length, 1);
+});
+
+test("compara estilos viáveis antes do limite e diferencia encaixes próximos pelos artefatos", () => {
+  const bait = roster("bait", [10, 20, 30]);
+  bait.bait = true;
+  const [speed] = bait.runeFit.plans;
+  bait.runeFit.plans.push({ ...speed, id: "tank", type: "tank" });
+  const { styleBuilds } = recommendSiegeTeams([bait], inventory([24, 22, 20]), [], policy, "defenses",
+    { preview: true, limit: 1 });
+  assert.deepEqual(styleBuilds.map(({ fit }) => fit.type), ["speed", "tank"]);
+  const [swift, tank] = styleBuilds;
+  tank.runeRank = swift.runeRank - 0.03;
+  tank.fit.builds.forEach((build) => { build.artifacts = { pieces: [{ fit: 4 }, { fit: 4 }] }; });
+  assert.deepEqual(rankDefenseStyles(styleBuilds, false).bait.map(({ type }) => type), ["speed", "tank"]);
+  assert.deepEqual(rankDefenseStyles(styleBuilds, true).bait, [
+    { type: "tank", count: 1, artifactCount: 6 },
+    { type: "speed", count: 1, artifactCount: 0 },
+  ]);
+  assert.deepEqual(rankDefenseStyles([], true), { best: [], bait: [] });
+});
+
+test("testa as seis ordens mantendo os três trios e suas variantes sem reutilizar peças", () => {
+  const entries = [roster("one", [10, 20, 30]), roster("two", [40, 50, 60]), roster("three", [70, 80, 90])];
+  const runes = inventory([26, 24, 23, 22, 21, 20, 19, 18, 17, 16]);
+  const decks = [{ equipment: [{ runeIds: [1, 2, 3, 4, 5, 6] }] }];
+  const { picks } = recommendSiegeDefenses(entries, runes, decks, policy);
+  const { allocations, tested } = recommendSiegeTeams(entries, runes, decks, policy, "defenses", { fixedPicks: picks });
+  assert.equal(tested, 6);
+  assert.equal(allocations.length, 6);
+  for (const allocation of allocations) {
+    assert.deepEqual(allocation.map(({ id, fit }) => `${id}/${fit.planId}`).sort(), ["one/build", "three/build", "two/build"]);
+    const ids = allocation.flatMap(({ fit }) => fit.builds.flatMap(({ runes }) => runes.map(({ id }) => id)));
+    assert.equal(new Set(ids).size, 54);
+    assert(ids.every((id) => Number(id) > 6));
+    assert(summarizeSiegeAllocation(allocation).weakest >= 0.85);
   }
 });
 

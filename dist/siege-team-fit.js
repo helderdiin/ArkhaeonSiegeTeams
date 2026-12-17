@@ -89,7 +89,7 @@ function matchPlan(plan, units, blocked, search, minimumCoverage) {
   } : null;
 }
 
-export function recommendSiegeTeams(entries, runes, decks, policy, kind) {
+export function recommendSiegeTeams(entries, runes, decks, policy, kind, preferences = {}) {
   const isDefense = kind === "defenses";
   const rules = isDefense ? policy.defenseFit : policy.attackFit;
   const settings = {
@@ -110,18 +110,31 @@ export function recommendSiegeTeams(entries, runes, decks, policy, kind) {
     : [];
   const allocatedRunes = new Set();
   const allocatedUnits = new Set();
+  const requestedLimit = isDefense && Number.isInteger(preferences.limit) ? preferences.limit : settings.limit;
+  const limit = Math.max(1, Math.min(settings.limit, requestedLimit));
+  const preferenceTier = (fit, entry) => {
+    if (!isDefense) return 0;
+    const focus = preferences.focus !== "bait" || entry.bait === true;
+    const style = !preferences.style || fit.type === preferences.style;
+    return 2 * Number(focus) + Number(style);
+  };
   const eligible = entries.filter((entry) => entry.cards.every(({ fitUnits }) => fitUnits.length)).map((entry) => ({
     entry, plans: compilePlans(entry, settings),
     blocked: new Set(reservedByDeck.flatMap((ids, index) => entry.savedDeck === index + 1 ? [] : ids)),
   }));
 
-  function evaluate(candidate) {
+  function evaluatePlans(candidate) {
     const { entry, plans, blocked } = candidate;
     const units = entry.cards.map(({ fitUnits }) => fitUnits.find(({ id }) => !allocatedUnits.has(id)));
-    if (units.some((unit) => !unit)) return null;
+    if (units.some((unit) => !unit)) return [];
     const excluded = new Set([...blocked, ...allocatedRunes]);
-    const matches = plans.map((plan) => matchPlan(plan, units, excluded, search, settings.minimumTeamCoverage)).filter(Boolean);
-    return matches.sort((a, b) => rankFit(b, entry) - rankFit(a, entry))[0] ?? null;
+    return plans.map((plan) => matchPlan(plan, units, excluded, search, settings.minimumTeamCoverage)).filter(Boolean);
+  }
+
+  function evaluate(candidate) {
+    const { entry } = candidate;
+    return evaluatePlans(candidate).sort((a, b) => preferenceTier(b, entry) - preferenceTier(a, entry)
+      || rankFit(b, entry) - rankFit(a, entry))[0] ?? null;
   }
 
   function rankFit(fit, entry) {
@@ -131,6 +144,48 @@ export function recommendSiegeTeams(entries, runes, decks, policy, kind) {
     return fit.quality + (entry.tier === "main" ? settings.guidePriorityBonus : 0) + evidence - trial;
   }
 
+  function allocate(fit) {
+    for (const build of fit.builds) {
+      allocatedUnits.add(build.unitId);
+      if (isDefense) build.runes.forEach(({ id }) => allocatedRunes.add(id));
+    }
+  }
+
+  if (isDefense && preferences.fixedPicks) {
+    const fixed = preferences.fixedPicks;
+    if (fixed.length !== 3 || new Set(fixed.map(({ id }) => id)).size !== 3) {
+      throw new Error("A otimização conjunta requer três trios distintos.");
+    }
+    const byId = new Map(eligible.map((candidate) => [candidate.entry.id, candidate]));
+    const orders = fixed.flatMap((first) => fixed.filter((second) => second !== first)
+      .map((second) => [first, second, fixed.find((third) => third !== first && third !== second)]));
+    const allocations = orders.flatMap((order) => {
+      allocatedUnits.clear();
+      allocatedRunes.clear();
+      const picks = [];
+      for (const pick of order) {
+        const candidate = byId.get(pick.id);
+        const plans = candidate?.plans.filter(({ id }) => id === pick.fit.planId);
+        if (!plans?.length) return [];
+        const [fit] = evaluatePlans({ ...candidate, plans });
+        if (!fit) return [];
+        allocate(fit);
+        picks.push({ id: pick.id, fit, matchesPreferences: pick.matchesPreferences });
+      }
+      return [picks];
+    });
+    return { allocations, tested: orders.length };
+  }
+
+  if (isDefense && preferences.preview) {
+    return { styleBuilds: eligible.flatMap((candidate) => {
+      const { entry } = candidate;
+      return evaluatePlans(candidate).map((fit) => ({
+        id: entry.id, bait: entry.bait === true, fit, runeRank: rankFit(fit, entry),
+      }));
+    }) };
+  }
+
   const picks = [];
   const fitted = eligible.flatMap((candidate) => {
     const fit = evaluate(candidate);
@@ -138,9 +193,9 @@ export function recommendSiegeTeams(entries, runes, decks, policy, kind) {
   });
   // Refaça encaixes que disputam cópias. Só as defesas também disputam runas entre si.
   const remaining = [...fitted];
-  const priority = ({ fit, entry }) => rankFit(fit, entry);
-  while (remaining.length && picks.length < settings.limit) {
-    remaining.sort((a, b) => priority(b) - priority(a));
+  while (remaining.length && picks.length < limit) {
+    remaining.sort((a, b) => preferenceTier(b.fit, b.entry) - preferenceTier(a.fit, a.entry)
+      || rankFit(b.fit, b.entry) - rankFit(a.fit, a.entry));
     const candidate = remaining.shift();
     const { fit, entry } = candidate;
     const overlaps = fit.builds.some((build) => allocatedUnits.has(build.unitId) || build.runes.some(({ id }) => allocatedRunes.has(id)));
@@ -149,11 +204,37 @@ export function recommendSiegeTeams(entries, runes, decks, policy, kind) {
       if (alternate) remaining.push({ ...candidate, fit: alternate });
       continue;
     }
-    for (const build of fit.builds) {
-      allocatedUnits.add(build.unitId);
-      if (isDefense) build.runes.forEach(({ id }) => allocatedRunes.add(id));
-    }
-    picks.push({ id: entry.id, fit });
+    allocate(fit);
+    picks.push({ id: entry.id, fit, ...(isDefense && preferences.focus ? { matchesPreferences: preferenceTier(fit, entry) === 3 } : {}) });
   }
   return { picks, evaluated: eligible.filter(({ plans }) => plans.length).length };
+}
+
+export function summarizeSiegeAllocation(picks) {
+  const quality = picks.map(({ fit }) => fit.quality);
+  const pieces = picks.flatMap(({ fit }) => fit.builds.flatMap(({ artifacts }) => artifacts?.pieces.filter(Boolean) ?? []));
+  return {
+    weakest: Math.min(...quality),
+    average: quality.reduce((sum, value) => sum + value, 0) / quality.length,
+    artifacts: pieces.length,
+    artifactFit: pieces.reduce((sum, piece) => sum + (piece.fit ?? 0), 0),
+  };
+}
+
+export function rankDefenseStyles(styleBuilds, artifactsReady) {
+  const rankedBuilds = styleBuilds.map(({ id, bait, fit, runeRank }) => {
+    const artifactSlots = fit.builds.flatMap(({ artifacts }) => artifacts?.pieces ?? [null, null]);
+    const equipped = artifactSlots.filter(Boolean).length;
+    const affinity = artifactSlots.reduce((sum, piece) => sum + (piece?.fit ?? 0) / 5, 0) / artifactSlots.length;
+    // Runas definem a viabilidade. O encaixe dos artefatos diferencia builds próximas.
+    const score = runeRank + (artifactsReady ? 0.08 * affinity : 0);
+    return { id, bait, type: fit.type, score, artifactCount: artifactsReady ? equipped : null };
+  }).sort((a, b) => b.score - a.score);
+
+  function summarize(candidates) {
+    return [...Map.groupBy(candidates, ({ type }) => type)].map(([type, builds]) => ({
+      type, count: new Set(builds.map(({ id }) => id)).size, artifactCount: builds[0].artifactCount,
+    }));
+  }
+  return { best: summarize(rankedBuilds), bait: summarize(rankedBuilds.filter(({ bait }) => bait)) };
 }
