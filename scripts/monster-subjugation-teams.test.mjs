@@ -15,11 +15,11 @@ const unit = (id, fields) => ({
   unit_level: 40, class: 6, runeIds: [], baseStats, ...fields,
 });
 
-test("tem três referências com builds completas por fase e prioriza o elemento do Rei Slime", () => {
+test("tem referências com builds completas por fase e prioriza o elemento do Rei Slime", () => {
   for (const stage of [fire, water, wind, slime]) {
     const teams = rankTartarusTeams(stage, null);
-    assert.equal(teams.length, 3);
-    assert.equal(new Set(teams.map(({ id }) => id)).size, 3);
+    assert.equal(teams.length, stage === slime ? 4 : 3);
+    assert.equal(new Set(teams.map(({ id }) => id)).size, teams.length);
     for (const team of teams) {
       assert.equal(team.slots.length, 5);
       assert.ok(team.sources.length && team.sources.every(({ url }) => new URL(url).protocol === "https:"));
@@ -29,10 +29,31 @@ test("tem três referências com builds completas por fase e prioriza o elemento
   }
   const windSlime = rankTartarusTeams(slime, null, { element: "wind" });
   assert.ok(windSlime.find(({ id }) => id === "slime-frigate").scenarioFits);
-  assert.equal(windSlime.at(-1).id, "slime-ardella");
-  assert.equal(windSlime.at(-1).scenarioFits, false);
+  assert.equal(windSlime.find(({ id }) => id === "slime-ardella").scenarioFits, false);
   const waterSlime = rankTartarusTeams(slime, null, { element: "water" });
-  assert.equal(waterSlime.at(-1).id, "slime-frigate");
+  assert.equal(waterSlime[0].id, "slime-ardella");
+  assert.deepEqual(waterSlime.filter(({ scenarioFits }) => scenarioFits).map(({ id }) => id), ["slime-ardella", "slime-woosa"]);
+});
+
+test("o pré-set de Fogo completo não passa na frente da referência específica de Água", () => {
+  const saved = ["baleygr", "riley", "kaki", "raoq", "verdehile"];
+  const monstersById = Object.fromEntries(saved.map((id, index) => [index + 1, unit(id)]));
+  const profile = { monstersById, runesById: {},
+    deckPresets: [{ deckType: 27, sequence: 1001, unitIds: [1, 2, 3, 4, 5], leaderUnitId: 2 }] };
+  assert.equal(rankTartarusTeams(slime, profile)[0].id, "slime-baleygr");
+  const teams = rankTartarusTeams(slime, profile, { element: "water" });
+  assert.equal(teams[0].id, "slime-ardella");
+  assert.equal(teams[0].owned, 1);
+  const baleygr = teams.find(({ id }) => id === "slime-baleygr");
+  assert.equal(baleygr.exact, true);
+  assert.equal(baleygr.scenarioFits, false);
+
+  const readyForWater = { ...profile, monstersById: { ...monstersById,
+    6: unit("hraesvelg"), 7: unit("woosa"), 8: unit("sabrina"), 9: unit("talia"), 10: unit("melissa"),
+  } };
+  const [best] = rankTartarusTeams(slime, readyForWater, { element: "water" });
+  assert.equal(best.id, "slime-woosa");
+  assert.equal(best.trained, 5);
 });
 
 test("usa as peças da cópia salva no pré-set daquela fase e ignora a ficha normal", () => {

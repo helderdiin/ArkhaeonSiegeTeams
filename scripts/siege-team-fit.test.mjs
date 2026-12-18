@@ -82,6 +82,17 @@ test("ataques reaproveitam runas entre prés-sets e preservam a regra de uma pe�
   }
 });
 
+test("decks de ataque são independentes e mostram todos os encaixes viáveis", () => {
+  const entries = Array.from({ length: 7 }, (_, i) => roster(String(i), [10, 20, 30]));
+  const runes = inventory([20, 18, 16]);
+  const { picks } = recommendSiegeTeams(entries, runes, [], { ...policy, attackFit: policy.defenseFit }, "attacks");
+  assert.equal(picks.length, 7);
+  for (const { fit } of picks) {
+    assert.equal(new Set(fit.builds.map(({ unitId }) => unitId)).size, 3);
+    assert.equal(new Set(fit.builds.flatMap(({ runes }) => runes.map(({ id }) => id))).size, 18);
+  }
+});
+
 test("prioriza a isca e sua variante, ignora trios incompletos e respeita o limite", () => {
   const normal = roster("normal", [10, 20, 30]);
   const bait = roster("bait", [40, 50, 60]);

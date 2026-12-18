@@ -151,7 +151,6 @@
     }
   },
   "attackFit": {
-    "limit": 5,
     "minimumGoalRatio": 0.8,
     "minimumTeamCoverage": 0.95,
     "guidePriorityBonus": 0.02,

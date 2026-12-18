@@ -1,4 +1,4 @@
-import { rankDefenseStyles, recommendSiegeTeams, summarizeSiegeAllocation } from "./siege-team-fit.js?v=joint-defense";
+import { rankDefenseStyles, recommendSiegeTeams, summarizeSiegeAllocation } from "./siege-team-fit.js?v=all-attack-presets";
 import { addArtifactRecommendations, fetchArtifactPolicy } from "./artifact-assessment.js?v=defense-advice";
 
 async function artifactSettings() {

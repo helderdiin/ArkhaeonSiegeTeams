@@ -1,4 +1,4 @@
-import { createSwexAccountView } from "./swex-account.js?v=attack-build";
+import { createSwexAccountView } from "./swex-account.js?v=all-attack-presets";
 import { readStoredSwexProfile, readSwexFile, storeSwexProfile, swexProfileKey } from "./swex-profile.js?v=deck-presets";
 
 const STORAGE_KEYS = {

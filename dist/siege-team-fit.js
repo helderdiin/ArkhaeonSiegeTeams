@@ -96,7 +96,7 @@ export function recommendSiegeTeams(entries, runes, decks, policy, kind, prefere
     evidenceBonus: 0, trialPenalty: 0, ...rules,
     roles: { ...policy.defenseFit?.roles, ...rules?.roles },
   };
-  if (!Number.isInteger(settings?.limit) || settings.limit < 1 || settings.limit > 5
+  if ((isDefense && (!Number.isInteger(settings.limit) || settings.limit < 1 || settings.limit > 5))
       || !Number.isInteger(policy.minimumRuneLevel) || policy.minimumRuneLevel < 0
       || !Number.isFinite(settings.guidePriorityBonus) || settings.guidePriorityBonus < 0 || settings.guidePriorityBonus > 1
       || [settings.minimumGoalRatio, settings.minimumTeamCoverage].some((value) => !Number.isFinite(value) || value <= 0 || value > 1)
@@ -110,8 +110,6 @@ export function recommendSiegeTeams(entries, runes, decks, policy, kind, prefere
     : [];
   const allocatedRunes = new Set();
   const allocatedUnits = new Set();
-  const requestedLimit = isDefense && Number.isInteger(preferences.limit) ? preferences.limit : settings.limit;
-  const limit = Math.max(1, Math.min(settings.limit, requestedLimit));
   const preferenceTier = (fit, entry) => {
     if (!isDefense) return 0;
     const focus = preferences.focus !== "bait" || entry.bait === true;
@@ -186,6 +184,18 @@ export function recommendSiegeTeams(entries, runes, decks, policy, kind, prefere
     }) };
   }
 
+  const evaluated = eligible.filter(({ plans }) => plans.length).length;
+  if (!isDefense) {
+    // Os decks de ataque são usados separadamente e podem compartilhar cópias e runas.
+    const picks = eligible.flatMap((candidate) => {
+      const fit = evaluate(candidate);
+      return fit ? [{ id: candidate.entry.id, fit, rank: rankFit(fit, candidate.entry) }] : [];
+    }).sort((a, b) => b.rank - a.rank).map(({ id, fit }) => ({ id, fit }));
+    return { picks, evaluated };
+  }
+
+  const requestedLimit = Number.isInteger(preferences.limit) ? preferences.limit : settings.limit;
+  const limit = Math.max(1, Math.min(settings.limit, requestedLimit));
   const picks = [];
   const fitted = eligible.flatMap((candidate) => {
     const fit = evaluate(candidate);
@@ -207,7 +217,7 @@ export function recommendSiegeTeams(entries, runes, decks, policy, kind, prefere
     allocate(fit);
     picks.push({ id: entry.id, fit, ...(isDefense && preferences.focus ? { matchesPreferences: preferenceTier(fit, entry) === 3 } : {}) });
   }
-  return { picks, evaluated: eligible.filter(({ plans }) => plans.length).length };
+  return { picks, evaluated };
 }
 
 export function summarizeSiegeAllocation(picks) {

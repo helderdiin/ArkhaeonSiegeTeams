@@ -9,6 +9,7 @@
     "slime-guide": { "title": "SW Teams · Rei Slime", "url": "https://sw-teams.ovh/subjugation/boss" },
     "frigate": { "title": "Relato do time Frigate e Brandia", "url": "https://www.reddit.com/r/summonerswar/comments/1w2casq/how_is_that_even_possible/" },
     "slime-water": { "title": "Guia japonês · Rei Slime de Água com Ardella", "url": "https://sw.videp7.com/?p=15622" },
+    "slime-water-twins": { "title": "URPWNED · Rei Slime de Água com Woosa e as gêmeas", "url": "https://www.youtube.com/watch?v=cxkCg38xmoU" },
     "rules": { "title": "Mecânicas de combate do Rei Slime", "url": "https://www.gacha.gg/summoners-war/modes" }
   },
   "bosses": [
@@ -104,9 +105,9 @@
       "teams": [
         {
           "id": "slime-baleygr", "name": "Baleygr, Riley e Verdehile",
-          "slots": ["baleygr", "riley", "kaki", "raoq", "verdehile"], "leaderSlot": 0,
+          "slots": ["baleygr", "riley", "kaki", "raoq", "verdehile"], "leaderSlot": 1,
           "checks": [{ "slot": 0, "minCrit": 100 }, { "slot": 4, "minCrit": 100 }],
-          "matchup": "Referência geral",
+          "avoidBossElements": ["water"], "matchup": "Referência geral · evite contra Água",
           "plan": "Riley mantém a cura e os buffs para Baleygr ganhar Conhecimento. Raoq puxa ataques conjuntos e Verdehile acelera a rotação.",
           "note": "O guia publica Baleygr com 100% de CR. O time concentra atacantes de Fogo e pode perder consistência contra Água. Verdehile também deve buscar 100% de CR para a passiva.",
           "sources": ["slime-guide", "rules"]
@@ -127,6 +128,14 @@
           "plan": "Hraesvelg aplica Marca e buff de ATK. Riley mantém a cura, Ardella concentra dano de Vento e Sabrina e Talia atacam juntas.",
           "note": "O vídeo de referência usa Hraesvelg, Riley, Ardella e uma dupla de gêmeas. Sabrina e Talia são a escolha sugerida nesta adaptação.",
           "sources": ["slime-water"]
+        },
+        {
+          "id": "slime-woosa", "name": "Hraesvelg, Woosa e as gêmeas",
+          "slots": ["hraesvelg", "woosa", "sabrina", "talia", "melissa"], "leaderSlot": 0,
+          "bossElements": ["water"], "matchup": "Contra Água · time do vídeo",
+          "plan": "Hraesvelg oferece a liderança, buff de ATK e Marca. Woosa protege o time. Sabrina faz ataques conjuntos com Talia ou Melissa, que traz dano de Vento.",
+          "note": "A formação é a do vídeo de referência. As metas de build são sugestões do guia do ARKHÆON.",
+          "sources": ["slime-water-twins"]
         }
       ]
     }

@@ -2,9 +2,9 @@ import { readStoredSwexProfile, readSwexFile, swexProfileKey } from "./swex-prof
 import { createInventoryCloudView } from "./swex-inventory-cloud.js?v=sync-confirmation";
 import { createSiegeDupeView } from "./swex-dupes.js?v=active";
 import { createSwexRuneReview } from "./swex-rune-review.js?v=g2";
-import { createGuildCompositionViews } from "./swex-guild-compositions.js?v=attack-build";
+import { createGuildCompositionViews } from "./swex-guild-compositions.js?v=all-attack-presets";
 import { createSwexArtifactReview } from "./swex-artifact-review.js?v=artifacts";
-import { createTartarusLabyrinthView } from "./swex-tartarus.js?v=monster-subjugation";
+import { createTartarusLabyrinthView } from "./swex-tartarus.js?v=guild-builds";
 
 const formatNumber = new Intl.NumberFormat("pt-BR");
 const formatDate = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });

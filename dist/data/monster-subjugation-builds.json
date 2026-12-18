@@ -47,7 +47,9 @@
     "brandia":{"runes":"brandia","role":"S3 de alto dano com efeitos negativos no alvo","main":"ATK","lines":[402,302,224,411]},
     "ardella":{"runes":"water-slayer","role":"Dano de Vento e pressão com a S2","main":"ATK","lines":[401,301,224]},
     "sabrina":{"runes":"water-slayer","role":"Ataque conjunto e quebra de DEF com a gêmea","main":"ATK","lines":[225,407,408,219]},
-    "talia":{"runes":"water-slayer","role":"Ataque conjunto e finalização com a S3","main":"ATK","lines":[402,223,225,219]}
+    "talia":{"runes":"water-slayer","role":"Ataque conjunto e finalização com a S3","main":"ATK","lines":[402,223,225,219]},
+    "woosa":{"runes":"healer","role":"Escudo e imunidade para proteger o time","main":"HP","lines":[405,214,218]},
+    "melissa":{"runes":"water-slayer","role":"Dano de Vento com a S3 e ataques conjuntos com Sabrina","main":"ATK","lines":[402,225,301,219]}
   },
   "teams": {
     "fire-galleon": {}, "fire-icaru": {},
@@ -61,6 +63,7 @@
       "madeleine":{"source":"frigate","text":"O relato colocou Madeleine primeiro e usou Will + 2× Fight nos suportes."},
       "brandia":{"source":"frigate","text":"A Brandia do relato usa Rage + Will."}
     }},
-    "slime-ardella": {}
+    "slime-ardella": {},
+    "slime-woosa": {}
   }
 }
